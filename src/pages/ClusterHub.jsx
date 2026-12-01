@@ -77,7 +77,7 @@ function WorkGrid({ items }) {
       </div>
 
       <h2 id="cluster-title" className="font-grotesk text-big font-bold leading-[1.06] tracking-[-0.02em]">
-        Los ocho casos
+        Los nueve casos
       </h2>
 
       <div className="mt-9">
