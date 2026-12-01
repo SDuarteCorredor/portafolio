@@ -232,6 +232,178 @@ export const trabajo = [
   },
 
   // ──────────────────────────────────────────────────────────────────────────
+  // 1b. oasis
+  // ──────────────────────────────────────────────────────────────────────────
+  {
+    path: '/trabajo/oasis/',
+    cluster: 'trabajo',
+    parent: '/trabajo/',
+    navLabel: 'oasis',
+
+    metaTitle: 'oasis: identidad de marca con retícula y espiral áurea',
+    metaDescription:
+      'Identidad del colectivo oasis: logotipo modular, isologo con hojas en espiral áurea, manual de 10 páginas, animaciones y mockups 3D. Mira el sistema completo.',
+    h1: 'Una marca gris a propósito: la identidad de oasis, del trazo al manual',
+    keywords: [
+      'identidad de marca',
+      'diseño de logotipo modular',
+      'manual de marca',
+      'branding para agencia de marketing',
+      'isologo espiral áurea',
+    ],
+
+    caseMeta: {
+      client: 'oasis · colectivo de marketing, tecnología y negocios',
+      year: '2026',
+      role: 'Concepto, logotipo, isologo, manual de marca, animaciones y dirección de los mockups. Todo el sistema visual.',
+      scope: ['Branding', 'Logotipo', 'Manual de marca', 'Motion', 'Mockups 3D'],
+      headline: 'Sistema de marca completo',
+      externalUrl: 'https://www.behance.net/gallery/259216679/oasis-Brand-Identity',
+      externalLabel: 'Ver en Behance',
+    },
+
+    intent: {
+      type: 'comercial',
+      query: 'diseño de identidad de marca para agencia',
+      audience:
+        'Agencias, colectivos y equipos de servicios que necesitan una marca propia que no compita con el trabajo que muestran de sus clientes.',
+      problem:
+        'Marcas de agencia tan llamativas que se pelean con los proyectos del portafolio, o tan genéricas que no se recuerdan.',
+      outcome:
+        'Ver cómo se construye una identidad sobre una retícula medible, con reglas escritas, para que cualquiera del equipo la aplique igual.',
+    },
+
+    tldr: [
+      'oasis es un colectivo de marketing, publicidad, tecnología y automatización que fundé con un socio. La identidad la diseñé completa en 2026.',
+      'La marca es gris a propósito: sin color de acento, para que el color lo pongan los proyectos de los clientes.',
+      'El logotipo está construido sobre un módulo: 16 de alto, trazo de 4, letras de 24 de ancho y un espaciado estándar de 2,5.',
+      'El isologo es una palmera de siete hojas que nace de un cuadro y se escapa de él, con las puntas sobre una espiral áurea.',
+      'Se entregó con manual de marca de 10 páginas, tres animaciones y una serie de mockups 3D, publicados en Behance.',
+    ],
+
+    lead:
+      'Una agencia tiene un problema de marca raro: su portafolio está lleno de colores ajenos. Si la marca propia también grita, todo compite. En oasis decidimos lo contrario: una identidad gris, limpia y tecnológica, que funcione como el marco de una galería. El color lo traen los proyectos. Este es el detalle de cómo se construyó, con las medidas y las reglas que la sostienen.',
+    ctaInline: { label: 'Hablemos de tu marca', href: 'whatsapp' },
+
+    sections: [
+      {
+        h2: 'El punto de partida: un nombre y una idea de red',
+        body: [
+          'oasis nace como un colectivo: personas de marketing, tecnología y negocios que se suman para conseguir clientes, abrir mercados y cerrar negocios juntos. El nombre viene de la meta: el oasis es el lugar al que todos quieren llegar, y la palmera es su señal.',
+          'De ahí salieron tres palabras que ordenaron todas las decisiones: colectivo, meta y tecnología. Cada pieza de la marca tenía que poder explicarse con alguna de las tres.',
+        ],
+        list: {
+          variant: 'check',
+          title: 'Las reglas que me puse antes de dibujar',
+          items: [
+            'Paleta solo en grises, sin negro puro, sin blanco puro y sin color de acento.',
+            'Todo medido sobre un módulo, para que la marca se pueda reconstruir sin el archivo original.',
+            'Un símbolo que cuente la idea de red sin caer en el ícono obvio de nodos conectados.',
+          ],
+        },
+      },
+      {
+        h2: 'El logotipo: cuatro letras sobre una retícula',
+        body: [
+          'El logotipo es la palabra oasis en minúscula, sin punto en la i. Todas las letras salen de la misma retícula: 16 módulos de alto, trazo de 4 y un ancho de 24 para la o, la a y las dos s. La i mide 4, lo mismo que el trazo.',
+          'El espaciado no es automático. Se definió una medida estándar, X = 2,5, y una excepción óptica: entre la o y la a el espacio baja a 2, porque las dos curvas juntas se ven más separadas de lo que están.',
+        ],
+        table: {
+          caption: 'Medidas del logotipo de oasis en módulos de la retícula',
+          head: ['Elemento', 'Medida', 'Por qué'],
+          rows: [
+            ['Alto de las letras', '16 módulos', 'La base de toda la retícula'],
+            ['Trazo', '4 módulos', 'Peso suficiente para leerse pequeño'],
+            ['Ancho de o, a y s', '24 módulos', 'Letras extendidas, de presencia técnica'],
+            ['Espaciado estándar', '2,5 módulos', 'Ritmo parejo entre letras'],
+            ['Espacio entre o y a', '2 módulos', 'Corrección óptica entre dos curvas'],
+          ],
+        },
+      },
+      {
+        h2: 'El isologo: una palmera que se sale del cuadro',
+        body: [
+          'El símbolo es una palmera de siete hojas que nace dentro de un cuadro y se escapa de él. Dentro del cuadro las hojas son cortes en negativo; afuera se vuelven positivas. Es la idea del colectivo dicha sin palabras: se trabaja dentro de un sistema, pero la meta está afuera.',
+          'Las hojas giran alrededor de un mismo centro y sus puntas caen sobre una espiral áurea. La hoja larga, el tronco, conserva una separación más fina que las del abanico para que el símbolo siga leyéndose como palmera cuando se reduce.',
+        ],
+        subsections: [
+          {
+            h3: 'Por qué no una palmera literal',
+            body: [
+              'El primer impulso fue poner la palmera dentro del logotipo. Se descartó pronto: competía con las letras y perdía la idea de sistema. Separar el símbolo y meterlo en un cuadro resolvió las dos cosas: el logotipo quedó limpio y la palmera ganó una historia propia.',
+            ],
+          },
+        ],
+      },
+      {
+        h2: 'El manual y las piezas que lo acompañan',
+        body: [
+          'La marca se entregó con un manual de marca de 10 páginas, armado en el mismo archivo maestro del logotipo para que las medidas no se pierdan entre versiones.',
+        ],
+        list: {
+          variant: 'ul',
+          title: 'Lo que quedó entregado',
+          items: [
+            'Manual de marca: concepto, logotipo, isologo, firmas, área de protección y tamaños mínimos, paleta, versiones de color, tipografía y usos incorrectos.',
+            'Tres animaciones: la construcción del logotipo sobre la retícula, el crecimiento de la palmera y la firma animada.',
+            'Una serie de mockups 3D en escenarios oscuros con luz, donde el gris de la marca deja brillar el color de cada objeto.',
+            'El proyecto publicado en Behance, con el manual, las animaciones y los mockups.',
+          ],
+        },
+      },
+      {
+        h2: 'Qué me llevé',
+        list: {
+          variant: 'check',
+          items: [
+            'Una marca sin color puede tener mucha personalidad si las medidas están bien resueltas.',
+            'Las correcciones ópticas se deciden a ojo, pero se documentan con número para que no se pierdan.',
+            'El símbolo mejora cuando se separa del logotipo y se le da su propia historia.',
+            'Para una marca de agencia, el mejor elogio es que el trabajo de los clientes se vea mejor a su lado.',
+          ],
+        },
+      },
+    ],
+
+    faq: [
+      {
+        q: '¿Por qué una marca de agencia en gris y sin color de acento?',
+        a: 'Porque una agencia vive mostrando trabajo de otros. Si la marca propia trae un color fuerte, compite con cada proyecto del portafolio. El gris funciona como el marco de una galería: ordena y deja que el color lo pongan los clientes.',
+      },
+      {
+        q: '¿Qué significa que el logotipo esté construido sobre una retícula?',
+        a: 'Que cada letra sale de las mismas medidas: alto, grosor del trazo, ancho y espaciado. Eso permite reconstruir la marca sin el archivo original y que se vea idéntica en una tarjeta, en un video o en un letrero.',
+      },
+      {
+        q: '¿Cuánto tiempo toma una identidad como esta?',
+        a: 'Depende de cuántas rondas de exploración haga falta y de qué se entregue. Una identidad con logotipo, símbolo y manual suele tomar entre dos y cuatro semanas. Las animaciones y los mockups se suman después, cuando el sistema ya está cerrado.',
+      },
+      {
+        q: '¿Dónde puedo ver el proyecto completo?',
+        a: 'Está publicado en Behance, con el manual de marca, las tres animaciones y los mockups 3D. Es la mejor forma de ver el sistema aplicado.',
+      },
+    ],
+
+    related: [
+      { path: '/servicios/branding/', label: 'Branding y diseño', note: 'El servicio detrás de este caso: identidades con reglas que se pueden aplicar.' },
+      { path: '/trabajo/nona-gastro-bar/', label: 'Caso Nona Gastro Bar', note: 'Otro sistema de marca, esta vez puesto a operar en la apertura de un restaurante.' },
+      { path: '/trabajo/limonada-pink/', label: 'Caso Limonada Pink', note: 'Un brand book completo para una marca de consumo.' },
+      { path: '/contacto/', label: 'Contacto', note: 'Si tu marca compite con lo que vendes, hablemos.' },
+    ],
+
+    image: {
+      src: '/og/oasis-identidad-marca-colectivo.png',
+      alt: 'Computador vintage sobre una mesa verde lima con el logotipo de oasis en pantalla, parte de los mockups de la identidad de marca',
+      width: 1200,
+      height: 630,
+    },
+
+    schemaType: 'CreativeWork',
+    updated: '2026-12-01',
+    priority: 0.75,
+  },
+
+  // ──────────────────────────────────────────────────────────────────────────
   // 2. Bio Laboratorios
   // ──────────────────────────────────────────────────────────────────────────
   {

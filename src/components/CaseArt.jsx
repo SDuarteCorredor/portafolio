@@ -586,6 +586,35 @@ function Asignar({ uid, accent }) {
  * objeto es una ficha de proyecto genérica. Sigue el mismo lenguaje, así que
  * agregar un proyecto a data.js nunca rompe la grilla.
  */
+/** oasis: el isologo abstraído — un cuadro y siete hojas que se salen de él. */
+function Oasis({ uid, accent }) {
+  const cx = 168
+  const cy = 104
+  const angles = [200, 238, 272, 306, 340, 14, 120]
+  return (
+    <g>
+      <rect x={128} y={62} width={92} height={92} rx="8" fill={`url(#${uid}-panel)`} />
+      <rect x={128} y={62} width={92} height={92} rx="8" fill="none" stroke={accent} strokeOpacity="0.45" strokeWidth={S1} />
+      {angles.map((a, i) => {
+        const r = (a * Math.PI) / 180
+        const len = i === angles.length - 1 ? 74 : 52 + (i % 3) * 8
+        return (
+          <path
+            key={a}
+            d={`M ${cx} ${cy} Q ${cx + Math.cos(r - 0.25) * len * 0.6} ${cy + Math.sin(r - 0.25) * len * 0.6} ${cx + Math.cos(r) * len} ${cy + Math.sin(r) * len}`}
+            fill="none"
+            stroke={accent}
+            strokeOpacity={i === angles.length - 1 ? 0.75 : 0.55}
+            strokeWidth={i === angles.length - 1 ? 2.4 : S1}
+            strokeLinecap="round"
+          />
+        )
+      })}
+      <circle cx={cx} cy={cy} r="4" fill={accent} opacity="0.7" />
+    </g>
+  )
+}
+
 function Generic({ uid, accent }) {
   return (
     <g>
@@ -608,6 +637,7 @@ const SCENES = {
   'aiiso-consulting': AiisoConsulting,
   growthbro: GrowthBro,
   asignar: Asignar,
+  oasis: Oasis,
 }
 
 /** ¿Hay escena propia para este slug? Lo usa CaseCover para decidir el alt. */
