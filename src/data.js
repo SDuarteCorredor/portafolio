@@ -109,7 +109,7 @@ export const work = [
     featured: true,
     accent: '#FF6B35',
     cover: '/casos/lumi/lumi-portada.webp',
-    coverAlt: 'Lumi, la criatura de la app: un cubo peludo naranja y rosa con una pantalla por cara y ojos de luz, sobre fondo ciruela.',
+    coverAlt: 'Dos manos sostienen un iPhone con el chat de Lumi abierto: la criatura arriba y una conversación en burbujas naranja y blancas, sobre fondo oscuro con un brillo naranja y rosa.',
     link: 'https://www.lumimentalapp.com/',
     cta: 'Ver Lumi en vivo',
   },
