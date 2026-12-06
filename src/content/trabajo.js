@@ -1357,7 +1357,7 @@ export const trabajo = [
 
     related: [
       { path: '/servicios/', label: 'Servicios', note: 'El panorama completo de en qué puedo entrar y en qué no.' },
-      { path: '/trabajo/growthbro/', label: 'Caso GrowthBro', note: 'La agencia con la que hice este proyecto, y cuya operación de marketing monté.' },
+      { path: '/trabajo/growthbro/', label: 'Caso GrowthBro', note: 'La incubadora con la que hice este proyecto, y cuya marca diseñé.' },
       { path: '/servicios/seo-sem/', label: 'SEO y SEM', note: 'El paso siguiente cuando el sitio ya existe y hay que hacerlo encontrable.' },
       { path: '/contacto/', label: 'Contacto', note: 'Si tu negocio de servicios no aparece cuando lo buscan, empecemos por ahí.' },
     ],
@@ -1383,161 +1383,90 @@ export const trabajo = [
     parent: '/trabajo/',
     navLabel: 'GrowthBro',
 
-    metaTitle: 'GrowthBro: montar la operación de marketing desde cero',
+    metaTitle: 'GrowthBro: marca, guías, sitio y redes de una incubadora',
     metaDescription:
-      'Monté desde cero la operación de marketing y la presencia digital de una agencia. Qué se arma primero cuando no hay nada y por qué ese orden importa.',
-    h1: 'Ser el primer marketero de una agencia de marketing',
+      'Identidad, tres guías para emprender, sitio web y redes de GrowthBro, una incubadora de negocios. La marca nace de un portal: entra una idea, sale un negocio.',
+    h1: 'Entra una idea, sale un negocio: la marca de una incubadora',
     keywords: [
-      'montar operación de marketing desde cero',
-      'presencia digital para agencias',
-      'marketing para agencia de marketing',
-      'estructura de marketing interno',
+      'identidad de marca para incubadora de negocios',
+      'diseño de guías para emprendedores',
+      'diseño editorial de ebooks',
+      'branding para emprendimiento',
       'growthbro',
     ],
 
     caseMeta: {
-      client: 'GrowthBro',
+      client: 'GrowthBro, incubadora de negocios',
       year: '2024–2025',
-      role: 'Montaje completo de la operación de marketing y de la presencia digital de la agencia.',
-      scope: ['Estrategia', 'Marketing', 'Presencia digital', 'Operación'],
-      headline: 'Operación de marketing montada desde cero',
+      role: 'Logo e identidad, los tres tomos, el sitio web y el contenido para reels e Instagram.',
+      scope: ['Identidad', 'Diseño editorial', 'Sitio web', 'Redes'],
+      headline: 'La marca completa de una incubadora, desde cero',
     },
 
     intent: {
       type: 'comercial',
-      query: 'cómo montar el marketing de una empresa desde cero',
+      query: 'diseño de marca y contenido para una incubadora de negocios',
       audience:
-        'Empresas que van a hacer su primera contratación de marketing y no saben qué se arma primero cuando no hay absolutamente nada.',
+        'Incubadoras, consultoras y programas para emprendedores que tienen un método y necesitan que se vea y se entienda.',
       problem:
-        'Empezar por publicar en redes porque es lo visible, en vez de por lo que sostiene la operación después del primer mes.',
+        'Tener mucho conocimiento repartido en documentos, sin una marca que lo una ni piezas que la gente quiera abrir.',
       outcome:
-        'El orden de montaje que uso cuando no hay nada previo, y qué señales indican que la base está lista para invertir en tráfico.',
+        'Ver cómo una sola idea, el portal, ordena el logo, tres guías, el sitio y las redes.',
     },
 
     tldr: [
-      'Entre 2024 y 2025 monté desde cero toda la operación de marketing y la presencia digital de GrowthBro.',
-      'Una agencia de marketing sin su propio marketing es el caso clásico del zapatero descalzo: lo urgente del cliente siempre gana.',
-      'Traté a la agencia como a un cliente, con el mismo orden y la misma exigencia, porque lo interno se abandona cuando no tiene método.',
-      'Primero la base (posicionamiento, sitio y medición), después la superficie (contenido y canales). Nunca al revés.',
-      'De esa operación salieron proyectos, como la estrategia digital de AIISO Consulting.',
+      'GrowthBro era una incubadora de negocios. Trabajé en su marca entre 2024 y 2025.',
+      'La idea de la marca es un portal: un negocio lo cruza y sale mejor de como entró.',
+      'Diseñé tres tomos que siguen el camino de un negocio: idea, oferta y lanzamiento.',
+      'También hice el sitio web y el contenido para reels e Instagram.',
     ],
 
     lead:
-      'Hay un patrón que se repite en todas las agencias: el marketing propio es lo primero que se aplaza. Siempre hay un cliente con algo urgente, y lo interno no factura, así que se queda para el viernes que nunca llega. En GrowthBro me tocó romper ese patrón desde cero, montando la operación de marketing y la presencia digital completa de la agencia. Este es el orden con el que se arma algo cuando no hay absolutamente nada previo.',
-    ctaInline: { label: 'Cuéntame qué tienes montado hoy', href: 'whatsapp' },
+      'GrowthBro era una incubadora: acompañaba a personas con una idea hasta convertirla en un negocio. La marca parte de esa imagen, un portal que se cruza y del que se sale mejor. Con esa idea hice el logo, tres guías para emprender, el sitio web y el contenido para redes.',
+    ctaInline: { label: 'Cuéntame de tu marca', href: 'whatsapp' },
 
     sections: [
       {
-        h2: 'El punto de partida: cero, literalmente',
+        h2: 'La idea: un portal, sin dibujar una puerta',
         body: [
-          'Empezar desde cero tiene una ventaja que se subestima: no hay que desmontar nada. No hay campañas heredadas mal configuradas, ni una medición rota que arreglar, ni una marca a medio camino que alguien defiende por cariño. Todo lo que se construye, se construye bien de entrada.',
-          'La desventaja es la otra cara: no hay datos. No hay histórico que diga qué funcionó, así que las primeras decisiones se toman con criterio y con lo que se sabe de la categoría, y se corrigen rápido cuando llegan los primeros números.',
-        ],
-        list: {
-          variant: 'ul',
-          title: 'La trampa del zapatero descalzo',
-          items: [
-            'Lo interno no factura, así que siempre pierde contra lo urgente del cliente.',
-            'Sin una rutina definida, el marketing propio depende del entusiasmo, y el entusiasmo se acaba.',
-            'Una agencia que no puede mostrar su propio caso vende con el discurso, no con la evidencia.',
-            'Cuando por fin se retoma, se empieza de cero otra vez, porque nada quedó documentado.',
-          ],
-        },
-      },
-      {
-        h2: 'Qué decidí hacer: tratar la agencia como a un cliente',
-        body: [
-          'La decisión que hizo que el proyecto sobreviviera fue esa: darle a la agencia el mismo tratamiento que a un cliente que paga. Mismo orden, mismos entregables, misma exigencia de que quedara documentado. No porque sea más elegante, sino porque es lo único que evita que el trabajo interno se disuelva en la primera semana ocupada.',
-        ],
-        subsections: [
-          {
-            h3: 'Base antes que superficie',
-            body: [
-              'Lo primero que se ve de una operación de marketing es lo último que debería montarse. Las publicaciones son la superficie: son visibles, son rápidas y dan sensación de avance. La base (qué vendes, a quién, dónde aterriza la gente y cómo lo mides) no se ve, y es lo que determina si la superficie sirve de algo.',
-            ],
-            list: {
-              variant: 'ol',
-              items: [
-                'Posicionamiento: qué hace la agencia, para quién y en qué se diferencia de las otras veinte.',
-                'Sitio propio: el lugar donde la promesa queda escrita y se puede verificar.',
-                'Medición: qué se considera un contacto de valor, antes de tener el primero.',
-                'Contenido y canales: recién ahí, con las tres capas anteriores en pie.',
-              ],
-            },
-          },
-          {
-            h3: 'Lo que hace que una operación interna sobreviva',
-            body: [
-              'La diferencia entre una operación que dura y una que se apaga en dos meses no es el talento, es la rutina. Tareas con dueño, una frecuencia sostenible y decisiones documentadas para no volver a discutirlas. Prefiero una rutina modesta que se cumpla a un plan ambicioso que se abandone en marzo.',
-            ],
-          },
+          'El símbolo son dos bandas curvas que se encuentran en el centro. Si se separan, dejan un paso en la mitad. Es la forma más corta de contar lo que hace una incubadora, sin caer en el bombillo ni en el cohete.',
+          'El morado es el color principal. Va con negro en lo digital y con una textura de papel en las portadas de los tomos.',
         ],
       },
       {
-        h2: 'Cómo se ejecutó: el orden de montaje',
+        h2: 'Los tres tomos: el método, en orden',
         body: [
-          'Este es el mapa de lo que se montó y por qué en ese orden. Cada capa habilita la siguiente: saltarse una no acelera el proyecto, solo lo obliga a devolverse después.',
+          'Cada tomo corresponde a una etapa del negocio y se puede usar por separado. Las portadas mezclan una letra manuscrita con una condensada muy pesada, y una foto de ancho completo. Adentro cambia el tono: títulos grandes, pasos numerados y esquemas que se entienden sin leer todo el texto.',
         ],
         table: {
-          caption: 'Capas de una operación de marketing montada desde cero',
-          head: ['Capa', 'Qué se monta', 'Por qué va en ese momento'],
+          caption: 'Qué trae cada tomo de GrowthBro',
+          head: ['Tomo', 'Para qué sirve', 'Qué trae'],
           rows: [
-            ['Posicionamiento', 'Qué se ofrece, a quién y con qué diferencia', 'Sin esto, cada pieza dice algo distinto'],
-            ['Presencia propia', 'Sitio web y perfiles oficiales', 'Es donde termina la verificación de un referido'],
-            ['Medición', 'Qué cuenta como contacto de valor', 'Definirlo después obliga a rehacer lo construido'],
-            ['Contenido', 'Rutina sostenible con dueño y frecuencia', 'Solo sirve si hay a dónde llevar a la gente'],
-            ['Adquisición', 'Canales pagos cuando la base ya convierte', 'Pagar por tráfico hacia una base incompleta es caro'],
+            ['1. Idea y validación', 'Saber si la idea tiene potencial antes de invertir', 'Diez señales, mapa de validación, ideas de bajo presupuesto y un test'],
+            ['2. Construcción y oferta', 'Convertir la idea en algo que se pueda vender', 'MVP en siete pasos, diseño de la oferta, buyer persona y precio'],
+            ['3. Lanzamiento y tracción', 'Conseguir los primeros clientes', 'Lanzamiento en siete días, canales de bajo costo, ventas y confianza'],
           ],
         },
-        subsections: [
-          {
-            h3: 'La señal de que la base ya está lista',
-            body: [
-              'No hay que esperar a que todo esté perfecto para abrir la llave del tráfico, pero sí hay que poder responder tres preguntas sin dudar: a dónde llega la gente, qué queremos que haga ahí, y cómo nos enteramos de que lo hizo. Si alguna de las tres se responde con un quizá, todavía es temprano para invertir.',
-            ],
-            list: {
-              variant: 'check',
-              items: [
-                'Hay un lugar propio a dónde llevar a la gente, no solo un perfil de red social.',
-                'Está definido qué acción cuenta como contacto de valor.',
-                'Ese contacto se registra en algún lado que se pueda revisar después.',
-                'Alguien tiene la responsabilidad de responderle a quien escriba.',
-              ],
-            },
-          },
-          {
-            h3: 'Qué se documenta y para qué',
-            body: [
-              'Cada decisión que se toma sin escribir se vuelve a discutir en tres meses. Documentar el posicionamiento, los criterios de contenido y lo que se considera un contacto de valor no es burocracia: es lo que hace que la operación siga siendo la misma cuando cambia quien la ejecuta.',
-            ],
-          },
+      },
+      {
+        h2: 'El sitio y las redes: dar algo útil primero',
+        body: [
+          'El inicio del sitio se planeó para que la persona hiciera algo desde el primer momento: responder un diagnóstico corto y recibir una guía según lo que necesitaba mejorar. La línea que lo resume es «No leas sobre Growth Bro, aplícalo».',
+          'En los reels, las portadas usan siempre la misma fórmula: una persona, un fondo oscuro y una frase corta en letras grandes. Así el perfil se reconoce aunque cambie el tema.',
         ],
       },
       {
-        h2: 'Qué resultó: una operación que quedó en pie',
+        h2: 'Qué quedó',
         body: [
-          'La agencia pasó de no tener marketing propio a tener posicionamiento, sitio web, medición y una rutina de contenido. De ese trabajo salieron proyectos concretos: la estrategia digital de AIISO Consulting se hizo junto a la agencia.',
-          'No tengo cifras públicas de la operación interna y no corresponde inventarlas. Lo que reclamo como resultado es haber montado la operación completa desde cero y haberla dejado funcionando.',
+          'Una marca con una idea clara y piezas que se ven de la misma familia. El sitio ya no está en línea, por eso este caso muestra el diseño y no un enlace. Tampoco hay cifras públicas del proyecto, así que no las pongo.',
         ],
         list: {
           variant: 'check',
           items: [
-            'Posicionamiento definido y aplicado en todas las superficies.',
-            'Sitio web propio, con la promesa de la agencia por escrito.',
-            'Una rutina de contenido con dueño y frecuencia, no dependiente del ánimo de la semana.',
-            'Proyectos de cliente que salieron con la agencia, como AIISO Consulting.',
-          ],
-        },
-      },
-      {
-        h2: 'Qué me llevé',
-        list: {
-          variant: 'ul',
-          items: [
-            'Montar algo desde cero enseña más que optimizar algo existente: te obliga a justificar cada pieza que agregas.',
-            'La superficie es tentadora porque se ve. La base es la que decide si la superficie sirve.',
-            'Una rutina modesta que se cumple vence a un plan ambicioso que se abandona.',
-            'El trabajo interno necesita el mismo método que el trabajo facturable, o no sobrevive al primer mes ocupado.',
+            'Logo e identidad.',
+            'Tres tomos diseñados de la portada a la última página.',
+            'Sitio web: estructura del inicio y línea visual.',
+            'Contenido y portadas para reels e Instagram.',
           ],
         },
       },
@@ -1545,39 +1474,35 @@ export const trabajo = [
 
     faq: [
       {
-        q: '¿Qué se monta primero cuando una empresa no tiene nada de marketing?',
-        a: 'El posicionamiento y el sitio propio, en ese orden, y la definición de qué cuenta como contacto de valor. Suena menos emocionante que abrir las redes, pero es lo que hace que todo lo que venga después se acumule en vez de dispersarse. Publicar sin base produce actividad, no clientes.',
+        q: '¿Qué era GrowthBro?',
+        a: 'Una incubadora de negocios. Ayudaba a emprendedores a validar una idea, armar una oferta y conseguir sus primeros clientes.',
       },
       {
-        q: '¿Cuánto tarda en verse resultado de una operación montada desde cero?',
-        a: 'Depende de si vas a comprar demanda o a construirla. Con canales pagos las primeras señales llegan en semanas, porque estás alquilando atención. Con contenido y orgánico, el horizonte es de meses. Lo honesto es decidir desde el principio cuál de los dos caminos vas a financiar, porque mezclar las expectativas es lo que frustra a los equipos.',
+        q: '¿Puedes convertir mi método en una guía como estas?',
+        a: 'Sí. Lo primero es ordenar el contenido: qué etapa resuelve cada guía y qué debe poder hacer la persona al terminarla. Después viene el diseño de la portada y de las páginas.',
       },
       {
-        q: '¿Esto sirve para una empresa que no es agencia?',
-        a: 'Sí, el orden es el mismo. La diferencia es que en una agencia el problema no es de conocimiento sino de prioridad: saben qué hacer y no lo hacen. En otras empresas el reto suele ser el contrario, hay disposición pero no criterio para saber por dónde empezar.',
-      },
-      {
-        q: '¿Qué necesito para que la operación no se muera a los dos meses?',
-        a: 'Un dueño para cada tarea y una frecuencia que aguante tu semana real, no la ideal. La causa más común de muerte de un plan de marketing interno no es la falta de ideas: es un calendario diseñado para una semana que nunca ocurre.',
+        q: '¿Trabajas la marca completa o solo una parte?',
+        a: 'De las dos formas. En GrowthBro hice la identidad, las guías, el sitio y las redes. Si ya tienes una marca, puedo partir de ella y diseñar solo lo que falta.',
       },
     ],
 
     related: [
-      { path: '/servicios/', label: 'Servicios', note: 'Las piezas sueltas de esta operación, explicadas una por una.' },
-      { path: '/trabajo/aiiso-consulting/', label: 'Caso AIISO Consulting', note: 'El proyecto de cliente que salió de esta operación, hecho junto a la agencia.' },
-      { path: '/servicios/seo-sem/', label: 'SEO y SEM', note: 'Cómo se hace encontrable la presencia propia una vez está montada.' },
-      { path: '/perfil/', label: 'Sobre mí', note: 'Los +6 años y las 24+ marcas detrás de este criterio de montaje.' },
+      { path: '/trabajo/aiiso-consulting/', label: 'Caso AIISO Consulting', note: 'Un proyecto de cliente que hice junto a GrowthBro.' },
+      { path: '/trabajo/oasis/', label: 'Caso oasis', note: 'Otra identidad construida desde una sola idea.' },
+      { path: '/servicios/', label: 'Servicios', note: 'En qué te puedo ayudar, explicado pieza por pieza.' },
+      { path: '/perfil/', label: 'Sobre mí', note: 'Quién hace el trabajo y de dónde viene.' },
     ],
 
     image: {
-      src: '/og/growthbro-operacion-marketing.png',
-      alt: 'Sitio web de GrowthBro y piezas de la operación de marketing que Iván Santiago Duarte montó desde cero para la agencia',
+      src: '/og/growthbro-incubadora-portal.png',
+      alt: 'El logo de Growth Bro Consulting encendido en el centro de un portal de dos bandas curvas moradas',
       width: 1200,
       height: 630,
     },
 
     schemaType: 'CreativeWork',
-    updated: '2026-08-24',
+    updated: '2026-12-06',
     priority: 0.7,
   },
 
