@@ -404,6 +404,136 @@ export const trabajo = [
   },
 
   // ──────────────────────────────────────────────────────────────────────────
+  // 1c. BIMO Academy (producto propio). Datos del README del repo
+  //     SDuarteCorredor/BIMO-academy al 2026-12-06.
+  // ──────────────────────────────────────────────────────────────────────────
+  {
+    path: '/trabajo/bimo-academy/',
+    cluster: 'trabajo',
+    parent: '/trabajo/',
+    navLabel: 'BIMO Academy',
+
+    metaTitle: 'BIMO Academy: academia en línea que se aprende haciendo',
+    metaDescription:
+      'BIMO Academy es mi academia en línea: 17 cursos de código, IA, marketing y diseño, con SQL, Python y terminal en el navegador y una asistente que responde sin IA.',
+    h1: 'Una academia donde se aprende haciendo: así construí BIMO Academy',
+    keywords: [
+      'plataforma de cursos en línea',
+      'academia de marketing e ia',
+      'aprender sql en el navegador',
+      'producto educativo con react y supabase',
+      'bimo academy',
+    ],
+
+    caseMeta: {
+      client: 'Producto propio',
+      year: '2026',
+      role: 'Concepto, marca, diseño de producto, contenido y desarrollo.',
+      scope: ['Producto', 'UX', 'Contenido educativo', 'React', 'Supabase'],
+      headline: '17 cursos publicados',
+      externalUrl: 'https://bimo.ivansantiagoduarte.com/?utm_source=portafolio&utm_medium=web&utm_campaign=caso-bimo',
+      externalLabel: 'Entrar a BIMO Academy',
+    },
+
+    intent: {
+      type: 'comercial',
+      query: 'crear una plataforma de cursos en línea',
+      audience:
+        'Equipos, docentes y negocios que quieren enseñar en línea con algo más que videos: práctica, seguimiento y certificados.',
+      problem:
+        'Cursos que son una lista de videos: nadie practica, nadie sabe si entendió y el alumno abandona en la segunda semana.',
+      outcome:
+        'Ver cómo se arma una academia donde cada módulo se hace, se corrige al instante y se repasa, con un asistente que conoce el contenido.',
+    },
+
+    tldr: [
+      'BIMO Academy es mi academia en línea de código, IA, marketing y diseño, publicada en bimo.ivansantiagoduarte.com.',
+      'Hoy tiene 17 cursos disponibles en cuatro escuelas, y rutas que encadenan varios cursos.',
+      'Se aprende haciendo: SQL, Python y una terminal de práctica corren dentro del navegador, sin instalar nada.',
+      'Nova, la asistente, responde sin IA ni conexión: busca en unas 3.500 entradas armadas con el contenido real de los cursos.',
+      'Cada curso termina con un certificado que se verifica con un enlace. Son cursos de educación informal.',
+    ],
+
+    lead:
+      'La mayoría de los cursos en línea son una lista de videos. Se ven, se olvidan y nadie sabe si se entendió. BIMO Academy la armé al revés: cada módulo se lee y se hace, los ejercicios se corrigen solos y lo visto vuelve en forma de repaso. Este es el detalle de cómo está construida.',
+    ctaInline: { label: 'Hablemos de tu plataforma', href: 'whatsapp' },
+
+    sections: [
+      {
+        h2: 'Escuelas, rutas y cursos',
+        body: [
+          'La academia se ordena en cuatro escuelas: Marketing, Inteligencia artificial, Diseño y Programación. Cada escuela tiene cursos de un tema y rutas que encadenan varios, como la de desarrollo full stack, que va de la terminal a una aplicación publicada.',
+          'Al entrar, una bienvenida corta pregunta la escuela, el nivel y cuántos minutos al día tienes, y con eso arma tu ruta. Lo que todavía no está montado se muestra con candado y nunca se recomienda como punto de partida.',
+        ],
+      },
+      {
+        h2: 'Práctica que se corrige sola',
+        body: [
+          'Los laboratorios corren en el navegador: SQL sobre una base de datos de práctica, Python real y una terminal donde se pueden ensayar comandos sin miedo a dañar nada.',
+          'Cada módulo combina ejercicios de completar, predecir el resultado, arreglar algo roto y un reto sin ayuda. La respuesta llega al instante, sin esperar a que alguien revise.',
+        ],
+        list: {
+          variant: 'check',
+          title: 'Lo que acompaña a cada curso',
+          items: [
+            'Cards de repaso y glosario con lo que ya viste, para que vuelva la semana siguiente.',
+            'Un desafío aplicado a tu negocio o tu trabajo.',
+            'Certificado en PDF con un código que cualquiera puede verificar.',
+            'Grupos con código de acceso, calendario, tareas y un panel para el profesor.',
+          ],
+        },
+      },
+      {
+        h2: 'Nova: una asistente que conoce el contenido',
+        body: [
+          'Nova es la asistente de la academia, una criatura de la misma familia de Lumi. Se abre con un atajo de teclado o desde el bloque de abajo a la derecha.',
+          'No usa IA ni necesita conexión: busca en unas 3.500 entradas armadas con el catálogo, los pasos, el glosario y los comandos de los cursos, y le da más peso al paso donde está el alumno. También lee en voz alta y acepta dictado.',
+        ],
+      },
+      {
+        h2: 'Cómo está hecha',
+        body: [
+          'React, Vite y Tailwind en la interfaz; Supabase para las cuentas, el progreso y los certificados, con reglas de acceso por fila en cada tabla. La marca es un azul propio con crema y la tipografía Geist.',
+          'Los cursos de BIMO Academy son educación informal: no conducen a título ni a certificado de aptitud ocupacional.',
+        ],
+      },
+    ],
+
+    faq: [
+      {
+        q: '¿Qué se puede estudiar en BIMO Academy?',
+        a: 'Cursos de marketing, inteligencia artificial, diseño y video, y programación: SQL, Python, web, backend y una aplicación full stack. El primer módulo de cada curso es gratis.',
+      },
+      {
+        q: '¿Nova usa inteligencia artificial?',
+        a: 'No. Nova busca en un índice armado con el contenido real de los cursos, así que responde sin conexión y sin inventar. Eso la hace rápida y predecible.',
+      },
+      {
+        q: '¿Puedes construir una plataforma así para mi empresa?',
+        a: 'Sí. La misma forma de trabajo sirve para formación interna, cursos para clientes o una academia de marca. Lo primero es definir qué tiene que poder hacer el alumno al terminar.',
+      },
+    ],
+
+    related: [
+      { path: '/aprende/', label: 'Aprende conmigo', note: 'Los cursos de BIMO Academy y las formas de estudiar.' },
+      { path: '/trabajo/lumi/', label: 'Caso Lumi', note: 'El otro producto propio, de la misma familia de Nova.' },
+      { path: '/servicios/', label: 'Servicios', note: 'Producto con IA, marca y marketing para tu negocio.' },
+      { path: '/contacto/', label: 'Contacto', note: 'Si quieres enseñar en línea con práctica de verdad, hablemos.' },
+    ],
+
+    image: {
+      src: '/og/bimo-academy-academia-en-linea.png',
+      alt: 'Nova, la asistente de BIMO Academy, junto al nombre BIMO academy y la frase código, IA, marketing y diseño, sobre fondo azul',
+      width: 1200,
+      height: 630,
+    },
+
+    schemaType: 'CreativeWork',
+    updated: '2026-12-06',
+    priority: 0.75,
+  },
+
+  // ──────────────────────────────────────────────────────────────────────────
   // 2. Bio Laboratorios
   // ──────────────────────────────────────────────────────────────────────────
   {

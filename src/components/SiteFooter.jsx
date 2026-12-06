@@ -41,7 +41,7 @@ export function SiteFooter() {
               <span className="sr-only">Iván Santiago Duarte, inicio</span>
             </Link>
             <p className="mt-5 max-w-xs text-pretty text-sm leading-relaxed text-muted">
-              Marketing digital, diseño y producto con IA. Trabajo con marcas, enseño en mi aula
+              Marketing digital, diseño y producto con IA. Trabajo con marcas, enseño en BIMO Academy
               y publico recursos abiertos, desde Bogotá para toda Latinoamérica.
             </p>
 
@@ -83,7 +83,7 @@ export function SiteFooter() {
                       onClick={() => trackOutbound(aulaUrl('/', 'footer'), 'Aula footer')}
                       className="footer-link"
                     >
-                      Mi aula ↗
+                      BIMO Academy ↗
                     </a>
                   </li>
                   <li><Link to="/recursos/" className="footer-link">Recursos</Link></li>

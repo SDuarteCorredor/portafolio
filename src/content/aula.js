@@ -2,7 +2,7 @@
 // AULA — la segunda puerta de la marca: «Aprende conmigo».
 //
 // El aula vive en otro sitio (bimo.ivansantiagoduarte.com, repo
-// SDuarteCorredor/compas-academy). Este archivo es lo único que el portafolio
+// SDuarteCorredor/BIMO-academy). Este archivo es lo único que el portafolio
 // sabe de ella: los cursos publicados, las formas de aprender y el aviso legal.
 // Los resúmenes de los cursos salen del catálogo del aula
 // (compas-academy/src/content/catalogo.js); si cambian allá, se copian acá.
@@ -45,8 +45,7 @@ export const courses = [
     level: 'Principiante',
     modules: 12,
     area: 'Marketing',
-    summary:
-      'Qué es el marketing de verdad, a quién le vendes, cómo te encuentran y cómo saber si funciona.',
+    summary: 'Qué es el marketing de verdad, a quién le vendes, cómo te encuentran y cómo saber si funciona. Para quien empieza de cero.',
   },
   {
     slug: 'ia-en-el-trabajo',
@@ -54,8 +53,7 @@ export const courses = [
     level: 'Principiante',
     modules: 8,
     area: 'IA',
-    summary:
-      'Usar asistentes de IA para escribir, investigar y analizar: qué pedir, cómo revisar lo que entregan y dónde no confiar.',
+    summary: 'Usar asistentes de IA para escribir, investigar y analizar sin depender de trucos: qué pedir, cómo revisar y dónde no confiar.',
   },
   {
     slug: 'diseno-grafico-desde-cero',
@@ -63,26 +61,23 @@ export const courses = [
     level: 'Principiante',
     modules: 8,
     area: 'Diseño',
-    summary:
-      'Jerarquía, color, tipografía, retícula e imágenes para que tus piezas se vean profesionales y se lean, en la herramienta que uses.',
+    summary: 'Jerarquía, color, tipografía, retícula, imágenes y piezas para redes: lo necesario para que tus diseños se vean profesionales y se lean, en Figma, Canva o la herramienta que uses.',
   },
   {
     slug: 'sql-desde-cero',
     title: 'SQL desde cero',
     level: 'Principiante',
     modules: 8,
-    area: 'Datos',
-    summary:
-      'Consultar, filtrar, resumir y unir tablas escribiendo SQL de verdad en el navegador, sin instalar nada.',
+    area: 'Programación',
+    summary: 'Consultar, filtrar, resumir, crear y unir tablas escribiendo SQL de verdad en el navegador, sin instalar nada.',
   },
   {
     slug: 'python-desde-cero',
     title: 'Python desde cero',
     level: 'Principiante',
-    modules: 8,
+    modules: 11,
     area: 'Programación',
-    summary:
-      'Programar paso a paso: cada clase termina con un ejercicio que corre en tu computador.',
+    summary: 'Programar paso a paso con dos pantallas: aquí la guía, en VS Code tu código.',
   },
   {
     slug: 'economia-del-marketing',
@@ -90,8 +85,7 @@ export const courses = [
     level: 'Avanzado',
     modules: 7,
     area: 'Marketing',
-    summary:
-      'Márgenes, ROAS, CAC, LTV, atribución y pruebas A/B: saber si una campaña gana plata y defender el presupuesto con números.',
+    summary: 'Saber si una campaña gana plata, cuánto invertir, medir qué la causa y defender el presupuesto con números.',
   },
   {
     slug: 'estrategia-y-crecimiento',
@@ -99,8 +93,87 @@ export const courses = [
     level: 'Avanzado',
     modules: 8,
     area: 'Marketing',
-    summary:
-      'Decidir precios, a qué clientes priorizar, cómo retener y qué palanca de crecimiento mover, con números.',
+    summary: 'Decidir precios, repartir el esfuerzo entre clientes, retener y elegir qué palanca de crecimiento mover, con números.',
+  },
+  {
+    slug: 'api-de-whatsapp',
+    title: 'API de WhatsApp para negocios',
+    level: 'Principiante',
+    modules: 8,
+    area: 'Marketing',
+    summary: 'Para quien quiere ofrecer servicios de WhatsApp a negocios y todavía no entiende la API: las palabras, las reglas, los costos, un primer mensaje de prueba y cómo armar la oferta.',
+  },
+  {
+    slug: 'ia-sin-enredos',
+    title: 'IA sin enredos',
+    level: 'Principiante',
+    modules: 9,
+    area: 'IA',
+    summary: 'Para empezar de verdad desde cero: el navegador, crear tu cuenta, conversar con Claude, mandarle una foto, qué son los modelos y los créditos, y cómo no caer en estafas.',
+  },
+  {
+    slug: 'construir-con-ia',
+    title: 'Construir con modelos de IA',
+    level: 'Intermedio',
+    modules: 8,
+    area: 'IA',
+    summary: 'Programar con IA, no solo usarla: llamar a un modelo desde Python, armar prompts como código, leer respuestas en JSON, darle herramientas, manejar errores y costos, protegerte de la inyección de instrucciones y medir cuánto acierta.',
+  },
+  {
+    slug: 'ia-con-tus-datos',
+    title: 'IA con tus datos (RAG)',
+    level: 'Intermedio',
+    modules: 8,
+    area: 'IA',
+    summary: 'Que un modelo de IA responda con los documentos de tu empresa y diga de dónde lo sacó: partir documentos, convertirlos en vectores, buscar por significado, guardar el índice en SQLite, responder con citas y medir qué falla.',
+  },
+  {
+    slug: 'lenguaje-del-montaje',
+    title: 'Lenguaje del montaje',
+    level: 'Principiante',
+    modules: 8,
+    area: 'Diseño',
+    summary: 'Antes del programa, el oficio: planos, continuidad, dónde cortar, ritmo y cómo se arma una historia con lo que se grabó.',
+  },
+  {
+    slug: 'edicion-con-davinci-resolve',
+    title: 'Edición con DaVinci Resolve',
+    level: 'Principiante',
+    modules: 9,
+    area: 'Diseño',
+    summary: 'El editor profesional que es gratis: de importar el material a entregar el video, pasando por audio, títulos, subtítulos y multicámara.',
+  },
+  {
+    slug: 'herramientas-del-desarrollador',
+    title: 'Herramientas del desarrollador',
+    level: 'Principiante',
+    modules: 8,
+    area: 'Programación',
+    summary: 'El primer curso de la ruta de desarrollo: instalar Python, VS Code y Git, moverte en VS Code y en la terminal, guardar versiones con Git, trabajar en GitHub y publicar con Vercel.',
+  },
+  {
+    slug: 'web-desde-cero',
+    title: 'Web desde cero: HTML, CSS y JavaScript',
+    level: 'Principiante',
+    modules: 8,
+    area: 'Programación',
+    summary: 'Construye la página de un negocio paso a paso: estructura con HTML, diseño con CSS que se adapta al celular e interacción con JavaScript, hasta publicarla en internet.',
+  },
+  {
+    slug: 'backend-desde-cero',
+    title: 'Backend desde cero con Python',
+    level: 'Principiante',
+    modules: 8,
+    area: 'Programación',
+    summary: 'Lo que pasa detrás de una aplicación: Python conectado a una base de datos y una API con FastAPI que valida, guarda y responde datos, con pruebas automáticas y los secretos bien cuidados.',
+  },
+  {
+    slug: 'aplicacion-full-stack',
+    title: 'Tu primera aplicación full stack',
+    level: 'Intermedio',
+    modules: 6,
+    area: 'Programación',
+    summary: 'Junta SQL, Python, la API y la página en una aplicación de verdad: una página que le habla a tu API con fetch, muestra los datos, envía un formulario, maneja los errores y se publica.',
   },
 ]
 
@@ -116,7 +189,7 @@ export const method = [
   },
   {
     title: 'Repaso para que no se olvide',
-    body: 'El aula te devuelve a lo que ya viste para que lo recuerdes la semana siguiente, no solo el día del examen.',
+    body: 'BIMO Academy te devuelve a lo que ya viste para que lo recuerdes la semana siguiente, no solo el día del examen.',
   },
   {
     title: 'Certificado verificable',
@@ -125,7 +198,7 @@ export const method = [
 ]
 
 const groupMessage = encodeURIComponent(
-  'Hola Iván, quiero información de las clases en grupo y en vivo del aula.',
+  'Hola Iván, quiero información de las clases en grupo y en vivo de BIMO Academy.',
 )
 
 /**
@@ -182,7 +255,7 @@ export const doors = {
     {
       n: '02',
       title: 'Aprende conmigo',
-      body: 'Cursos de marketing, IA, diseño y datos en mi aula, con práctica que se corrige sola. El primer módulo es gratis.',
+      body: 'Cursos de código, IA, marketing y diseño en BIMO Academy, mi academia en línea, con práctica que se corrige sola. El primer módulo es gratis.',
       cta: 'Ver los cursos',
       to: '/aprende/',
     },
@@ -199,9 +272,9 @@ export const doors = {
 /** Sección «Aprende conmigo» de la home. */
 export const homeAula = {
   eyebrow: 'Aprende conmigo',
-  title: 'Mi *aula*.',
+  title: 'BIMO *Academy*.',
   body: 'Lo que aplico con marcas también lo enseño. Cursos en línea con práctica que se corrige sola, un desafío aplicado a tu negocio, repaso y certificado verificable. Empiezas gratis con el primer módulo, sin tarjeta.',
-  primary: { label: 'Entrar al aula', aulaPath: '/' },
+  primary: { label: 'Entrar a BIMO Academy', aulaPath: '/' },
   secondary: { label: 'Cursos, formas de aprender y preguntas →', to: '/aprende/' },
   shown: 3,
 }
@@ -229,7 +302,7 @@ export const aprende = [
       'curso de sql gratis en el navegador',
       'curso de python desde cero',
       'curso de ia para el trabajo',
-      'aula iván santiago duarte',
+      'bimo academy',
     ],
 
     intent: {
@@ -240,7 +313,7 @@ export const aprende = [
       problem:
         'Los cursos que existen son horas de video sin práctica: terminas sin saber si de verdad aprendiste a hacerlo.',
       outcome:
-        'Saber qué cursos hay, cómo se aprende en el aula, cuánto cuesta cada forma de estudiar y por dónde empezar gratis.',
+        'Saber qué cursos hay, cómo se aprende en BIMO Academy, cuánto cuesta cada forma de estudiar y por dónde empezar gratis.',
     },
 
     tldr: [
@@ -253,14 +326,14 @@ export const aprende = [
 
     lead:
       'Además de trabajar con marcas, enseño. Mi academia, BIMO Academy, está en bimo.ivansantiagoduarte.com y la armé con lo que me habría gustado tener cuando empecé: menos video, más práctica, y casos de negocios reales en lugar de ejemplos de manual. Cada curso empieza con un módulo gratis, sin tarjeta, para que veas cómo se aprende antes de decidir nada.',
-    ctaInline: { label: 'Entrar al aula', href: aulaUrl('/', 'pagina-aprende-lead') },
+    ctaInline: { label: 'Entrar a BIMO Academy', href: aulaUrl('/', 'pagina-aprende-lead') },
     ctaNote: 'Primer módulo gratis, sin tarjeta.',
 
     sections: [
       {
-        h2: 'Qué es el aula y cómo se aprende',
+        h2: 'Qué es BIMO Academy y cómo se aprende',
         body: [
-          'El aula es una plataforma propia, no un canal de videos. Cada módulo se lee y se hace: explicación corta, ejercicios que se corrigen al instante y un desafío que aplicas a tu propio negocio o trabajo.',
+          'BIMO Academy es una plataforma propia, no un canal de videos. Cada módulo se lee y se hace: explicación corta, ejercicios que se corrigen al instante y un desafío que aplicas a tu propio negocio o trabajo.',
           'La enseño yo, con lo que uso todos los días en los proyectos que ves en /trabajo/. Por eso los ejemplos son de negocios colombianos y los números son los que de verdad se miran en una cuenta de pauta o en una tienda.',
         ],
         list: {
@@ -275,7 +348,7 @@ export const aprende = [
           'Cinco cursos para empezar desde cero y dos avanzados para quien ya maneja presupuesto. Todos se toman en línea y el primer módulo de cada uno está abierto.',
         ],
         table: {
-          caption: 'Cursos publicados en el aula, con nivel y número de módulos',
+          caption: 'Cursos publicados en BIMO Academy, con nivel y número de módulos',
           head: ['Curso', 'Nivel', 'Módulos', 'Qué aprendes'],
           rows: courses.map((c) => [c.title, c.level, String(c.modules), c.summary]),
         },
@@ -297,7 +370,7 @@ export const aprende = [
         h2: 'Qué recibes al terminar y qué no',
         body: [
           'Al completar un curso recibes un certificado con enlace de verificación, útil para mostrar en tu hoja de vida o en LinkedIn qué estudiaste y cuándo.',
-          `Lo digo claro porque importa: ${AULA_LEGAL} Los cursos del aula son educación informal según el Decreto 1075 de 2015. No son un programa técnico, tecnológico ni universitario, y no reemplazan uno.`,
+          `Lo digo claro porque importa: ${AULA_LEGAL} Los cursos de BIMO Academy son educación informal según el Decreto 1075 de 2015. No son un programa técnico, tecnológico ni universitario, y no reemplazan uno.`,
         ],
         list: {
           variant: 'ul',
@@ -314,7 +387,7 @@ export const aprende = [
     faq: [
       {
         q: '¿Los cursos de marketing digital son gratis?',
-        a: 'El primer módulo de cada curso es gratis y no pide tarjeta. Así puedes ver cómo se aprende en el aula antes de decidir si sigues. Las clases en grupo se coordinan por mensaje y la clase personalizada cuesta $50.000 por 30 minutos o $90.000 por 60 minutos.',
+        a: 'El primer módulo de cada curso es gratis y no pide tarjeta. Así puedes ver cómo se aprende en BIMO Academy antes de decidir si sigues. Las clases en grupo se coordinan por mensaje y la clase personalizada cuesta $50.000 por 30 minutos o $90.000 por 60 minutos.',
       },
       {
         q: '¿Necesito saber algo antes de empezar?',
@@ -330,7 +403,7 @@ export const aprende = [
       },
       {
         q: '¿Puedo estudiar desde fuera de Colombia?',
-        a: 'Sí. El aula es en línea y los módulos a tu ritmo se hacen a cualquier hora. Las clases en vivo y las personalizadas usan la hora de Colombia, así que conviene revisar la diferencia horaria antes de agendar.',
+        a: 'Sí. BIMO Academy es en línea y los módulos a tu ritmo se hacen a cualquier hora. Las clases en vivo y las personalizadas usan la hora de Colombia, así que conviene revisar la diferencia horaria antes de agendar.',
       },
     ],
 
@@ -354,7 +427,7 @@ export const aprende = [
 
     image: {
       src: '/og/cursos-marketing-digital-aula-ivan-santiago-duarte.png',
-      alt: 'Tarjeta del aula de Iván Santiago Duarte con el titular de la página de cursos de marketing digital',
+      alt: 'Tarjeta de BIMO Academy, la academia de Iván Santiago Duarte con el titular de la página de cursos de marketing digital',
       width: 1200,
       height: 630,
     },
