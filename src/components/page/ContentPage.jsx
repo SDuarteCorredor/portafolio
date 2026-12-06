@@ -168,7 +168,7 @@ function CaseLink({ meta, variant = 'inline' }) {
  *   que lea tres pantallas de texto. `children` sigue yendo después del cuerpo,
  *   que es donde tiene sentido un índice que se consulta al final.
  */
-export function ContentPage({ page, children, afterHeader, projectsFirst = false }) {
+export function ContentPage({ page, children, afterHeader, projectsFirst = false, withLanding = false }) {
   // La cabecera se maqueta distinto según haya portada o no, y PageArt es quien
   // sabe si esta ruta tiene una.
   // En el hub de trabajo no hay portada: el titular va corto y los proyectos
@@ -176,8 +176,9 @@ export function ContentPage({ page, children, afterHeader, projectsFirst = false
   const hasArt = !projectsFirst && hasPageArt(page)
 
   return (
-    <article className="container-x pb-24 pt-32 md:pt-36">
-      <Breadcrumbs path={page.path} />
+    <article className={'container-x pb-24 ' + (withLanding ? 'pt-20' : 'pt-32 md:pt-36')}>
+      {/* Con landing, las migas y el H1 ya están arriba: aquí solo va el detalle. */}
+      {!withLanding && <Breadcrumbs path={page.path} />}
 
       {/* Cabecera a dos columnas cuando la página tiene portada.
           Puesta debajo del texto, la portada caía fuera de la primera pantalla:
@@ -186,6 +187,7 @@ export function ContentPage({ page, children, afterHeader, projectsFirst = false
           tipografía. Al lado del titular entra en el primer vistazo, que es
           para lo que existe. Sin portada, la columna de texto ocupa todo el
           ancho como antes. */}
+      {!withLanding && (
       <header className={hasArt ? 'grid gap-x-12 gap-y-10 lg:grid-cols-12' : ''}>
         <div className={hasArt ? 'lg:col-span-7' : ''}>
           <div className="flex flex-wrap items-start justify-between gap-x-8 gap-y-5">
@@ -231,6 +233,7 @@ export function ContentPage({ page, children, afterHeader, projectsFirst = false
           </div>
         )}
       </header>
+      )}
 
       {projectsFirst && afterHeader}
 
