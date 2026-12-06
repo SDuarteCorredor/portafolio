@@ -48,13 +48,13 @@ export function About() {
                   Punto 21: el alt describe la escena y el contexto, no repite
                   el nombre a secas ni amontona palabras clave. */}
               <picture>
-                <source srcSet="/img/ivan-santiago-duarte-especialista-marketing-digital-bogota.avif" type="image/avif" />
-                <source srcSet="/img/ivan-santiago-duarte-especialista-marketing-digital-bogota.webp" type="image/webp" />
+                <source srcSet="/img/ivan-santiago-duarte-retrato-fondo-azul.avif" type="image/avif" />
+                <source srcSet="/img/ivan-santiago-duarte-retrato-fondo-azul.webp" type="image/webp" />
                 <img
-                  src="/img/ivan-santiago-duarte-especialista-marketing-digital-bogota.png"
-                  alt="Iván Santiago Duarte, especialista en marketing digital, retratado en Bogotá"
-                  width="1200"
-                  height="1500"
+                  src="/img/ivan-santiago-duarte-retrato-fondo-azul.jpg"
+                  alt="Iván Santiago Duarte de perfil, con buzo crema, en un estudio de fondo azul"
+                  width="864"
+                  height="1080"
                   loading="lazy"
                   decoding="async"
                   className="absolute inset-0 h-full w-full object-cover"
