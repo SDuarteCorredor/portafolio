@@ -186,7 +186,7 @@ export const core = [
       {
         path: '/trabajo/',
         label: 'Casos y proyectos',
-        note: 'Los nueve proyectos con tipo, año y resultado, para ver el método aplicado y no solo descrito.',
+        note: 'Los proyectos con tipo, año y resultado, para ver el método aplicado y no solo descrito.',
       },
       {
         path: '/aprende/',
@@ -498,7 +498,7 @@ export const core = [
       {
         path: '/trabajo/',
         label: 'Casos y proyectos',
-        note: 'Los nueve casos donde estos servicios se ven aplicados y combinados de verdad.',
+        note: 'Los casos donde estos servicios se ven aplicados y combinados de verdad.',
       },
       {
         path: '/contacto/',
@@ -530,8 +530,8 @@ export const core = [
 
     metaTitle: 'Portafolio de casos: marketing, marca y producto',
     metaDescription:
-      'Nueve proyectos reales: +278% en ventas con Bio Laboratorios, +120% con Nona Gastro Bar, e-commerce, marca y la app Lumi. Mira cada caso por dentro.',
-    h1: 'Nueve proyectos, de una identidad de marca a una app con IA en producción',
+      'Proyectos reales: +278% en ventas con Bio Laboratorios, +120% con Nona Gastro Bar, e-commerce, marca y la app Lumi. Mira cada caso por dentro.',
+    h1: 'Trabajo que se ve: de una identidad de marca a una app con IA en producción',
     keywords: [
       'portafolio marketing digital colombia',
       'casos de éxito marketing digital',
@@ -559,17 +559,17 @@ export const core = [
     ],
 
     lead:
-      'Un portafolio sirve para una sola cosa: que no tengas que creerme. Acá están los nueve proyectos que mejor explican cómo trabajo, ordenados por lo que resolvían y no por lo bonitos que quedaron. Algunos son de marca, otros de tienda y pauta, uno es una operación de marketing montada desde cero y otro es un producto propio con IA que está desplegado. Cada ficha cuenta el problema, lo que hice y hasta dónde llega lo que puedo afirmar.',
+      'Un portafolio sirve para una sola cosa: que no tengas que creerme. Acá están los proyectos que mejor explican cómo trabajo, ordenados por lo que resolvían y no por lo bonitos que quedaron. Algunos son de marca, otros de tienda y pauta, uno es una operación de marketing montada desde cero y otro es un producto propio con IA que está desplegado. Cada ficha cuenta el problema, lo que hice y hasta dónde llega lo que puedo afirmar.',
     ctaInline: { label: 'Quiero algo así para mi marca', href: 'whatsapp' },
 
     sections: [
       {
-        h2: 'Los nueve casos de un vistazo',
+        h2: 'Todos los proyectos de un vistazo',
         body: [
           'La tabla es el índice del cluster: cada fila enlaza a la ficha completa del proyecto. Bio Laboratorios aparece sin año porque el trabajo se dio por etapas y prefiero no ponerle una fecha que no me consta.',
         ],
         table: {
-          caption: 'Los nueve proyectos: tipo de trabajo, año y resultado documentado',
+          caption: 'Los proyectos: tipo de trabajo, año y resultado documentado',
           head: ['Proyecto', 'Tipo', 'Año', 'Resultado', 'Ficha'],
           rows: [
             [
@@ -747,7 +747,7 @@ export const core = [
       },
       {
         q: '¿Tienes casos en mi industria?',
-        a: 'Los nueve casos cubren gastronomía, e-commerce de consumo, consultoría, operación de agencia y producto digital propio. Si tu categoría no está en esa lista, lo relevante no es el sector sino el tipo de problema: capturar demanda existente, crear demanda nueva o arreglar la conversión. Escríbeme con tu caso y te digo con franqueza si se parece a algo que ya resolví.',
+        a: 'Los casos cubren gastronomía, e-commerce de consumo, consultoría, operación de agencia y producto digital propio. Si tu categoría no está en esa lista, lo relevante no es el sector sino el tipo de problema: capturar demanda existente, crear demanda nueva o arreglar la conversión. Escríbeme con tu caso y te digo con franqueza si se parece a algo que ya resolví.',
       },
       {
         q: '¿Trabajas con negocios pequeños o solo con marcas grandes?',
@@ -1003,7 +1003,7 @@ export const core = [
       {
         path: '/trabajo/',
         label: 'Casos y proyectos',
-        note: 'La trayectoria contada acá, aplicada en nueve proyectos concretos.',
+        note: 'La trayectoria contada acá, aplicada en proyectos concretos.',
       },
       {
         path: '/servicios/producto-ia/',

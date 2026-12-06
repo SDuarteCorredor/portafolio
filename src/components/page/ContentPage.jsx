@@ -168,10 +168,12 @@ function CaseLink({ meta, variant = 'inline' }) {
  *   que lea tres pantallas de texto. `children` sigue yendo después del cuerpo,
  *   que es donde tiene sentido un índice que se consulta al final.
  */
-export function ContentPage({ page, children, afterHeader }) {
+export function ContentPage({ page, children, afterHeader, projectsFirst = false }) {
   // La cabecera se maqueta distinto según haya portada o no, y PageArt es quien
   // sabe si esta ruta tiene una.
-  const hasArt = hasPageArt(page)
+  // En el hub de trabajo no hay portada: el titular va corto y los proyectos
+  // aparecen de una vez. Lo informativo (resumen, intención, TL;DR) va abajo.
+  const hasArt = !projectsFirst && hasPageArt(page)
 
   return (
     <article className="container-x pb-24 pt-32 md:pt-36">
@@ -197,7 +199,7 @@ export function ContentPage({ page, children, afterHeader }) {
                   'mt-5 max-w-[20ch] text-balance font-grotesk font-extrabold leading-[0.98] tracking-[-0.035em] text-fg ' +
                   // A siete columnas, el tamaño display se come el ancho y parte
                   // el titular en demasiadas líneas.
-                  (hasArt ? 'text-[clamp(2.1rem,5vw,4.2rem)]' : 'text-huge')
+                  (hasArt ? 'text-[clamp(2.1rem,5vw,4.2rem)]' : projectsFirst ? 'text-[clamp(2.2rem,5.4vw,4.6rem)]' : 'text-huge')
                 }
               >
                 {page.h1}
@@ -208,10 +210,12 @@ export function ContentPage({ page, children, afterHeader }) {
             <ShareButton page={page} className="mt-2 shrink-0" />
           </div>
 
-          <ProseP>{page.lead}</ProseP>
+          {!projectsFirst && <ProseP>{page.lead}</ProseP>}
 
           {/* Punto 15 */}
-          <InlineCta cta={page.ctaInline} {...(page.ctaNote ? { note: page.ctaNote } : {})} />
+          {!projectsFirst && (
+            <InlineCta cta={page.ctaInline} {...(page.ctaNote ? { note: page.ctaNote } : {})} />
+          )}
 
           {/* El enlace al trabajo real. Ver CaseLink. En un recurso es el
               repositorio en GitHub. */}
@@ -228,7 +232,15 @@ export function ContentPage({ page, children, afterHeader }) {
         )}
       </header>
 
-      <div>
+      {projectsFirst && afterHeader}
+
+      <div className={projectsFirst ? 'mt-28' : undefined}>
+        {projectsFirst && (
+          <>
+            <ProseP>{page.lead}</ProseP>
+            <InlineCta cta={page.ctaInline} {...(page.ctaNote ? { note: page.ctaNote } : {})} />
+          </>
+        )}
         <CaseMeta meta={page.caseMeta} />
         <RepoMeta meta={page.repoMeta} />
 
@@ -239,7 +251,7 @@ export function ContentPage({ page, children, afterHeader }) {
         <Tldr items={page.tldr} />
       </div>
 
-      {afterHeader}
+      {!projectsFirst && afterHeader}
 
       {/* Punto 16 */}
       {page.sections?.map((s, i) => <Section key={s.h2} section={s} index={i} />)}

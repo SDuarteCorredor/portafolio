@@ -4,7 +4,7 @@ import { childrenOf } from '../content/index.js'
 import { Reveal } from '../components/Reveal'
 import { trackCta } from '../seo/analytics'
 import { work } from '../data'
-import { CaseGrid } from '../components/CaseGrid'
+import { CaseStack } from '../components/CaseStack'
 import { ResourceGrid } from '../components/ResourceCard'
 import { resources } from '../content/recursos.js'
 
@@ -67,22 +67,14 @@ function CardIndex({ pages }) {
   )
 }
 
-/** Grilla de casos con portada — el índice del cluster de trabajo. */
-function WorkGrid({ items }) {
+/** Casos apilados con scroll — lo primero que se ve en /trabajo/. */
+function WorkStack({ items }) {
   return (
-    <section aria-labelledby="cluster-title" className="mt-14">
-      <div className="mb-5 flex items-center gap-3">
-        <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-santi">Índice</span>
-        <span className="h-px w-10 bg-line" />
-      </div>
-
-      <h2 id="cluster-title" className="font-grotesk text-big font-bold leading-[1.06] tracking-[-0.02em]">
-        Los nueve casos
-      </h2>
-
-      <div className="mt-9">
-        <CaseGrid items={items} source="cluster_hub" />
-      </div>
+    <section aria-labelledby="cluster-title" className="mt-12">
+      {/* Sin título visible: los proyectos hablan solos. El H2 queda para
+          lectores de pantalla y para que la jerarquía H1 → H2 → H3 no salte. */}
+      <h2 id="cluster-title" className="sr-only">Proyectos</h2>
+      <CaseStack items={items} source="cluster_hub" />
     </section>
   )
 }
@@ -121,11 +113,11 @@ export default function ClusterHub({ page }) {
     : []
 
   let afterHeader = null
-  if (isWork && cases.length > 0) afterHeader = <Reveal><WorkGrid items={cases} /></Reveal>
+  if (isWork && cases.length > 0) afterHeader = <WorkStack items={cases} />
   if (isResources && resources.length > 0) afterHeader = <Reveal><ResourcesIndex items={resources} /></Reveal>
 
   return (
-    <ContentPage page={page} afterHeader={afterHeader}>
+    <ContentPage page={page} afterHeader={afterHeader} projectsFirst={isWork}>
       {!isWork && !isResources && children.length > 0 && (
         <Reveal>
           <section aria-labelledby="cluster-title" className="mt-16 border-t border-line pt-12">
