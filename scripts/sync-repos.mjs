@@ -29,7 +29,8 @@ const TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || ''
 const API = 'https://api.github.com'
 
 // Repos que nunca son un recurso: el sitio mismo y el README de perfil.
-const ALWAYS_SKIP = new Set(['portafolio', OWNER.toLowerCase()])
+// effata-gel-conductor es personal: nunca debe llegar al sitio aunque sea público.
+const ALWAYS_SKIP = new Set(['portafolio', OWNER.toLowerCase(), 'effata-gel-conductor'])
 const OPT_OUT_TOPICS = new Set(['no-portafolio', 'ocultar-portafolio'])
 
 async function gh(path, { raw = false } = {}) {

@@ -1,7 +1,16 @@
 import { ContentPage } from '../components/page/ContentPage'
+import { landingFor } from '../components/case/landings'
 
-// Páginas de servicio, casos de estudio, perfil y contacto: todas comparten la
-// misma plantilla editorial. Lo que cambia es el contenido, no la estructura.
+// Páginas de servicio, casos de estudio, perfil y contacto. Un caso con landing
+// propia abre con ella; debajo queda el contenido editorial (detalle, FAQ,
+// relacionados) sin repetir la cabecera.
 export default function StandardPage({ page }) {
-  return <ContentPage page={page} />
+  const Landing = landingFor(page.path)
+  if (!Landing) return <ContentPage page={page} />
+  return (
+    <>
+      <Landing page={page} />
+      <ContentPage page={page} withLanding />
+    </>
+  )
 }

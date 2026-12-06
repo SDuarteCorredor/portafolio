@@ -104,7 +104,7 @@ export function Work() {
             onClick={() => trackCta('Ver todos los casos', 'work_header')}
             className="link-underline font-grotesk text-sm text-santi"
           >
-            Ver los 8 casos completos →
+            Ver todo el trabajo →
           </Link>
         </div>
       </Reveal>
