@@ -3,8 +3,8 @@ import { trackOutbound, trackWhatsapp } from '../../../seo/analytics'
 import { Breadcrumbs } from '../../page/Breadcrumbs'
 import { LoopVideo, HorizontalReel, Rise, GrowMedia } from '../LandingKit'
 
-// Landing del caso oasis. Usa la paleta y la tipografía de la marca (Inter), no las
-// del sitio: el caso se ve como oasis aunque el visitante tenga el modo oscuro.
+// Landing del caso OASIS. Usa la paleta y la tipografía de la marca (Inter), no las
+// del sitio: el caso se ve como OASIS aunque el visitante tenga el modo oscuro.
 // Regla de la marca: gris de base y verde lima SOLO como acento (puntos,
 // flechas, un dato, un subrayado). Nunca un fondo ni un bloque grande en lima.
 const C = {
@@ -46,12 +46,12 @@ const grays = [
 ]
 
 const renders = [
-  { src: 'oasis-render-computador-retro.webp', alt: 'Computador retro con la firma de oasis en pantalla, render 3D.' },
-  { video: 'oasis-semaforo.mp4', poster: 'oasis-render-semaforo.webp', alt: 'Semáforo con el isologo de oasis, animación 3D.' },
-  { src: 'oasis-render-teclas.webp', alt: 'Teclado de tres teclas con íconos en los colores de oasis, render 3D.' },
-  { src: 'oasis-render-agente-ia.webp', alt: 'Pantalla de un agente de IA con la marca oasis, render 3D.' },
-  { src: 'oasis-render-sala-reuniones.webp', alt: 'Sala de reuniones con la marca oasis aplicada, render 3D.' },
-  { src: 'oasis-render-propuesta.webp', alt: 'Propuesta comercial impresa con la identidad de oasis, render 3D.' },
+  { src: 'oasis-render-computador-retro.webp', alt: 'Computador retro con la firma de OASIS en pantalla, render 3D.' },
+  { video: 'oasis-semaforo.mp4', poster: 'oasis-render-semaforo.webp', alt: 'Semáforo con el isologo de OASIS, animación 3D.' },
+  { src: 'oasis-render-teclas.webp', alt: 'Teclado de tres teclas con íconos en los colores de OASIS, render 3D.' },
+  { src: 'oasis-render-agente-ia.webp', alt: 'Pantalla de un agente de IA con la marca OASIS, render 3D.' },
+  { src: 'oasis-render-sala-reuniones.webp', alt: 'Sala de reuniones con la marca OASIS aplicada, render 3D.' },
+  { src: 'oasis-render-propuesta.webp', alt: 'Propuesta comercial impresa con la identidad de OASIS, render 3D.' },
 ]
 
 // Lo que cubre el manual, contado en vez de mostrar sus páginas: las láminas
@@ -76,7 +76,7 @@ function Media({ item, className = '' }) {
   return <img src={BASE + item.src} alt={item.alt} loading="lazy" decoding="async" className={className} />
 }
 
-/** Botón píldora como los del sitio de oasis: oscuro, con la flecha en lima. */
+/** Botón píldora como los del sitio de OASIS: oscuro, con la flecha en lima. */
 function Pill({ href, onClick, children, light = false }) {
   return (
     <a
@@ -121,7 +121,7 @@ export default function OasisLanding({ page }) {
           <LoopVideo
             src={BASE + 'oasis-firma-animada.mp4'}
             poster={BASE + 'oasis-portada.webp'}
-            label="La firma de oasis dibujándose: isologo de la palmera y logotipo."
+            label="La firma de OASIS dibujándose: isologo de la palmera y logotipo."
             className="aspect-[5/2] w-full max-w-5xl object-cover [mask-image:radial-gradient(closest-side,#000_78%,transparent)] md:aspect-auto md:max-h-[38svh] md:object-contain md:[@media(max-height:760px)]:max-h-[26svh]"
           />
         </div>
@@ -224,7 +224,7 @@ export default function OasisLanding({ page }) {
           <GrowMedia className="lg:col-span-8">
             <LoopVideo
               src={BASE + 'oasis-construccion-logo.mp4'}
-              label="Construcción del logotipo de oasis sobre su retícula."
+              label="Construcción del logotipo de OASIS sobre su retícula."
               className="block aspect-video w-full object-cover"
             />
           </GrowMedia>
@@ -237,7 +237,7 @@ export default function OasisLanding({ page }) {
           <GrowMedia className="lg:col-span-7">
             <LoopVideo
               src={BASE + 'oasis-palmera.mp4'}
-              label="El isologo de oasis: la palmera de siete hojas saliendo del cuadro."
+              label="El isologo de OASIS: la palmera de siete hojas saliendo del cuadro."
               className="block aspect-video w-full object-cover"
             />
           </GrowMedia>

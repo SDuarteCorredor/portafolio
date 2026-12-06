@@ -114,15 +114,15 @@ export const work = [
     cta: 'Ver Lumi en vivo',
   },
   {
-    title: 'oasis',
+    title: 'OASIS',
     slug: 'oasis',
     hook: 'Identidad de marca de un colectivo: logotipo modular, isologo y manual.',
     accent: '#B4BEC8',
     cover: '/casos/oasis/oasis-render-computador-retro.webp',
-    coverAlt: 'Computador retro en 3D con la firma de oasis en pantalla, sobre fondo gris.',
+    coverAlt: 'Computador retro en 3D con la firma de OASIS en pantalla, sobre fondo gris.',
     kind: 'Branding · Motion · 3D',
     year: '2026',
-    desc: 'Identidad del colectivo oasis: logotipo sobre retícula, isologo con hojas en espiral áurea, manual de marca, animaciones y mockups 3D.',
+    desc: 'Identidad del colectivo OASIS: logotipo sobre retícula, isologo con hojas en espiral áurea, manual de marca, animaciones y mockups 3D.',
     metric: 'Sistema de marca completo',
     link: 'https://www.behance.net/gallery/259216679/oasis-Brand-Identity',
     cta: 'Ver en Behance',
@@ -285,23 +285,29 @@ export const developer = {
   stackLearning: ['Python', 'JavaScript'],
 }
 
-// Proyectos de diseño que viven en Behance y no tienen página propia. Solo se
-// dice lo que se ve en las imágenes; el detalle está en cada galería.
 // Los casos que van arriba, en /trabajo/ y en la home, en este orden. El
-// resto de casos con página propia pasa a la galería.
-export const featuredSlugs = ['lumi', 'oasis', 'bimo-academy', 'aiiso-consulting', 'growthbro', 'blu-smartphones']
+// resto de casos con página propia pasa a "Otros proyectos".
+export const featuredSlugs = ['lumi', 'oasis', 'bimo-academy', 'growthbro', 'blu-smartphones']
 
-const D = '/casos/diseno/'
-export const designWork = [
-  { title: 'Limonada Pink', kind: 'Brand book, tienda online y ads', accent: '#C80164', images: ['/casos/limonada/limonada-portada.webp'], to: '/trabajo/limonada-pink/' },
-  { title: 'Bio Laboratorios', kind: 'Marca, e-commerce y SEO/SEM · +278% en ventas', accent: '#00E08A', images: ['/img/casos/bio-laboratorios.webp'], to: '/trabajo/bio-laboratorios/' },
-  { title: 'Nona Gastro Bar', kind: 'Identidad y apertura · +120% en ventas', accent: '#FF2D55', images: ['/img/casos/nona-gastro-bar.webp'], to: '/trabajo/nona-gastro-bar/' },
-  { title: 'Asignar', kind: 'Campañas y funnels', accent: '#00D4FF', images: ['/img/casos/asignar.webp'], to: '/trabajo/asignar/' },
-  { title: 'Miski', kind: 'Comida peruana · menú, pendones y volantes', accent: '#C8102E', images: [D + 'miski-1.webp', D + 'miski-2.webp', D + 'miski-3.webp'], link: 'https://www.behance.net/gallery/235644761/Miski' },
-  { title: 'Roast & Radiance', kind: 'Café y panadería · empaque, vaso y sticker', accent: '#E0621B', images: [D + 'roast-and-radiance-1.webp', D + 'roast-and-radiance-2.webp', D + 'roast-and-radiance-3.webp'], link: 'https://www.behance.net/gallery/190991323/Roast-and-Radiance' },
-  { title: 'TradeWorks', kind: 'Sitio web para un mayorista de productos de consumo', accent: '#7B2CBF', images: [D + 'tradeworks-1.webp'], link: 'https://www.behance.net/gallery/231444421/TradeWorks' },
-  { title: 'Sué Tattoo Supply', kind: 'Contenido para Instagram', accent: '#1E9BFF', images: [D + 'sue-tattoo-supply-1.webp', D + 'sue-tattoo-supply-2.webp'], link: 'https://www.behance.net/gallery/190997831/Sue-Tattoo-Supply' },
-  { title: 'Morfosis', kind: 'Póster', accent: '#FF2BD6', images: [D + 'morfosis-1.webp'], link: 'https://www.behance.net/gallery/190992453/Morfosis' },
-  { title: 'Origo', kind: 'Marca personal y sitio web', accent: '#111111', images: [D + 'origo-1.webp', D + 'origo-2.webp'], link: 'https://www.behance.net/gallery/175198159/Origo' },
-  { title: 'Sketchbook', kind: 'Dibujo a lápiz', accent: '#B8895A', images: [D + 'sketchbook-1.webp', D + 'sketchbook-2.webp', D + 'sketchbook-3.webp'], link: 'https://www.behance.net/gallery/216069231/Sketchbook' },
+// "Otros proyectos": el carrusel de texto de /trabajo/. Primero los casos con
+// página propia, que salen solos de `work`; después los que viven en Behance,
+// de los que solo se dice lo que se ve en sus imágenes.
+export const otherWork = [
+  ...work
+    .filter((w) => !featuredSlugs.includes(w.slug))
+    .map((w) => ({
+      title: w.title,
+      kind: w.kind,
+      // Si el resultado es una cifra, va al final de la descripción.
+      desc: w.metric.startsWith('+') ? `${w.desc} ${w.metric}.` : w.desc,
+      accent: w.accent,
+      to: `/trabajo/${w.slug}/`,
+    })),
+  { title: 'Miski', kind: 'Piezas impresas', desc: 'Menú, pendones y volantes para una marca de comida peruana.', accent: '#C8102E', link: 'https://www.behance.net/gallery/235644761/Miski' },
+  { title: 'Roast & Radiance', kind: 'Empaque', desc: 'Empaque, vaso y sticker para una marca de café y panadería.', accent: '#E0621B', link: 'https://www.behance.net/gallery/190991323/Roast-and-Radiance' },
+  { title: 'TradeWorks', kind: 'Sitio web', desc: 'Sitio web para un mayorista de productos de consumo.', accent: '#7B2CBF', link: 'https://www.behance.net/gallery/231444421/TradeWorks' },
+  { title: 'Sué Tattoo Supply', kind: 'Redes', desc: 'Contenido para Instagram, con consejos para cuidar los tatuajes.', accent: '#1E9BFF', link: 'https://www.behance.net/gallery/190997831/Sue-Tattoo-Supply' },
+  { title: 'Morfosis', kind: 'Póster', desc: 'Un rostro desenfocado en magenta y violeta, con letras cromadas sobre negro.', accent: '#FF2BD6', link: 'https://www.behance.net/gallery/190992453/Morfosis' },
+  { title: 'Origo', kind: 'Marca personal · Web', desc: 'Marca personal y sitio web en blanco y negro.', accent: '#8A8A8A', link: 'https://www.behance.net/gallery/175198159/Origo' },
+  { title: 'Sketchbook', kind: 'Dibujo', desc: 'Dibujos a lápiz de mi cuaderno.', accent: '#B8895A', link: 'https://www.behance.net/gallery/216069231/Sketchbook' },
 ]

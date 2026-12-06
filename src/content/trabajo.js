@@ -145,18 +145,18 @@ export const trabajo = [
   },
 
   // ──────────────────────────────────────────────────────────────────────────
-  // 1b. oasis
+  // 1b. OASIS
   // ──────────────────────────────────────────────────────────────────────────
   {
     path: '/trabajo/oasis/',
     cluster: 'trabajo',
     parent: '/trabajo/',
-    navLabel: 'oasis',
+    navLabel: 'OASIS',
 
-    metaTitle: 'oasis: identidad de marca con retícula y espiral áurea',
+    metaTitle: 'OASIS: identidad de marca con retícula y espiral áurea',
     metaDescription:
-      'Identidad del colectivo oasis: logotipo modular, isologo con hojas en espiral áurea, manual de 10 páginas, animaciones y mockups 3D. Mira el sistema completo.',
-    h1: 'oasis, una marca que deja brillar a las demás',
+      'Identidad del colectivo OASIS: logotipo modular, isologo con hojas en espiral áurea, manual de 10 páginas, animaciones y mockups 3D. Mira el sistema completo.',
+    h1: 'OASIS, una marca que deja brillar a las demás',
     keywords: [
       'identidad de marca',
       'diseño de logotipo modular',
@@ -187,13 +187,13 @@ export const trabajo = [
     },
 
     tldr: [
-      'oasis es un colectivo de marketing, tecnología y negocios que fundé con un socio. Diseñé toda su identidad en 2026.',
+      'OASIS es un colectivo de marketing, tecnología y negocios que fundé con un socio. Diseñé toda su identidad en 2026.',
       'La marca es gris a propósito, con un verde lima que solo aparece en detalles. El color fuerte lo ponen los proyectos de los clientes.',
       'El resultado es un sistema completo: logotipo, isologo, manual de 10 páginas, tres animaciones y mockups 3D.',
     ],
 
     lead:
-      'oasis es un colectivo de marketing, tecnología y negocios que fundé con un socio. Una agencia tiene un problema de marca raro: su portafolio está lleno de colores ajenos, y si la marca propia también grita, todo compite. Por eso hicimos lo contrario: una identidad gris y limpia, con un acento verde lima que aparece solo en detalles.',
+      'OASIS es un colectivo de marketing, tecnología y negocios que fundé con un socio. Una agencia tiene un problema de marca raro: su portafolio está lleno de colores ajenos, y si la marca propia también grita, todo compite. Por eso hicimos lo contrario: una identidad gris y limpia, con un acento verde lima que aparece solo en detalles.',
     ctaInline: { label: 'Hablemos de tu marca', href: 'whatsapp' },
 
     sections: [
@@ -255,7 +255,7 @@ export const trabajo = [
 
     image: {
       src: '/og/oasis-identidad-marca-colectivo.png',
-      alt: 'Computador vintage sobre una mesa verde lima con el logotipo de oasis en pantalla, parte de los mockups de la identidad de marca',
+      alt: 'Computador vintage sobre una mesa verde lima con el logotipo de OASIS en pantalla, parte de los mockups de la identidad de marca',
       width: 1200,
       height: 630,
     },
@@ -1489,7 +1489,7 @@ export const trabajo = [
 
     related: [
       { path: '/trabajo/aiiso-consulting/', label: 'Caso AIISO Consulting', note: 'Un proyecto de cliente que hice junto a GrowthBro.' },
-      { path: '/trabajo/oasis/', label: 'Caso oasis', note: 'Otra identidad construida desde una sola idea.' },
+      { path: '/trabajo/oasis/', label: 'Caso OASIS', note: 'Otra identidad construida desde una sola idea.' },
       { path: '/servicios/', label: 'Servicios', note: 'En qué te puedo ayudar, explicado pieza por pieza.' },
       { path: '/perfil/', label: 'Sobre mí', note: 'Quién hace el trabajo y de dónde viene.' },
     ],

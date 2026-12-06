@@ -629,7 +629,7 @@ export const core = [
               '/trabajo/asignar/',
             ],
             [
-              'oasis',
+              'OASIS',
               'Branding · Motion · 3D',
               '2026',
               'Sistema de marca completo',
@@ -655,7 +655,7 @@ export const core = [
                 'Nona Gastro Bar — identidad, más de 30 piezas y la apertura del restaurante liderando un equipo de 5, con +120% en ventas: /trabajo/nona-gastro-bar/',
                 'Limonada Pink — brand book completo y tienda online, con campañas en Meta y Google encima: /trabajo/limonada-pink/',
                 'BLU Smartphones — identidad y contenido dentro de un proyecto integral de marca y e-commerce: /trabajo/blu-smartphones/',
-                'oasis — identidad de un colectivo: logotipo sobre retícula, isologo en espiral áurea, manual, animaciones y mockups 3D: /trabajo/oasis/',
+                'OASIS — identidad de un colectivo: logotipo sobre retícula, isologo en espiral áurea, manual, animaciones y mockups 3D: /trabajo/oasis/',
               ],
             },
           },

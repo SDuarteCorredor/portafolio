@@ -4,7 +4,7 @@ import { childrenOf } from '../content/index.js'
 import { Reveal } from '../components/Reveal'
 import { trackCta } from '../seo/analytics'
 import { work, featuredSlugs } from '../data'
-import { MoreDesign } from '../components/MoreDesign'
+import { OtherProjects } from '../components/OtherProjects'
 import { CaseStack } from '../components/CaseStack'
 import { ResourceGrid } from '../components/ResourceCard'
 import { resources } from '../content/recursos.js'
@@ -119,7 +119,7 @@ export default function ClusterHub({ page }) {
   if (isWork && cases.length > 0) afterHeader = (
     <>
       <WorkStack items={cases} />
-      <MoreDesign />
+      <OtherProjects />
     </>
   )
   if (isResources && resources.length > 0) afterHeader = <Reveal><ResourcesIndex items={resources} /></Reveal>
