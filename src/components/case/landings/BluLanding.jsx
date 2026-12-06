@@ -69,7 +69,7 @@ export default function BluLanding({ page }) {
               alt="BOLD K50 de BLU en azul noche, visto de espaldas con su cámara circular de 64 MP."
               width="1200"
               height="1200"
-              className="nova-float relative mx-auto w-[85%] max-w-[min(560px,58svh)] mix-blend-multiply"
+              className="nova-float relative mx-auto w-[85%] max-w-[min(560px,70svh)] mix-blend-multiply"
             />
           </div>
         </div>
