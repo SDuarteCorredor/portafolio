@@ -1397,7 +1397,7 @@ export const trabajo = [
 
     caseMeta: {
       client: 'GrowthBro',
-      year: '2024',
+      year: '2024–2025',
       role: 'Montaje completo de la operación de marketing y de la presencia digital de la agencia.',
       scope: ['Estrategia', 'Marketing', 'Presencia digital', 'Operación'],
       headline: 'Operación de marketing montada desde cero',
@@ -1415,7 +1415,7 @@ export const trabajo = [
     },
 
     tldr: [
-      'En 2024 monté desde cero toda la operación de marketing y la presencia digital de GrowthBro.',
+      'Entre 2024 y 2025 monté desde cero toda la operación de marketing y la presencia digital de GrowthBro.',
       'Una agencia de marketing sin su propio marketing es el caso clásico del zapatero descalzo: lo urgente del cliente siempre gana.',
       'Traté a la agencia como a un cliente, con el mismo orden y la misma exigencia, porque lo interno se abandona cuando no tiene método.',
       'Primero la base (posicionamiento, sitio y medición), después la superficie (contenido y canales). Nunca al revés.',
