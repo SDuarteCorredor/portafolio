@@ -1401,6 +1401,8 @@ export const trabajo = [
       role: 'Logo e identidad, los tres tomos, el sitio web y el contenido para reels e Instagram.',
       scope: ['Identidad', 'Diseño editorial', 'Sitio web', 'Redes'],
       headline: 'La marca completa de una incubadora, desde cero',
+      externalUrl: 'https://www.behance.net/gallery/259558221/GrowthBro-Marca-de-una-incubadora-de-negocios',
+      externalLabel: 'Ver en Behance',
     },
 
     intent: {
