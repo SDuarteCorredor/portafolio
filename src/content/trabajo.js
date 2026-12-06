@@ -313,50 +313,48 @@ export const trabajo = [
       'BIMO Academy es mi academia en línea de código, IA, marketing y diseño, publicada en bimo.ivansantiagoduarte.com.',
       'Hoy tiene 17 cursos disponibles en cuatro escuelas, y rutas que encadenan varios cursos.',
       'Se aprende haciendo: SQL y una terminal de práctica corren en el navegador, sin instalar nada. Python se practica en tu computador, con VS Code.',
-      'Nova, la asistente, responde sin IA ni conexión: busca en unas 3.500 entradas armadas con el contenido real de los cursos.',
+      'Nova, la asistente, responde sin IA ni conexión: busca en más de 3.700 entradas armadas con el contenido de los cursos.',
       'Cada curso termina con un certificado que se verifica con un enlace. Son cursos de educación informal.',
     ],
 
     lead:
-      'La mayoría de los cursos en línea son una lista de videos. Se ven, se olvidan y nadie sabe si se entendió. BIMO Academy la armé al revés: cada módulo se lee y se hace, los ejercicios se corrigen solos y lo visto vuelve en forma de repaso. Este es el detalle de cómo está construida.',
+      'En BIMO Academy cada módulo se lee y se hace: los ejercicios se corrigen solos y lo visto vuelve en forma de repaso. Es un producto propio: hice el concepto, la marca, el diseño, el contenido y el desarrollo. Aquí está el detalle de cómo funciona.',
     ctaInline: { label: 'Hablemos de tu plataforma', href: 'whatsapp' },
 
     sections: [
       {
-        h2: 'Escuelas, rutas y cursos',
+        h2: 'Cómo se arma tu ruta',
         body: [
-          'La academia se ordena en cuatro escuelas: Marketing, Inteligencia artificial, Diseño y Programación. Cada escuela tiene cursos de un tema y rutas que encadenan varios, como la de desarrollo full stack, que va de la terminal a una aplicación publicada.',
-          'Al entrar, una bienvenida corta pregunta la escuela, el nivel y cuántos minutos al día tienes, y con eso arma tu ruta. Lo que todavía no está montado se muestra con candado y nunca se recomienda como punto de partida.',
+          'La academia tiene cuatro escuelas: Marketing, Inteligencia artificial, Diseño y Programación. Cada una tiene cursos de un tema y rutas que encadenan varios. La de desarrollo full stack, por ejemplo, va de la terminal a una aplicación publicada.',
+          'Los cursos en preparación se muestran con candado y nunca se recomiendan como punto de partida.',
         ],
       },
       {
-        h2: 'Práctica que se corrige sola',
+        h2: 'Qué trae cada módulo',
         body: [
-          'En el navegador corren SQL, sobre una base de datos de práctica, y una terminal donde se pueden ensayar comandos sin miedo a dañar nada. En Python, el alumno escribe el programa en VS Code, lo ejecuta en su computador y pega el resultado; la academia lo compara con el esperado.',
-          'Cada módulo combina ejercicios de completar, predecir el resultado, arreglar algo roto y un reto sin ayuda. La respuesta llega al instante, sin esperar a que alguien revise.',
+          'Cada módulo combina ejercicios de completar, predecir el resultado, arreglar algo roto y un reto sin ayuda. La respuesta llega al instante.',
         ],
         list: {
           variant: 'check',
           title: 'Lo que acompaña a cada curso',
           items: [
-            'Cards de repaso y glosario con lo que ya viste, para que vuelva la semana siguiente.',
+            'Cards de repaso y glosario con lo que ya viste.',
             'Un desafío aplicado a tu negocio o tu trabajo.',
             'Certificado en PDF con un código que cualquiera puede verificar.',
-            'Grupos con código de acceso, calendario, tareas y un panel para el profesor.',
           ],
         },
       },
       {
-        h2: 'Nova: una asistente que conoce el contenido',
+        h2: 'También para grupos',
         body: [
-          'Nova es la asistente de la academia, una criatura de la misma familia de Lumi. Se abre con un atajo de teclado o desde el bloque de abajo a la derecha.',
-          'No usa IA ni necesita conexión: busca en unas 3.500 entradas armadas con el catálogo, los pasos, el glosario y los comandos de los cursos, y le da más peso al paso donde está el alumno. También lee en voz alta y acepta dictado.',
+          'Un profesor puede abrir un grupo con código de acceso. El grupo tiene calendario, tareas y entrega final, y el profesor sigue el avance desde su panel.',
         ],
       },
       {
         h2: 'Cómo está hecha',
         body: [
-          'React, Vite y Tailwind en la interfaz; Supabase para las cuentas, el progreso y los certificados, con reglas de acceso por fila en cada tabla. La marca es un azul propio con crema y la tipografía Geist.',
+          'La interfaz usa React, Vite y Tailwind. Supabase guarda las cuentas, el progreso y los certificados, con reglas de acceso por fila en cada tabla.',
+          'Un solo azul lleva la marca y señala lo que se puede tocar. Geist se encarga de la lectura, Instrument Serif da los acentos y Space Mono aparece en el código.',
           'Los cursos de BIMO Academy son educación informal: no conducen a título ni a certificado de aptitud ocupacional.',
         ],
       },
