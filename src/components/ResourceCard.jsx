@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Star } from 'lucide-react'
 import { trackCta } from '../seo/analytics'
-import { accentVars } from './CaseCard'
+import { accentVars, accentText } from './CaseCard'
 import { Tilt } from './motion/Tilt'
 import { GithubMark } from './icons/GithubMark'
 
@@ -118,7 +118,7 @@ export function ResourceCard({ r, source = 'resource_card', wide = false }) {
 
         <div className={`flex flex-1 flex-col px-3 pb-2 pt-5 ${wide ? 'md:justify-center md:py-4' : ''}`}>
           <div className="flex items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-widest">
-            <span className="truncate" style={{ color: 'var(--a)' }}>{r.kind}</span>
+            <span className={`truncate ${accentText}`}>{r.kind}</span>
             {r.updatedAt && (
               <time dateTime={r.updatedAt} className="shrink-0 text-muted">
                 {r.updatedAt.slice(0, 4)}
@@ -159,8 +159,7 @@ export function ResourceCard({ r, source = 'resource_card', wide = false }) {
               )}
             </span>
             <span
-              className="inline-flex items-center gap-1.5 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.15em]"
-              style={{ color: 'var(--a)' }}
+              className={`inline-flex items-center gap-1.5 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.15em] ${accentText}`}
             >
               Ver la ficha
               <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
