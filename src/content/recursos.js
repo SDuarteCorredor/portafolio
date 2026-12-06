@@ -421,7 +421,7 @@ function hubPage() {
 
     related: [
       { path: '/servicios/producto-ia/', label: 'Producto con IA', note: 'Cuando hace falta una herramienta construida a la medida del equipo, no una genérica.' },
-      { path: '/trabajo/lumi/', label: 'Lumi', note: 'El producto propio con IA que está en producción, de la idea al deploy.' },
+      { path: '/trabajo/lumi/', label: 'Lumi', note: 'Mi app de bienestar emocional con IA, en línea y lista para usar.' },
       { path: '/perfil/', label: 'Sobre mí', note: 'De diseñador gráfico a producto con IA: de dónde salen estas herramientas.' },
       { path: '/contacto/', label: 'Contacto', note: 'Si quieres adaptar alguno de estos recursos a tu marca, empecemos por acá.' },
     ],

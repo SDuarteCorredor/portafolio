@@ -20,22 +20,22 @@ export const trabajo = [
 
     metaTitle: 'Lumi, app de bienestar emocional con IA | Caso',
     metaDescription:
-      'Lumi es mi producto propio: chat con IA en tiempo real, detección de crisis y journey gamificado. React 19, Supabase y Claude, de la idea al deploy en vivo.',
-    h1: 'De la idea al deploy: cómo construí Lumi con React, Supabase y Claude',
+      'Lumi es una app de bienestar emocional con IA hecha en Colombia: conversación, registro de emociones y misiones cortas. Mira cómo la diseñé y la construí.',
+    h1: 'Lumi, una app para lo que sientes',
     keywords: [
-      'producto digital con ia',
       'app de bienestar emocional',
-      'mvp con inteligencia artificial',
-      'react supabase claude',
+      'app de bienestar emocional colombia',
+      'producto digital con ia',
+      'diseño de app con inteligencia artificial',
       'construir producto con ia bogotá',
     ],
 
     caseMeta: {
       client: 'Producto propio',
       year: '2026',
-      role: 'Idea, diseño de producto, desarrollo y deploy. Todo el proyecto, de punta a punta.',
-      scope: ['Producto', 'IA aplicada', 'Diseño de producto', 'Desarrollo front', 'Deploy'],
-      headline: 'De la idea al deploy, con el MVP en vivo',
+      role: 'Idea, diseño, desarrollo y publicación.',
+      scope: ['Producto', 'Diseño de app', 'Marca y personajes', 'Inteligencia artificial', 'Desarrollo'],
+      headline: 'Una app en línea, de la idea a la publicación',
       externalUrl: 'https://www.lumimentalapp.com/',
       externalLabel: 'Ver Lumi en vivo',
       behanceUrl: 'https://www.behance.net/gallery/259550221/Lumi-App-de-bienestar-emocional-con-IA',
@@ -44,147 +44,63 @@ export const trabajo = [
     intent: {
       type: 'informacional',
       query: 'cómo construir una app con inteligencia artificial',
-      audience:
-        'Fundadores y equipos de marketing que tienen una idea de producto con IA y no saben si se puede llevar a algo real y publicado.',
-      problem:
-        'La distancia entre un prototipo bonito en Figma y una aplicación desplegada, con base de datos, sesión de usuario y un modelo respondiendo de verdad.',
-      outcome:
-        'Ver cómo se recorta el alcance de un MVP con IA, qué stack lo sostiene y qué decisiones hay que tomar antes de escribir la primera línea.',
+      audience: 'Personas y equipos con una idea de producto con IA que quieren saber si se puede volver real.',
+      problem: 'La distancia entre un diseño bonito y una app publicada que responde bien en los momentos delicados.',
+      outcome: 'Ver qué decidí primero, qué hace la app y con qué herramientas está construida.',
     },
 
     tldr: [
-      'Lumi es producto propio: no hubo cliente, ni brief, ni presupuesto de pauta. Fue el proyecto donde comprobé que puedo llevar una idea de IA hasta un deploy público.',
-      'Está armado con React 19 en el front, Supabase como base de datos y sesión, y Claude como motor de conversación.',
-      'Tiene tres piezas: chat en tiempo real, detección de crisis y un journey gamificado que le da continuidad al uso.',
-      'La decisión más difícil no fue técnica sino de criterio: qué hace la app cuando aparece una señal de riesgo. La respuesta fue sacar la conversación del chat, no resolverla dentro.',
-      'El MVP está publicado y cualquiera puede abrirlo. No es un prototipo clickeable: es una aplicación desplegada.',
+      'Lumi es una app de bienestar emocional con inteligencia artificial, hecha en Colombia. Es un producto propio.',
+      'Se puede conversar por escrito o en voz alta, registrar emociones y avanzar por 60 misiones cortas.',
+      'Ante una señal de riesgo, la app deja de conversar y muestra líneas de ayuda en Colombia.',
+      'Está construida con React, Supabase y Claude, y publicada en Vercel.',
     ],
 
     lead:
-      'Llevo más de seis años trabajando marketing y diseño, y durante buena parte de ese tiempo opiné sobre producto sin haber construido uno. Lumi nació justamente de esa incomodidad: quería saber si podía cerrar el ciclo completo, de la idea al deploy, sin delegar la parte que no dominaba. Elegí un tema difícil a propósito, bienestar emocional, porque obliga a tomar decisiones de criterio y no solo de interfaz. Lo que sigue es el recorrido real del proyecto: qué decidí construir, qué dejé por fuera y qué aprendí en el camino.',
+      'Lumi es una app de bienestar emocional con inteligencia artificial, hecha en Colombia. Conversas con una criatura que te escucha, registras cómo te sientes y te cuidas con misiones cortas. Es un producto propio: hice la idea, el diseño, el desarrollo y la publicación.',
     ctaInline: { label: 'Cuéntame qué producto tienes en la cabeza', href: 'whatsapp' },
 
     sections: [
       {
-        h2: 'El punto de partida: una idea que no se podía quedar en Figma',
+        h2: 'Por qué la hice',
         body: [
-          'Vengo de diseñar y de vender, no de programar. Eso significa que durante años entregué conceptos de producto que alguien más tenía que traducir a código, y en esa traducción se perdían justo las decisiones que importaban: qué pasa cuando falla, qué se guarda, qué se muestra primero.',
-          'Lumi empezó como la prueba de que ese hueco se podía cerrar. No había cliente que pagara, así que tampoco había excusa: si el proyecto no llegaba a producción, no había a quién echarle la culpa.',
+          'Vengo de diseñar y de vender, no de programar. Durante años entregué ideas de producto que alguien más tenía que volver código, y en ese paso se perdían decisiones importantes: qué pasa cuando algo falla, qué se guarda, qué se muestra primero.',
+          'Con Lumi quise hacer el recorrido completo. Elegí un tema difícil a propósito: el bienestar emocional obliga a pensar en la persona, no solo en la pantalla.',
         ],
-        list: {
-          variant: 'ul',
-          title: 'Las tres reglas que me puse antes de empezar',
-          items: [
-            'Tenía que quedar publicado en una URL que cualquiera pudiera abrir, no en un demo local.',
-            'Tenía que resolver una conversación real con un modelo, no simular respuestas escritas de antemano.',
-            'Si aparecía un tema sensible, la app tenía que tener una respuesta pensada de antemano, no improvisada por el modelo.',
-          ],
-        },
       },
       {
-        h2: 'Qué decidí hacer: un MVP con el alcance recortado a propósito',
-        body: [
-          'La tentación en un producto con IA es meter todo lo que el modelo puede hacer. Ahí es donde mueren los MVP: en la lista de funcionalidades que nadie pidió. Recorté el alcance a lo mínimo que hacía la aplicación defendible, y dejé el resto anotado para después.',
-        ],
+        h2: 'Qué decidí primero',
         list: {
           variant: 'ol',
-          title: 'El orden en el que tomé las decisiones',
           items: [
-            'Primero el criterio: qué debe hacer la app frente a una señal de riesgo. Eso condiciona todo lo demás, incluso el tono de la interfaz.',
-            'Después la conversación: cómo se siente hablar con Lumi y qué tan rápido responde, porque una conversación lenta no se siente como conversación.',
-            'Luego la continuidad: sin una razón para volver, un chat de bienestar se usa una vez. De ahí salió el journey gamificado.',
-            'Al final la infraestructura: base de datos, sesión y deploy. Es la parte que más se nombra y la que menos define si el producto sirve.',
+            'Qué hace la app ante una señal de riesgo. Eso definió todo lo demás, hasta el tono.',
+            'Cómo se siente la conversación. Si la respuesta tarda y llega en un solo bloque, parece un formulario.',
+            'Por qué volver mañana. De ahí salieron el registro, la racha y la travesía.',
+            'Las herramientas. Es lo que más se nombra y lo que menos define si el producto sirve.',
           ],
         },
-        subsections: [
-          {
-            h3: 'Lo que entró en el MVP',
-            list: {
-              variant: 'check',
-              items: [
-                'Chat con IA en tiempo real, con la respuesta apareciendo mientras se genera en lugar de un bloque que llega al final.',
-                'Detección de crisis: señales que cambian el flujo de la conversación en vez de dejarla correr.',
-                'Journey gamificado que le da progresión al uso y una razón concreta para volver al día siguiente.',
-                'Sesión persistente, para que la conversación siga siendo la misma cuando el usuario vuelve.',
-              ],
-            },
-          },
-          {
-            h3: 'Lo que dejé fuera, y por qué',
-            body: [
-              'Nada de esto se descartó por difícil. Se descartó porque no cambiaba la respuesta a la única pregunta que tenía el MVP: ¿esto se siente útil la primera vez que lo abro?',
-            ],
-            list: {
-              variant: 'ul',
-              items: [
-                'Cuentas con perfil completo y edición: agregan fricción antes de que la persona vea el valor.',
-                'Panel de métricas para el usuario: es la funcionalidad que suena bien en la demo y nadie abre dos veces.',
-                'App nativa: en un MVP, la web hace el mismo trabajo y se publica el mismo día.',
-                'Integraciones con calendario o recordatorios externos: dependen de que el hábito ya exista.',
-              ],
-            },
-          },
-        ],
       },
       {
-        h2: 'Cómo se ejecutó: el stack, capa por capa',
-        body: [
-          'El stack se eligió por una razón simple: quería la menor cantidad de piezas posible entre la idea y algo publicado. Cada herramienta que se suma es una que hay que mantener, así que la pregunta en cada capa fue cuál es lo mínimo que resuelve esto bien.',
-        ],
+        h2: 'Con qué está construida',
         table: {
-          caption: 'Stack de Lumi por capa y por qué se eligió cada pieza',
-          head: ['Capa', 'Herramienta', 'Por qué esa'],
+          caption: 'Herramientas de Lumi y por qué elegí cada una',
+          head: ['Parte', 'Herramienta', 'Por qué'],
           rows: [
-            ['Interfaz', 'React 19', 'Componentes y estado sin traer un framework completo encima para un MVP de una sola vista principal.'],
-            ['Conversación', 'Claude', 'El producto trata temas sensibles: pesaba más el manejo del tono que la velocidad bruta.'],
-            ['Datos y sesión', 'Supabase', 'Base de datos y autenticación en una sola pieza, sin montar un backend propio para el MVP.'],
-            ['Publicación', 'Vercel', 'Deploy continuo desde el repositorio: cada cambio queda en línea sin ritual de despliegue.'],
-          ],
-        },
-        subsections: [
-          {
-            h3: 'La conversación en tiempo real',
-            body: [
-              'Una respuesta que aparece completa después de varios segundos se siente como un formulario. Una que se va escribiendo se siente como una conversación. Es la misma latencia, pero la percepción cambia por completo, y en un producto de acompañamiento esa percepción es el producto.',
-            ],
-          },
-          {
-            h3: 'La decisión más delicada: la detección de crisis',
-            body: [
-              'Este fue el punto donde tuve que decidir qué tipo de producto estaba construyendo. Un chat de bienestar puede intentar sostener cualquier conversación, o puede reconocer cuándo la conversación lo excede. Elegí lo segundo: la detección de crisis existe para cambiar el flujo cuando aparecen señales de riesgo, no para que el modelo se haga cargo de algo que no le corresponde.',
-              'Lumi acompaña, no reemplaza atención profesional, y el producto tiene que decirlo con los hechos, no solo con un aviso legal en el pie.',
-            ],
-          },
-        ],
-      },
-      {
-        h2: 'Qué resultó: un MVP publicado, no un prototipo',
-        body: [
-          'El resultado del proyecto es verificable y por eso lo dejo con enlace: hay una URL pública, con la aplicación desplegada, funcionando con las tres piezas que definí al principio. No hay cifras de uso que mostrar y no voy a inventarlas: Lumi es un producto propio en fase de MVP, y el resultado que reclamo es exactamente ese, haber cerrado el ciclo completo.',
-        ],
-        list: {
-          variant: 'check',
-          title: 'Lo que quedó en pie',
-          items: [
-            'Aplicación desplegada y accesible desde cualquier navegador.',
-            'Conversación con IA respondiendo en tiempo real sobre datos y sesión reales.',
-            'Criterio de manejo de señales de riesgo definido antes de escribir la funcionalidad, no después de un incidente.',
-            'Un stack que puedo explicar, mantener y volver a usar en el próximo proyecto.',
+            ['Pantallas', 'React 19', 'Permite armar la app por piezas y reutilizarlas.'],
+            ['Conversación', 'Claude', 'En temas sensibles pesa más el tono que la velocidad.'],
+            ['Datos y cuentas', 'Supabase', 'Base de datos e inicio de sesión en un solo lugar.'],
+            ['Publicación', 'Vercel', 'Cada cambio aprobado queda en línea sin pasos manuales.'],
           ],
         },
       },
       {
         h2: 'Qué me llevé',
-        body: [
-          'Lumi cambió la forma en que trabajo con clientes que quieren producto. Ya no discuto funcionalidades en abstracto: puedo decir cuánto pesa cada decisión porque la tomé y la sostuve.',
-        ],
         list: {
           variant: 'ul',
           items: [
-            'El criterio se define antes que la interfaz. Si no sabes qué hace el producto en su peor momento, la pantalla bonita no te va a salvar.',
-            'En un producto con IA, el modelo es la parte fácil. Lo difícil es decidir qué NO debe hacer.',
-            'Recortar alcance es una habilidad de negocio, no de ingeniería: cada funcionalidad que no entra es tiempo que sí llega al deploy.',
-            'Construir el producto propio me dio el vocabulario para trabajar mejor con equipos técnicos en proyectos de cliente.',
+            'Primero se decide qué hace el producto en su peor momento. Después, la pantalla bonita.',
+            'Con IA, lo difícil no es que responda: es decidir qué no debe hacer.',
+            'Haber construido un producto propio me ayuda a hablar mejor con los equipos técnicos de mis clientes.',
           ],
         },
       },
@@ -192,24 +108,20 @@ export const trabajo = [
 
     faq: [
       {
-        q: '¿Cuánto toma llevar un MVP con IA de la idea al deploy?',
-        a: 'No te voy a dar el número de Lumi como si fuera un estándar, porque fue un producto propio que avanzó por rachas, entre proyectos de cliente. Lo que sí aplica a cualquier caso es el orden: cuando el alcance está recortado de verdad y las decisiones de criterio se toman antes de programar, el trabajo se mide en semanas, no en trimestres. Lo que estira los proyectos casi nunca es el código, es la indefinición.',
+        q: '¿Lumi reemplaza la terapia o la atención profesional?',
+        a: 'No. Lumi acompaña y, si aparece una señal de riesgo, muestra líneas de ayuda en Colombia para hablar con una persona.',
       },
       {
         q: '¿Se puede hacer algo así para mi negocio sin un equipo técnico grande?',
-        a: 'Sí, si el alcance es honesto. Herramientas como Supabase y los modelos por API quitaron del camino buena parte de lo que antes obligaba a montar un equipo. Lo que no se puede recortar es la definición del producto: qué resuelve, para quién y qué pasa cuando falla. Esa parte no la hace el stack.',
+        a: 'Sí, si el alcance es realista. Herramientas como Supabase y los modelos de IA resuelven buena parte de lo técnico. Lo que no se puede saltar es definir qué resuelve el producto, para quién y qué pasa cuando falla.',
       },
       {
         q: '¿Por qué Claude y no otro modelo?',
-        a: 'Por el tipo de conversación que tiene Lumi. En un producto de bienestar emocional pesa más cómo maneja un tema delicado que qué tan rápido escribe. En otros proyectos la decisión puede ser distinta: si lo que necesitas es clasificar tickets o resumir texto, los criterios cambian y conviene comparar antes de casarse con uno.',
+        a: 'Por el tipo de conversación. En bienestar emocional pesa más cómo se maneja un tema delicado que qué tan rápido responde. Para otros proyectos conviene comparar antes de elegir.',
       },
       {
-        q: '¿Cuánto cuesta mantener una aplicación con IA?',
-        a: 'El costo tiene dos partes: la infraestructura, que en un MVP es baja y bastante predecible, y el consumo del modelo, que sube con el uso. Por eso conviene estimar el costo por conversación desde el principio: es lo que te dice si el producto tiene modelo de negocio o solo tiene demo.',
-      },
-      {
-        q: '¿Lumi reemplaza terapia o atención profesional?',
-        a: 'No, y el producto está diseñado para no pretenderlo. La detección de crisis existe precisamente para reconocer cuándo una conversación excede lo que una app puede acompañar. Es una decisión de producto, no un descargo de responsabilidad.',
+        q: '¿Cuánto cuesta mantener una app con IA?',
+        a: 'Hay dos costos: la infraestructura, que al comienzo suele ser baja y predecible, y el uso del modelo, que sube con cada conversación. Por eso conviene calcular desde el principio cuánto cuesta una conversación.',
       },
     ],
 
@@ -221,14 +133,14 @@ export const trabajo = [
     ],
 
     image: {
-      src: '/og/lumi-app-bienestar-emocional-ia.png',
-      alt: 'Pantalla del chat de Lumi, la app de bienestar emocional con IA construida por Iván Santiago Duarte con React, Supabase y Claude',
+      src: '/og/lumi-app-para-lo-que-sientes.png',
+      alt: 'Dos manos sostienen un teléfono con el chat de Lumi, la app de bienestar emocional con IA de Iván Santiago Duarte',
       width: 1200,
       height: 630,
     },
 
     schemaType: 'CreativeWork',
-    updated: '2026-08-24',
+    updated: '2026-12-06',
     priority: 0.8,
   },
 

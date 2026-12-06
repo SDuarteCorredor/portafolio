@@ -41,7 +41,7 @@ export const core = [
       'Más de 6 años en el oficio y 24+ marcas posicionadas, entre nacionales e internacionales.',
       'Con Bio Laboratorios el rediseño de marca, la tienda y el trabajo de SEO/SEM acompañaron un crecimiento de +278% en ventas; con Nona Gastro Bar, +120%.',
       'Seis frentes de trabajo: Google Ads, Meta Ads, SEO y SEM, e-commerce, branding y producto con IA. Se contratan sueltos o combinados.',
-      'Vengo del diseño gráfico (2016), me formé en marketing y hoy construyo producto: Lumi está desplegada, no en una presentación.',
+      'Vengo del diseño gráfico (2016), me formé en marketing y hoy construyo producto: Lumi está en línea, no en una presentación.',
       'Base en Bogotá, trabajo remoto con Colombia y el resto de LATAM. Español nativo, inglés C1.',
     ],
 
@@ -111,7 +111,7 @@ export const core = [
             'Bio Laboratorios — rediseño de marca, e-commerce y SEO/SEM, con +278% en ventas: /trabajo/bio-laboratorios/',
             'Nona Gastro Bar — identidad, apertura, +30 piezas y liderazgo de un equipo de 5, con +120% en ventas: /trabajo/nona-gastro-bar/',
             'BLU Smartphones — proyecto integral de e-commerce, identidad, contenido y analítica: /trabajo/blu-smartphones/',
-            'Lumi — app de bienestar emocional con IA, de la idea al deploy: /trabajo/lumi/',
+            'Lumi — app de bienestar emocional con IA, de la idea a la publicación: /trabajo/lumi/',
           ],
         },
       },
@@ -554,12 +554,12 @@ export const core = [
       'Casos documentados que cubren marca, e-commerce, pauta, operación de marketing y producto con IA.',
       'Dos con resultado en ventas medido: Bio Laboratorios con +278% y Nona Gastro Bar con +120%.',
       'Tres son proyectos de punta a punta: BLU Smartphones, Limonada Pink y AIISO Consulting.',
-      'Lumi es producto propio: app de bienestar emocional con IA en React 19, Supabase y Claude, desplegada.',
+      'Lumi es un producto propio: una app de bienestar emocional con IA, hecha con React, Supabase y Claude, que ya está en línea.',
       'Varios se pueden revisar en vivo, en Behance o en el sitio del cliente, sin que medie una presentación mía.',
     ],
 
     lead:
-      'Un portafolio sirve para una sola cosa: que no tengas que creerme. Acá están los proyectos que mejor explican cómo trabajo, ordenados por lo que resolvían y no por lo bonitos que quedaron. Algunos son de marca, otros de tienda y pauta, uno es una operación de marketing montada desde cero y otro es un producto propio con IA que está desplegado. Cada ficha cuenta el problema, lo que hice y hasta dónde llega lo que puedo afirmar.',
+      'Un portafolio sirve para una sola cosa: que no tengas que creerme. Acá están los proyectos que mejor explican cómo trabajo, ordenados por lo que resolvían y no por lo bonitos que quedaron. Algunos son de marca, otros de tienda y pauta, uno es una operación de marketing montada desde cero y otro es un producto propio con IA que ya está en línea. Cada ficha cuenta el problema, lo que hice y hasta dónde llega lo que puedo afirmar.',
     ctaInline: { label: 'Quiero algo así para mi marca', href: 'whatsapp' },
 
     sections: [
@@ -618,7 +618,7 @@ export const core = [
               'Lumi',
               'Producto propio · IA',
               '2026',
-              'De la idea al deploy',
+              'De la idea a la publicación',
               '/trabajo/lumi/',
             ],
             [
@@ -683,7 +683,7 @@ export const core = [
               items: [
                 'GrowthBro — la operación de marketing y la presencia digital de la agencia, montadas desde cero: /trabajo/growthbro/',
                 'AIISO Consulting — perfil de negocio, redes y sitio web, junto al equipo de GrowthBro: /trabajo/aiiso-consulting/',
-                'Lumi — app de bienestar emocional con chat de IA, detección de crisis y journey gamificado, en React 19, Supabase y Claude: /trabajo/lumi/',
+                'Lumi — app de bienestar emocional con IA para conversar, registrar emociones y avanzar por misiones cortas: /trabajo/lumi/',
               ],
             },
           },
@@ -743,7 +743,7 @@ export const core = [
       },
       {
         q: '¿Puedo ver estos proyectos en vivo y no solo en capturas?',
-        a: 'Varios sí. Nona Gastro Bar, Limonada Pink, BLU Smartphones y AIISO Consulting están publicados en mi Behance, GrowthBro se puede visitar en su sitio y Lumi está desplegada y se puede usar. Cada ficha tiene el enlace directo cuando existe.',
+        a: 'Varios sí. Nona Gastro Bar, Limonada Pink, BLU Smartphones y AIISO Consulting están publicados en mi Behance, GrowthBro se puede visitar en su sitio y Lumi está en línea y se puede usar. Cada ficha tiene el enlace directo cuando existe.',
       },
       {
         q: '¿Tienes casos en mi industria?',
@@ -768,7 +768,7 @@ export const core = [
       {
         path: '/trabajo/lumi/',
         label: 'Caso Lumi',
-        note: 'Producto propio con IA, desplegado: el mejor ejemplo de hasta dónde llega la parte técnica.',
+        note: 'Producto propio con IA, ya en línea: el mejor ejemplo de hasta dónde llega la parte técnica.',
       },
       {
         path: '/servicios/',
@@ -885,7 +885,7 @@ export const core = [
           {
             h3: 'Producto con IA, hoy',
             body: [
-              'La etapa actual empezó por curiosidad y terminó en producción. Lumi es una app de bienestar emocional con chat de IA en tiempo real, detección de crisis y un journey gamificado, construida en React 19 con Supabase y Claude, y está desplegada: el caso completo está en /trabajo/lumi/. Certifiqué en Git y GitHub, en primeros pasos en IA y en aplicaciones con IA con Daxus Latam para no quedarme en el nivel de conversación.',
+              'La etapa actual empezó por curiosidad y terminó en producción. Lumi es una app de bienestar emocional con IA para conversar, registrar emociones y avanzar por misiones cortas. Está hecha con React, Supabase y Claude, y ya está en línea: el caso completo está en /trabajo/lumi/. Certifiqué en Git y GitHub, en primeros pasos en IA y en aplicaciones con IA con Daxus Latam para no quedarme en el nivel de conversación.',
             ],
             list: {
               variant: 'ul',
