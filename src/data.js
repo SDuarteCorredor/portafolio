@@ -287,3 +287,16 @@ export const developer = {
   stackNow: ['React', 'Supabase', 'Git & GitHub', 'n8n', 'Automatización de flujos', 'Desarrollo web'],
   stackLearning: ['Python', 'JavaScript'],
 }
+
+// Proyectos de diseño que viven en Behance y no tienen página propia. Solo se
+// dice lo que se ve en las imágenes; el detalle está en cada galería.
+const D = '/casos/diseno/'
+export const designWork = [
+  { title: 'Miski', kind: 'Comida peruana · menú, pendones y volantes', accent: '#C8102E', images: [D + 'miski-1.webp', D + 'miski-2.webp', D + 'miski-3.webp'], link: 'https://www.behance.net/gallery/235644761/Miski' },
+  { title: 'Roast & Radiance', kind: 'Café y panadería · empaque, vaso y sticker', accent: '#E0621B', images: [D + 'roast-and-radiance-1.webp', D + 'roast-and-radiance-2.webp', D + 'roast-and-radiance-3.webp'], link: 'https://www.behance.net/gallery/190991323/Roast-and-Radiance' },
+  { title: 'TradeWorks', kind: 'Sitio web para un mayorista de productos de consumo', accent: '#7B2CBF', images: [D + 'tradeworks-1.webp'], link: 'https://www.behance.net/gallery/231444421/TradeWorks' },
+  { title: 'Sué Tattoo Supply', kind: 'Contenido para Instagram', accent: '#1E9BFF', images: [D + 'sue-tattoo-supply-1.webp', D + 'sue-tattoo-supply-2.webp'], link: 'https://www.behance.net/gallery/190997831/Sue-Tattoo-Supply' },
+  { title: 'Morfosis', kind: 'Póster', accent: '#FF2BD6', images: [D + 'morfosis-1.webp'], link: 'https://www.behance.net/gallery/190992453/Morfosis' },
+  { title: 'Origo', kind: 'Marca personal y sitio web', accent: '#111111', images: [D + 'origo-1.webp', D + 'origo-2.webp'], link: 'https://www.behance.net/gallery/175198159/Origo' },
+  { title: 'Sketchbook', kind: 'Dibujo a lápiz', accent: '#B8895A', images: [D + 'sketchbook-1.webp', D + 'sketchbook-2.webp', D + 'sketchbook-3.webp'], link: 'https://www.behance.net/gallery/216069231/Sketchbook' },
+]
