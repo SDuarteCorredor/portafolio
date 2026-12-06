@@ -721,7 +721,7 @@ export const trabajo = [
       { path: '/servicios/seo-sem/', label: 'SEO y SEM', note: 'Los dos motores de adquisición que se trabajaron juntos en este caso.' },
       { path: '/servicios/ecommerce/', label: 'E-commerce', note: 'Cómo dejo una tienda lista antes de mandarle tráfico pago.' },
       { path: '/servicios/branding/', label: 'Branding y diseño', note: 'La pieza que va primero: la marca que sostiene el precio.' },
-      { path: '/trabajo/limonada-pink/', label: 'Caso Limonada Pink', note: 'El mismo orden aplicado a una marca de bebidas que arrancaba con brand book.' },
+      { path: '/trabajo/limonada-pink/', label: 'Caso Limonada Pink', note: 'El mismo orden aplicado a una tienda de accesorios y regalos que arrancaba con brand book.' },
     ],
 
     image: {
@@ -1147,13 +1147,13 @@ export const trabajo = [
 
     metaTitle: 'Limonada Pink: brand book, tienda online y ads',
     metaDescription:
-      'Brand book completo, tienda online y campañas en Meta y Google Ads para una marca de bebidas. Así se ordena un lanzamiento de consumo masivo de punta a punta.',
+      'Brand book, tienda online y campañas en Meta y Google Ads para Limonada Pink, tienda de accesorios y regalos. El orden de un lanzamiento de consumo.',
     h1: 'Del brand book a la primera venta: el caso Limonada Pink',
     keywords: [
-      'ejemplo de brand book para bebidas',
-      'branding marca de bebidas',
+      'ejemplo de brand book para tienda online',
+      'branding tienda de accesorios y regalos',
       'tienda online marca de consumo',
-      'meta ads y google ads para bebidas',
+      'meta ads y google ads para e-commerce',
       'lanzamiento de producto de consumo',
     ],
 
@@ -1169,7 +1169,7 @@ export const trabajo = [
 
     intent: {
       type: 'comercial',
-      query: 'ejemplo de brand book para una marca de bebidas',
+      query: 'ejemplo de brand book para una tienda online de accesorios',
       audience:
         'Marcas de consumo que están naciendo o relanzándose y necesitan reglas de marca antes de empezar a gastar en pauta.',
       problem:
@@ -1194,8 +1194,8 @@ export const trabajo = [
       {
         h2: 'El punto de partida: una marca que iba a existir en muchos lados a la vez',
         body: [
-          'Una marca de bebidas se enfrenta a un problema particular: compite en un estante (físico o digital) donde la decisión se toma en segundos y casi siempre por antojo, no por análisis. No hay ficha técnica que leer ni especificación que comparar. Lo que decide es cómo se ve y qué promete.',
-          'Eso pone toda la carga en la consistencia. Si el envase dice una cosa, el anuncio otra y la tienda una tercera, no hay repetición y sin repetición no hay recuerdo. Por eso el proyecto arrancó por el brand book y no por la campaña.',
+          'Limonada Pink vende accesorios y regalos (buena parte con personajes de Hello Kitty y Sanrio) en su tienda online. Es una categoría donde la decisión se toma en segundos y casi siempre por antojo, no por análisis. No hay ficha técnica que leer ni especificación que comparar. Lo que decide es cómo se ve y qué promete.',
+          'Eso pone toda la carga en la consistencia. Si el empaque dice una cosa, el anuncio otra y la tienda una tercera, no hay repetición y sin repetición no hay recuerdo. Por eso el proyecto arrancó por el brand book y no por la campaña.',
         ],
         list: {
           variant: 'ul',
@@ -1249,7 +1249,7 @@ export const trabajo = [
       {
         h2: 'Cómo se ejecutó: qué hace cada canal',
         body: [
-          'Meta y Google no hacen el mismo trabajo, y tratarlos como intercambiables es el error más común en marcas de consumo. La diferencia es simple: en Google respondes a una búsqueda que ya existe, en Meta creas el interés antes de que exista búsqueda alguna. Para una limonada, la mayor parte de la demanda hay que crearla.',
+          'Meta y Google no hacen el mismo trabajo, y tratarlos como intercambiables es el error más común en marcas de consumo. La diferencia es simple: en Google respondes a una búsqueda que ya existe, en Meta creas el interés antes de que exista búsqueda alguna. Para una tienda de regalos, la mayor parte de la demanda hay que crearla.',
         ],
         table: {
           caption: 'Rol de cada canal en el lanzamiento de una marca de consumo',
@@ -1309,8 +1309,8 @@ export const trabajo = [
         a: 'Puedes, pero vas a pagar dos veces. La pauta amplifica lo que ya existe, así que si la marca cambia después, todo el reconocimiento que compraste queda desalineado. En marcas nuevas la secuencia reglas, tienda y pauta no es purismo: es economía.',
       },
       {
-        q: '¿Esto aplica a mi producto si no es una bebida?',
-        a: 'Aplica a cualquier producto de decisión rápida y compra repetida: alimentos, cuidado personal, accesorios. Lo que define el método no es la categoría sino cómo se decide la compra. Si tu cliente compara especificaciones y se demora semanas en decidir, el peso se corre hacia el contenido y la ficha técnica.',
+        q: '¿Esto aplica a mi producto si no es de regalos o accesorios?',
+        a: 'Aplica a cualquier producto de decisión rápida y compra repetida: alimentos, cuidado personal, moda, regalos. Lo que define el método no es la categoría sino cómo se decide la compra. Si tu cliente compara especificaciones y se demora semanas en decidir, el peso se corre hacia el contenido y la ficha técnica.',
       },
       {
         q: '¿Con cuánto presupuesto de pauta tiene sentido arrancar?',
