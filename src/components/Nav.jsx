@@ -114,7 +114,7 @@ export function Nav() {
               onClick={() => trackWhatsapp('nav')}
               className="btn-blue !py-2.5 !px-5"
             >
-              Hablemos
+              WhatsApp
             </a>
           </Magnetic>
         </div>
@@ -180,7 +180,7 @@ export function Nav() {
               onClick={() => trackWhatsapp('nav_mobile')}
               className="btn-blue mt-2 w-fit"
             >
-              Hablemos
+              WhatsApp
             </a>
           </li>
         </ul>

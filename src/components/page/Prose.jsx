@@ -121,7 +121,7 @@ export function ProseList({ list }) {
 /** Párrafo de cuerpo — un solo lugar donde vive la medida de línea. */
 export function ProseP({ children }) {
   return (
-    <p className="mt-5 max-w-[68ch] text-pretty leading-relaxed text-muted">
+    <p className="mt-5 max-w-[62ch] text-pretty text-[1.0625rem] leading-[1.7] text-muted md:text-lg">
       <Linkify>{children}</Linkify>
     </p>
   )

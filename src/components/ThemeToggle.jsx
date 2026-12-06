@@ -1,69 +1,57 @@
 import { useEffect, useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
 
-// Toggle claro/oscuro. Modo claro es el principal; la preferencia se guarda
-// en localStorage y se aplica antes del primer pintado (ver script en index.html).
-export function ThemeToggle({ className = '', onDark = false }) {
-  const [dark, setDark] = useState(false)
+// Interruptor oscuro/claro, tal como lo diseñó Gilberto en su plantilla: un
+// switch con etiquetas "Oscuro / Claro" y una perilla de vidrio que se desliza.
+// La preferencia se guarda en localStorage y se aplica antes del primer
+// pintado (ver script en index.html). Modo oscuro = clase `dark` en <html>.
+const META = { claro: '#F7F6F2', oscuro: '#06070D' }
 
-  // Sincroniza el estado con la clase ya aplicada por el script anti-parpadeo.
+export function ThemeToggle({ className = '' }) {
+  const [dark, setDark] = useState(true)
+
   useEffect(() => {
     setDark(document.documentElement.classList.contains('dark'))
   }, [])
 
-  const toggle = () => {
+  const toggle = (e) => {
+    const btn = e.currentTarget
+    btn.classList.remove('mov')
+    void btn.offsetWidth // reinicia la animación de la perilla
+    btn.classList.add('mov')
+    setTimeout(() => btn.classList.remove('mov'), 700)
+
     const next = !dark
     setDark(next)
-    const root = document.documentElement
-    root.classList.toggle('dark', next)
+    document.documentElement.classList.toggle('dark', next)
     try {
       localStorage.setItem('theme', next ? 'dark' : 'light')
-    } catch (e) {}
+    } catch (err) {}
+    document
+      .querySelectorAll('meta[name="theme-color"]')
+      .forEach((m) => m.setAttribute('content', next ? META.oscuro : META.claro))
   }
 
   return (
     <button
+      type="button"
+      role="switch"
+      aria-checked={!dark}
+      aria-label="Modo claro"
       onClick={toggle}
-      aria-label={dark ? 'Activar modo claro' : 'Activar modo oscuro'}
-      aria-pressed={dark}
-      title={dark ? 'Modo claro' : 'Modo oscuro'}
-      className={`group relative grid h-10 w-10 place-items-center overflow-hidden rounded-full border transition-colors duration-300 hover:border-santi hover:text-santi ${
-        onDark ? 'border-white/20 text-paper' : 'border-line text-fg'
-      } ${className}`}
+      className={`tema ${className}`}
     >
-      {/* halo azul al hover */}
-      <span className="pointer-events-none absolute inset-0 rounded-full bg-santi/0 transition-colors duration-300 group-hover:bg-santi/10" />
-
-      <AnimatePresence mode="wait" initial={false}>
-        {dark ? (
-          <motion.svg
-            key="sun"
-            initial={{ rotate: -90, opacity: 0, scale: 0.5 }}
-            animate={{ rotate: 0, opacity: 1, scale: 1 }}
-            exit={{ rotate: 90, opacity: 0, scale: 0.5 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            width="17" height="17" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"
-            className="relative"
-          >
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-          </motion.svg>
-        ) : (
-          <motion.svg
-            key="moon"
-            initial={{ rotate: 90, opacity: 0, scale: 0.5 }}
-            animate={{ rotate: 0, opacity: 1, scale: 1 }}
-            exit={{ rotate: -90, opacity: 0, scale: 0.5 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            width="17" height="17" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"
-            className="relative"
-          >
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-          </motion.svg>
-        )}
-      </AnimatePresence>
+      <span className="tema-l tema-l--o" aria-hidden="true">Oscuro</span>
+      <span className="tema-l tema-l--c" aria-hidden="true">Claro</span>
+      <span className="tema-g" aria-hidden="true">
+        <span className="tema-v" />
+        <svg className="tema-i tema-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+          <circle cx="12" cy="12" r="4" fill="currentColor" />
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+        </svg>
+        <svg className="tema-i tema-luna" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />
+        </svg>
+      </span>
     </button>
   )
 }

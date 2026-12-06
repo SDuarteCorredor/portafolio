@@ -5,13 +5,13 @@ import { trackCta } from '../seo/analytics'
 import { CaseCover } from './CaseCover'
 import { caseUrl, accentVars } from './CaseCard'
 import { CaseGrid } from './CaseGrid'
-import { Tilt } from './motion/Tilt'
 import { SplitText } from './motion/SplitText'
+import { ScrollCard } from './motion/ScrollCard'
 
 // Card destacada — a ancho completo, con la portada al lado.
 function Featured({ w, i }) {
   return (
-    <Tilt max={4} lift={4} scale={1.006} className="rounded-3xl" color={w.accent}>
+    <div className="rounded-3xl">
       <Link
         to={caseUrl(w)}
         onClick={() => trackCta(w.title, 'work_featured')}
@@ -71,12 +71,12 @@ function Featured({ w, i }) {
 
           {/* La portada entra en el espacio 3D de la tarjeta: al inclinarse se
               despega del fondo en vez de moverse pegada a él. */}
-          <div className="md:col-span-6" style={{ transform: 'translateZ(38px)' }}>
+          <div className="md:col-span-6">
             <CaseCover w={w} ratio="aspect-[16/10]" />
           </div>
         </div>
       </Link>
-    </Tilt>
+    </div>
   )
 }
 
@@ -111,9 +111,9 @@ export function Work() {
 
       <div className="space-y-4">
         {featured.map((w) => (
-          <Reveal key={w.title}>
+          <ScrollCard key={w.title} lift={90}>
             <Featured w={w} i={work.indexOf(w)} />
-          </Reveal>
+          </ScrollCard>
         ))}
 
         <CaseGrid items={rest} />

@@ -1,4 +1,4 @@
-import { Reveal } from './Reveal'
+import { ScrollCard } from './motion/ScrollCard'
 import { CaseCard } from './CaseCard'
 
 // Grilla de casos, compartida por la home y el hub /trabajo/.
@@ -62,9 +62,9 @@ export function CaseGrid({ items, source = 'work_card' }) {
         const wide = mdWide ? (xlWide ? 'md' : 'mdOnly') : xlWide ? 'xl' : null
 
         return (
-          <Reveal key={w.slug || w.title} delay={(i % 3) * 0.06} className={`h-full ${span}`}>
+          <ScrollCard key={w.slug || w.title} className={`h-full ${span}`}>
             <CaseCard w={w} source={source} wide={wide} />
-          </Reveal>
+          </ScrollCard>
         )
       })}
     </div>
