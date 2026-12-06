@@ -9,6 +9,7 @@ import { Work } from '../components/Work'
 import { About } from '../components/About'
 import { Contact } from '../components/Contact'
 import { Reveal } from '../components/Reveal'
+import { StickyStage } from '../components/motion/StickyStage'
 import { SearchIntent } from '../components/page/SearchIntent'
 import { Tldr } from '../components/page/Tldr'
 import { Faq } from '../components/page/Faq'
@@ -45,34 +46,41 @@ function splitLead(lead = '') {
 }
 
 function Section({ section, index }) {
+  // Igual que en las páginas de caso: H2 fijo a la izquierda, texto a la derecha.
   return (
     <Reveal>
-      <section className="mt-16 border-t border-line pt-12 first:mt-0">
-        <div className="mb-5 flex items-center gap-3">
-          <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-santi">
-            {String(index + 1).padStart(2, '0')}
-          </span>
-          <span className="h-px w-10 bg-line" />
+      <section className="mt-16 border-t border-line pt-12 first:mt-0 lg:grid lg:grid-cols-12 lg:gap-14">
+        <div className="lg:col-span-5">
+          <div className="lg:sticky lg:top-28">
+            <div className="mb-5 flex items-center gap-3">
+              <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-santi">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <span className="h-px w-10 bg-line" />
+            </div>
+
+            <h2 className="max-w-[16ch] text-balance font-grotesk text-[clamp(1.9rem,3.3vw,3.1rem)] font-bold leading-[1.06] tracking-[-0.025em] text-fg">
+              {section.h2}
+            </h2>
+          </div>
         </div>
 
-        <h2 className="max-w-[24ch] text-balance font-grotesk text-big font-bold leading-[1.06] tracking-[-0.02em] text-fg">
-          {section.h2}
-        </h2>
+        <div className="mt-2 lg:col-span-7 lg:mt-0">
+          {section.body?.map((p, i) => <ProseP key={i}>{p}</ProseP>)}
+          <ProseList list={section.list} />
+          <ProseTable table={section.table} />
 
-        {section.body?.map((p, i) => <ProseP key={i}>{p}</ProseP>)}
-        <ProseList list={section.list} />
-        <ProseTable table={section.table} />
-
-        {section.subsections?.map((sub) => (
-          <div key={sub.h3} className="mt-10">
-            <h3 className="font-grotesk text-xl font-bold tracking-[-0.01em] text-fg md:text-2xl">
-              {sub.h3}
-            </h3>
-            {sub.body?.map((p, i) => <ProseP key={i}>{p}</ProseP>)}
-            <ProseList list={sub.list} />
-            <ProseTable table={sub.table} />
-          </div>
-        ))}
+          {section.subsections?.map((sub) => (
+            <div key={sub.h3} className="mt-10">
+              <h3 className="font-grotesk text-xl font-bold tracking-[-0.01em] text-fg md:text-2xl">
+                {sub.h3}
+              </h3>
+              {sub.body?.map((p, i) => <ProseP key={i}>{p}</ProseP>)}
+              <ProseList list={sub.list} />
+              <ProseTable table={sub.table} />
+            </div>
+          ))}
+        </div>
       </section>
     </Reveal>
   )
@@ -93,14 +101,15 @@ export default function Home({ page }) {
       {/* Puerta 1 — Trabajemos juntos. El trabajo va primero: es un portafolio, lo que convence son los casos,
           no la explicación previa. Antes venían dos bloques de texto (intención
           de búsqueda y TL;DR) entre la portada y la primera imagen. */}
-      <Work />
-      <Stats />
-      <Services />
+      <StickyStage className="border-t border-line"><Work /></StickyStage>
+      <StickyStage className="border-t border-line"><Stats /></StickyStage>
+      <StickyStage className="border-t border-line"><Services /></StickyStage>
       {/* Puerta 2 — Aprende conmigo: el aula. */}
-      <LearnWithMe />
+      <StickyStage className="border-t border-line"><LearnWithMe /></StickyStage>
       {/* Puerta 3 — Recursos de código abierto: se alimenta solo del catálogo de GitHub. */}
-      <Resources />
+      <StickyStage className="border-t border-line"><Resources /></StickyStage>
 
+      <div className="relative bg-bg">
       {/* Punto 10 y, pegado debajo, puntos 12 y 14. Ahora debajo del trabajo:
           quien llegó hasta acá ya vio los casos y sí quiere leer. */}
       <div className="container-x pt-4">
@@ -127,7 +136,9 @@ export default function Home({ page }) {
         <Reveal><Related items={page.related} title="Por dónde seguir" /></Reveal>
       </div>
 
+
       <Contact />
+      </div>
     </>
   )
 }
