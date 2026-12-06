@@ -1,7 +1,5 @@
-import { profile } from '../../../data'
-import { trackOutbound, trackWhatsapp } from '../../../seo/analytics'
 import { Breadcrumbs } from '../../page/Breadcrumbs'
-import { Rise } from '../LandingKit'
+import { CaseCtas, Rise } from '../LandingKit'
 
 // Landing del caso Limonada Pink: tienda online de accesorios y regalos.
 // Todo sale del logotipo: rosa claro de fondo, magenta para el peso, y letras
@@ -48,8 +46,6 @@ const ORDEN = [
 const CATEGORIAS = ['Llaveros', 'Nails', 'Cuadernos kawaii', 'Regalos']
 
 export default function LimonadaLanding({ page }) {
-  const behance = page.caseMeta?.externalUrl
-
   return (
     <div className="overflow-x-clip" style={{ background: C.claro, color: C.tinta }}>
       {/* 1 · Portada: el logotipo flotando */}
@@ -62,12 +58,13 @@ export default function LimonadaLanding({ page }) {
         <div className="grid flex-1 items-center gap-8 py-6 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <Eyebrow>Limonada Pink · 2025</Eyebrow>
-            <h1 className="mt-7 max-w-[15ch] text-balance text-[clamp(2.4rem,5.4vw,4.8rem)] font-extrabold leading-[0.98] tracking-[-0.035em]" style={{ ...display, color: C.magenta }}>
+            <h1 className="mt-7 max-w-[21ch] text-balance text-[clamp(1.9rem,3.6vw,3.25rem)] font-extrabold leading-[0.98] tracking-[-0.035em]" style={{ ...display, color: C.magenta }}>
               {page.h1}
             </h1>
             <p className="mt-7 max-w-lg text-pretty text-lg leading-relaxed" style={{ color: '#7A2350' }}>
               Brand book, tienda online y pauta en Meta y Google para una tienda de accesorios y regalos. En ese orden.
             </p>
+            <CaseCtas meta={page.caseMeta} label="Hablemos de tu marca" source="limonada_hero" solid={{ background: C.magenta, color: C.blanco }} line="rgba(200,1,100,.4)" className="mt-8" />
           </div>
           <div className="relative lg:col-span-6">
             <div aria-hidden className="absolute inset-[18%] rounded-full blur-3xl" style={{ background: C.chicle, opacity: 0.45 }} />
@@ -87,7 +84,7 @@ export default function LimonadaLanding({ page }) {
       <section className="px-6 py-24 md:px-12 md:py-32" style={{ background: C.magenta, color: C.blanco }}>
         <Rise>
           <Eyebrow light>Color</Eyebrow>
-          <h2 className="mt-5 max-w-3xl text-[clamp(2.2rem,5vw,4.4rem)] font-extrabold leading-[0.98] tracking-[-0.035em]" style={display}>
+          <h2 className="mt-5 max-w-3xl text-[clamp(1.65rem,2.8vw,2.6rem)] font-extrabold leading-[0.98] tracking-[-0.035em]" style={display}>
             Cinco rosas. <span style={{ color: C.chicle }}>Ningún gris.</span>
           </h2>
         </Rise>
@@ -111,7 +108,7 @@ export default function LimonadaLanding({ page }) {
         <div className="grid items-center gap-14 lg:grid-cols-12">
           <Rise className="lg:col-span-5">
             <Eyebrow>Identidad</Eyebrow>
-            <h2 className="mt-5 text-[clamp(2rem,3.8vw,3.4rem)] font-extrabold leading-[1.02] tracking-[-0.03em]" style={{ ...display, color: C.magenta }}>
+            <h2 className="mt-5 text-[clamp(1.65rem,2.8vw,2.6rem)] font-extrabold leading-[1.02] tracking-[-0.03em]" style={{ ...display, color: C.magenta }}>
               Un logotipo para el nombre completo y un monograma para cuando no hay espacio.
             </h2>
             <p className="mt-6 max-w-md text-base leading-relaxed" style={{ color: '#7A2350' }}>
@@ -145,7 +142,7 @@ export default function LimonadaLanding({ page }) {
       <section className="px-6 py-24 md:px-12 md:py-32" style={{ background: C.tinta, color: C.blanco }}>
         <Rise>
           <Eyebrow light>El orden</Eyebrow>
-          <h2 className="mt-5 max-w-4xl text-[clamp(2.2rem,5vw,4.4rem)] font-extrabold leading-[0.98] tracking-[-0.035em]" style={bloque()}>
+          <h2 className="mt-5 max-w-4xl text-[clamp(1.65rem,2.8vw,2.6rem)] font-extrabold leading-[0.98] tracking-[-0.035em]" style={bloque()}>
             Reglas primero. Pauta al final.
           </h2>
         </Rise>
@@ -166,7 +163,7 @@ export default function LimonadaLanding({ page }) {
       <section className="px-6 py-24 md:px-12 md:py-36">
         <Rise>
           <Eyebrow>Tienda y pauta</Eyebrow>
-          <h2 className="mt-5 max-w-3xl text-[clamp(2rem,3.8vw,3.4rem)] font-extrabold leading-[1.02] tracking-[-0.03em]" style={{ ...display, color: C.magenta }}>
+          <h2 className="mt-5 max-w-3xl text-[clamp(1.65rem,2.8vw,2.6rem)] font-extrabold leading-[1.02] tracking-[-0.03em]" style={{ ...display, color: C.magenta }}>
             El anuncio y la tienda tienen que parecer la misma marca.
           </h2>
         </Rise>
@@ -227,33 +224,10 @@ export default function LimonadaLanding({ page }) {
 
       {/* 6 · Cierre */}
       <section className="px-6 py-28 text-center md:px-12 md:py-36" style={{ background: C.fucsia, color: C.blanco }}>
-        <p className="mx-auto max-w-3xl text-balance text-[clamp(1.9rem,3.8vw,3.4rem)] font-extrabold leading-tight tracking-[-0.03em]" style={bloque(C.magenta)}>
+        <p className="mx-auto max-w-3xl text-balance text-[clamp(1.65rem,2.8vw,2.6rem)] font-extrabold leading-tight tracking-[-0.03em]" style={bloque(C.magenta)}>
           ¿Vas a pautar una marca que todavía no tiene reglas?
         </p>
-        <div className="mt-10 flex flex-wrap justify-center gap-4">
-          <a
-            href={profile.whatsappLink}
-            target="_blank"
-            rel="noreferrer"
-            onClick={() => trackWhatsapp('limonada_landing')}
-            className="rounded-full px-7 py-3.5 text-sm font-bold transition-transform hover:-translate-y-0.5"
-            style={{ background: C.blanco, color: C.magenta }}
-          >
-            Hablemos de tu marca
-          </a>
-          {behance && (
-            <a
-              href={behance}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => trackOutbound(behance, 'Ver brand book en Behance')}
-              className="rounded-full border px-7 py-3.5 text-sm font-bold transition-transform hover:-translate-y-0.5"
-              style={{ borderColor: 'rgba(255,255,255,.5)' }}
-            >
-              Ver el brand book en Behance ↗
-            </a>
-          )}
-        </div>
+        <CaseCtas meta={page.caseMeta} label="Hablemos de tu marca" source="limonada_landing" solid={{ background: C.blanco, color: C.magenta }} line="rgba(255,255,255,.5)" className="mt-10 justify-center" />
       </section>
     </div>
   )

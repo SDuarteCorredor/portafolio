@@ -6,7 +6,7 @@
 // proyecto). Todo lo demás es método y criterio profesional, no cifras.
 //
 // Campos EXTRA sobre el schema base (los consume la plantilla de caso):
-//   caseMeta: { client, year, role, scope[], headline, externalUrl, externalLabel }
+//   caseMeta: { client, year, role, scope[], headline, externalUrl, externalLabel, behanceUrl }
 
 export const trabajo = [
   // ──────────────────────────────────────────────────────────────────────────
@@ -38,6 +38,7 @@ export const trabajo = [
       headline: 'De la idea al deploy, con el MVP en vivo',
       externalUrl: 'https://www.lumimentalapp.com/',
       externalLabel: 'Ver Lumi en vivo',
+      behanceUrl: 'https://www.behance.net/gallery/259550221/Lumi-App-de-bienestar-emocional-con-IA',
     },
 
     intent: {
@@ -433,6 +434,7 @@ export const trabajo = [
       headline: '17 cursos publicados',
       externalUrl: 'https://bimo.ivansantiagoduarte.com/?utm_source=portafolio&utm_medium=web&utm_campaign=caso-bimo',
       externalLabel: 'Entrar a BIMO Academy',
+      behanceUrl: 'https://www.behance.net/gallery/259552155/BIMO-Academy-Plataforma-de-cursos-en-linea',
     },
 
     intent: {

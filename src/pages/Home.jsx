@@ -59,7 +59,7 @@ function Section({ section, index }) {
               <span className="h-px w-10 bg-line" />
             </div>
 
-            <h2 className="max-w-[16ch] text-balance font-grotesk text-[clamp(1.9rem,3.3vw,3.1rem)] font-bold leading-[1.06] tracking-[-0.025em] text-fg">
+            <h2 className="max-w-[16ch] text-balance font-grotesk text-[clamp(1.6rem,2.6vw,2.4rem)] font-bold leading-[1.06] tracking-[-0.025em] text-fg">
               {section.h2}
             </h2>
           </div>

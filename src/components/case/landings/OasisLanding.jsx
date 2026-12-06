@@ -123,19 +123,29 @@ export default function OasisLanding({ page }) {
             src={BASE + 'oasis-firma-animada.mp4'}
             poster={BASE + 'oasis-portada.webp'}
             label="La firma de oasis dibujándose: isologo de la palmera y logotipo."
-            className="max-h-[50svh] w-full max-w-5xl object-contain"
+            className="max-h-[38svh] w-full max-w-5xl object-contain"
           />
         </div>
 
         <div className="grid gap-6 md:grid-cols-12 md:items-end">
           <h1
             style={display}
-            className="text-balance text-[clamp(1.8rem,3.9vw,3.5rem)] font-bold leading-[1.04] tracking-[-0.03em] md:col-span-8"
+            className="text-balance text-[clamp(1.6rem,2.8vw,2.6rem)] font-bold leading-[1.04] tracking-[-0.03em] md:col-span-8"
           >
             {page.h1}
           </h1>
           <div className="md:col-span-4 md:justify-self-end">
             <Label>Identidad · Motion · 3D · 2026</Label>
+          </div>
+          <div className="flex flex-wrap gap-3 md:col-span-12">
+            <Pill href={profile.whatsappLink} onClick={() => trackWhatsapp('oasis_hero')}>
+              Hablemos de tu marca
+            </Pill>
+            {behance && (
+              <Pill href={behance} onClick={() => trackOutbound(behance, 'Ver en Behance')} light>
+                Ver en Behance
+              </Pill>
+            )}
           </div>
         </div>
       </section>
@@ -171,7 +181,7 @@ export default function OasisLanding({ page }) {
           <div className="lg:col-span-4">
             <Rise>
               <Label>Logotipo sobre módulo</Label>
-              <h2 style={display} className="mt-5 text-[clamp(1.7rem,2.8vw,2.6rem)] font-semibold leading-[1.08] tracking-[-0.03em]">
+              <h2 style={display} className="mt-5 text-[clamp(1.55rem,2.4vw,2.2rem)] font-semibold leading-[1.08] tracking-[-0.03em]">
                 Se puede reconstruir sin el archivo original
               </h2>
             </Rise>
@@ -212,7 +222,7 @@ export default function OasisLanding({ page }) {
           <div className="lg:col-span-5">
             <Rise>
               <Label>Isologo</Label>
-              <h2 style={display} className="mt-5 text-[clamp(1.7rem,2.8vw,2.6rem)] font-semibold leading-[1.08] tracking-[-0.03em]">
+              <h2 style={display} className="mt-5 text-[clamp(1.55rem,2.4vw,2.2rem)] font-semibold leading-[1.08] tracking-[-0.03em]">
                 Siete hojas que se escapan del cuadro
               </h2>
               <p className="mt-6 max-w-md text-pretty text-lg leading-relaxed" style={{ color: C.grafito }}>
@@ -228,7 +238,7 @@ export default function OasisLanding({ page }) {
       <section aria-labelledby="oasis-paleta">
         <div className="px-6 pb-10 md:px-12">
           <Label>Paleta</Label>
-          <h2 id="oasis-paleta" style={display} className="mt-5 max-w-3xl text-[clamp(1.7rem,2.8vw,2.6rem)] font-semibold leading-[1.08] tracking-[-0.03em]">
+          <h2 id="oasis-paleta" style={display} className="mt-5 max-w-3xl text-[clamp(1.55rem,2.4vw,2.2rem)] font-semibold leading-[1.08] tracking-[-0.03em]">
             Seis grises de base. Un lima que solo acompaña.
           </h2>
         </div>
@@ -287,7 +297,7 @@ export default function OasisLanding({ page }) {
       <section aria-labelledby="oasis-3d" className="py-24 md:py-0" style={{ background: C.carbon, color: C.humo }}>
         <div className="px-6 pb-10 md:px-12 md:pb-0 md:pt-32">
           <Label color={C.acero}>Mockups 3D</Label>
-          <h2 id="oasis-3d" style={display} className="mt-5 max-w-3xl text-[clamp(1.7rem,2.8vw,2.6rem)] font-semibold leading-[1.08] tracking-[-0.03em]">
+          <h2 id="oasis-3d" style={display} className="mt-5 max-w-3xl text-[clamp(1.55rem,2.4vw,2.2rem)] font-semibold leading-[1.08] tracking-[-0.03em]">
             La marca puesta en objetos que el colectivo usa de verdad
           </h2>
         </div>

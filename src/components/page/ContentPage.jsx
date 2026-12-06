@@ -12,6 +12,7 @@ import { DeveloperShowcase } from './DeveloperShowcase'
 import { RepoMeta } from './RepoMeta'
 import { AulaCourses, AulaModes, AulaLegal } from '../aula/AulaBlocks'
 import { trackOutbound } from '../../seo/analytics'
+import { caseLinks } from '../case/LandingKit'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Plantilla de página de contenido.
@@ -49,7 +50,7 @@ function Section({ section, index }) {
               <span className="h-px w-10 bg-line" />
             </div>
 
-            <h2 className="max-w-[16ch] text-balance font-grotesk text-[clamp(1.9rem,3.3vw,3.1rem)] font-bold leading-[1.06] tracking-[-0.025em] text-fg">
+            <h2 className="max-w-[16ch] text-balance font-grotesk text-[clamp(1.6rem,2.6vw,2.4rem)] font-bold leading-[1.06] tracking-[-0.025em] text-fg">
               {section.h2}
             </h2>
           </div>
@@ -69,6 +70,17 @@ function Section({ section, index }) {
       </section>
     </Reveal>
   )
+}
+
+/**
+ * Parte la entrada en dos: las primeras frases van en la portada y el resto
+ * debajo. Completa, empujaba los botones fuera de la primera pantalla.
+ */
+function splitLead(lead = '', max = 200) {
+  const [first, ...rest] = lead.split(/(?<=[.?!])\s+(?=[¿¡«A-ZÁÉÍÓÚÑ])/)
+  let intro = first
+  while (rest.length && (intro.length < 60 || intro.length + rest[0].length < max)) intro += ' ' + rest.shift()
+  return [intro, rest.join(' ')]
 }
 
 /** Cabecera específica de caso de estudio (cliente, año, alcance, enlace). */
@@ -114,28 +126,13 @@ function CaseMeta({ meta }) {
  * La tarjeta promete "Ver el caso", se entra, y lo único que lleva al trabajo
  * real queda indistinguible de una etiqueta. Ahora es un botón, y se repite al
  * cerrar el caso — que es el momento en que alguien que terminó de leer quiere
- * ir a verlo.
+ * ir a verlo. En la portada lo pinta HeroActions, al lado del CTA.
  */
-function CaseLink({ meta, variant = 'inline' }) {
+function CaseLink({ meta }) {
   if (!meta?.externalUrl) return null
 
   const label = meta.externalLabel || 'Ver el proyecto'
   const track = () => trackOutbound(meta.externalUrl, label)
-
-  if (variant === 'inline') {
-    return (
-      <a
-        href={meta.externalUrl}
-        target="_blank"
-        rel="noreferrer"
-        onClick={track}
-        className="group mt-6 inline-flex items-center gap-2.5 rounded-full bg-santi px-7 py-3.5 font-grotesk text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_40px_-8px_rgba(27,60,255,0.7)]"
-      >
-        {label}
-        <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5">↗</span>
-      </a>
-    )
-  }
 
   return (
     <Reveal>
@@ -161,6 +158,19 @@ function CaseLink({ meta, variant = 'inline' }) {
   )
 }
 
+/** Los botones de la portada: el CTA de la página y, al lado, el proyecto. */
+function HeroActions({ page }) {
+  return (
+    <InlineCta cta={page.ctaInline} {...(page.ctaNote ? { note: page.ctaNote } : {})}>
+      {caseLinks(page.caseMeta || page.repoMeta).map((l) => (
+        <a key={l.href} href={l.href} target="_blank" rel="noreferrer" onClick={() => trackOutbound(l.href, l.label)} className="btn-ghost">
+          {l.label} <span aria-hidden>↗</span>
+        </a>
+      ))}
+    </InlineCta>
+  )
+}
+
 /**
  * @param {{ page: object, children?: any, afterHeader?: any }} props
  *   `afterHeader` entra entre la cabecera y el cuerpo editorial. Existe para el
@@ -174,6 +184,7 @@ export function ContentPage({ page, children, afterHeader, projectsFirst = false
   // En el hub de trabajo no hay portada: el titular va corto y los proyectos
   // aparecen de una vez. Lo informativo (resumen, intención, TL;DR) va abajo.
   const hasArt = !projectsFirst && hasPageArt(page)
+  const [intro, restOfLead] = splitLead(page.lead)
 
   return (
     <article className={'container-x pb-24 ' + (withLanding ? 'pt-20' : 'pt-32 md:pt-36')}>
@@ -205,25 +216,19 @@ export function ContentPage({ page, children, afterHeader, projectsFirst = false
           <h1
             className={
               projectsFirst ? 'sr-only' :
-              'mt-5 max-w-[20ch] text-balance font-grotesk font-extrabold leading-[0.98] tracking-[-0.035em] text-fg ' +
+              'mt-5 max-w-[24ch] text-balance font-grotesk font-extrabold leading-[1.02] tracking-[-0.035em] text-fg ' +
               // A siete columnas, el tamaño display parte el titular en
               // demasiadas líneas.
-              (hasArt ? 'text-[clamp(2.4rem,5vw,4.2rem)]' : 'text-huge')
+              (hasArt ? 'text-[clamp(1.9rem,3.6vw,3.25rem)]' : 'text-[clamp(2rem,4vw,3.6rem)]')
             }
           >
             {page.h1}
           </h1>
 
-          {!projectsFirst && <ProseP>{page.lead}</ProseP>}
+          {!projectsFirst && <ProseP>{intro}</ProseP>}
 
-          {/* Punto 15 */}
-          {!projectsFirst && (
-            <InlineCta cta={page.ctaInline} {...(page.ctaNote ? { note: page.ctaNote } : {})} />
-          )}
-
-          {/* El enlace al trabajo real. Ver CaseLink. En un recurso es el
-              repositorio en GitHub. */}
-          <CaseLink meta={page.caseMeta || page.repoMeta} />
+          {/* Punto 15: los botones van siempre en la portada, a la vista. */}
+          <HeroActions page={page} />
 
           {/* Aviso obligatorio en toda promoción de los cursos del aula. */}
           {page.cluster === 'aprende' && <AulaLegal className="mt-6" />}
@@ -239,13 +244,9 @@ export function ContentPage({ page, children, afterHeader, projectsFirst = false
 
       {projectsFirst && afterHeader}
 
-      <div className={projectsFirst ? 'mt-28' : undefined}>
-        {projectsFirst && (
-          <>
-            <ProseP>{page.lead}</ProseP>
-            <InlineCta cta={page.ctaInline} {...(page.ctaNote ? { note: page.ctaNote } : {})} />
-          </>
-        )}
+      <div className={projectsFirst ? 'mt-28' : withLanding ? undefined : 'mt-12'}>
+        {projectsFirst && <ProseP>{page.lead}</ProseP>}
+        {!projectsFirst && !withLanding && restOfLead && <ProseP>{restOfLead}</ProseP>}
         <CaseMeta meta={page.caseMeta} />
         <RepoMeta meta={page.repoMeta} />
 
@@ -266,7 +267,7 @@ export function ContentPage({ page, children, afterHeader, projectsFirst = false
       {children}
 
       {/* Quien terminó de leer el caso es justo quien quiere ir a verlo. */}
-      <CaseLink meta={page.caseMeta || page.repoMeta} variant="outro" />
+      <CaseLink meta={page.caseMeta || page.repoMeta} />
 
       {/* Punto 19 */}
       <Reveal><Faq items={page.faq} path={page.path} /></Reveal>

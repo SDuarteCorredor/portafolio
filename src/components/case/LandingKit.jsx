@@ -1,5 +1,7 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
+import { profile } from '../../data'
+import { trackOutbound, trackWhatsapp } from '../../seo/analytics'
 
 // Piezas compartidas por las landings de cada caso. Cada landing tiene su
 // propia paleta y tipografía; esto solo resuelve el movimiento y los medios,
@@ -103,6 +105,36 @@ export function Creature({ src, blink, className = '', label, size = 512 }) {
     <div className={`nova-float relative aspect-square ${className}`} role="img" aria-label={label}>
       <img src={src} alt="" width={size} height={size} className="absolute inset-0 h-full w-full" />
       {blink && <img src={blink} alt="" width={size} height={size} className="nova-blink absolute inset-0 h-full w-full" />}
+    </div>
+  )
+}
+
+/** Enlaces externos de un caso: el proyecto en vivo y su galería en Behance. */
+export function caseLinks(meta) {
+  if (!meta) return []
+  return [
+    meta.externalUrl && { href: meta.externalUrl, label: meta.externalLabel || 'Ver el proyecto' },
+    meta.behanceUrl && { href: meta.behanceUrl, label: 'Ver en Behance' },
+  ].filter(Boolean)
+}
+
+/**
+ * Botones de un caso: escribir por WhatsApp y ver el proyecto. Van siempre en
+ * la portada, sin tener que bajar, y se repiten en el cierre. Cada landing pone
+ * sus colores: `solid` es el botón lleno y `line` el borde de los demás.
+ */
+export function CaseCtas({ meta, label, source, solid, line, className = '' }) {
+  const shape = 'inline-flex items-center rounded-full px-4 py-3 text-[13px] font-semibold transition-transform hover:-translate-y-0.5 md:px-6 md:py-3.5 md:text-sm'
+  return (
+    <div className={`flex flex-wrap gap-x-2 gap-y-3 md:gap-3 ${className}`}>
+      <a href={profile.whatsappLink} target="_blank" rel="noreferrer" onClick={() => trackWhatsapp(source)} className={shape} style={solid}>
+        {label}
+      </a>
+      {caseLinks(meta).map((l) => (
+        <a key={l.href} href={l.href} target="_blank" rel="noreferrer" onClick={() => trackOutbound(l.href, l.label)} className={`${shape} border`} style={{ borderColor: line }}>
+          {l.label} ↗
+        </a>
+      ))}
     </div>
   )
 }
