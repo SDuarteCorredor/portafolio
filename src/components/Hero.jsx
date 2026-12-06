@@ -127,7 +127,7 @@ export function Hero({ h1, lead, eyebrow }) {
           inView={false}
           delay={0.2}
           stagger={0.022}
-          className="max-w-[16ch] text-balance font-grotesk text-[clamp(1.75rem,min(6.5vw,10.5svh),5.5rem)] font-extrabold leading-[0.95] tracking-[-0.03em] text-fg"
+          className="max-w-[18ch] text-balance font-grotesk text-[clamp(1.9rem,min(4.8vw,9svh),4.4rem)] font-extrabold leading-[0.95] tracking-[-0.03em] text-fg"
         />
 
         <motion.p

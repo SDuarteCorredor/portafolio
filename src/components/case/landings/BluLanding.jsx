@@ -1,7 +1,5 @@
-import { profile } from '../../../data'
-import { trackOutbound, trackWhatsapp } from '../../../seo/analytics'
 import { Breadcrumbs } from '../../page/Breadcrumbs'
-import { LoopVideo, Rise, GrowMedia } from '../LandingKit'
+import { CaseCtas, LoopVideo, Rise, GrowMedia } from '../LandingKit'
 
 // Landing del caso BLU Smartphones: fondo claro de tienda, el azul noche del
 // BOLD K50 y un cian eléctrico de acento. El proyecto fue de punta a punta,
@@ -42,8 +40,6 @@ const FICHA = [
 ]
 
 export default function BluLanding({ page }) {
-  const behance = page.caseMeta?.externalUrl
-
   return (
     <div className="overflow-x-clip" style={{ background: C.hielo, color: C.tinta }}>
       {/* 1 · Portada: el producto primero */}
@@ -57,13 +53,14 @@ export default function BluLanding({ page }) {
         <div className="grid flex-1 items-center gap-8 py-6 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <Eyebrow>BLU Smartphones · 2025</Eyebrow>
-            <h1 className="mt-7 max-w-[16ch] text-balance font-grotesk text-[clamp(2.4rem,5.4vw,4.8rem)] font-extrabold leading-[0.98] tracking-[-0.04em]" style={{ color: C.noche }}>
+            <h1 className="mt-7 max-w-[21ch] text-balance font-grotesk text-[clamp(1.9rem,3.6vw,3.25rem)] font-extrabold leading-[0.98] tracking-[-0.04em]" style={{ color: C.noche }}>
               {page.h1}
             </h1>
             <p className="mt-7 max-w-lg text-pretty text-lg leading-relaxed" style={{ color: C.gris }}>
               Identidad, tienda en línea, contenido y analítica en un solo encargo, para que nadie le eche la culpa al
               eslabón anterior.
             </p>
+            <CaseCtas meta={page.caseMeta} label="Hablemos de tu proyecto" source="blu_hero" solid={{ background: C.noche, color: C.blanco }} line="rgba(11,14,36,.3)" className="mt-8" />
           </div>
           <div className="relative lg:col-span-6">
             <div aria-hidden className="absolute inset-[15%] rounded-full blur-3xl" style={{ background: C.cian, opacity: 0.18 }} />
@@ -72,7 +69,7 @@ export default function BluLanding({ page }) {
               alt="BOLD K50 de BLU en azul noche, visto de espaldas con su cámara circular de 64 MP."
               width="1200"
               height="1200"
-              className="nova-float relative mx-auto w-[85%] max-w-[560px] mix-blend-multiply"
+              className="nova-float relative mx-auto w-[85%] max-w-[min(560px,70svh)] mix-blend-multiply"
             />
           </div>
         </div>
@@ -82,7 +79,7 @@ export default function BluLanding({ page }) {
       <section className="px-6 py-24 md:px-12 md:py-32" style={{ background: C.noche, color: C.blanco }}>
         <Rise>
           <Eyebrow light>Un solo encargo</Eyebrow>
-          <h2 className="mt-5 max-w-3xl font-grotesk text-[clamp(2rem,4.2vw,3.8rem)] font-extrabold leading-[1] tracking-[-0.035em]">
+          <h2 className="mt-5 max-w-3xl font-grotesk text-[clamp(1.65rem,2.8vw,2.6rem)] font-extrabold leading-[1] tracking-[-0.035em]">
             Cuatro frentes que suelen ir por separado, <span style={{ color: C.cian }}>en una sola línea.</span>
           </h2>
         </Rise>
@@ -107,7 +104,7 @@ export default function BluLanding({ page }) {
         <div className="grid items-center gap-14 lg:grid-cols-12">
           <Rise className="lg:col-span-5">
             <Eyebrow>La pieza central</Eyebrow>
-            <h2 className="mt-5 font-grotesk text-[clamp(2rem,3.8vw,3.4rem)] font-extrabold leading-[1.02] tracking-[-0.03em]" style={{ color: C.noche }}>
+            <h2 className="mt-5 font-grotesk text-[clamp(1.65rem,2.8vw,2.6rem)] font-extrabold leading-[1.02] tracking-[-0.03em]" style={{ color: C.noche }}>
               En electrónica, la venta se gana o se pierde en la ficha de producto.
             </h2>
             <ul className="mt-8 space-y-3">
@@ -160,7 +157,7 @@ export default function BluLanding({ page }) {
         <div className="grid items-center gap-14 lg:grid-cols-12">
           <Rise className="lg:col-span-4">
             <Eyebrow light>Contenido</Eyebrow>
-            <h2 className="mt-5 font-grotesk text-[clamp(2rem,3.8vw,3.4rem)] font-extrabold leading-[1.02] tracking-[-0.03em]">
+            <h2 className="mt-5 font-grotesk text-[clamp(1.65rem,2.8vw,2.6rem)] font-extrabold leading-[1.02] tracking-[-0.03em]">
               El teléfono en la mano de la gente, no sobre un fondo blanco.
             </h2>
             <p className="mt-6 max-w-sm text-base leading-relaxed opacity-70">
@@ -185,7 +182,7 @@ export default function BluLanding({ page }) {
         <div className="grid items-center gap-14 lg:grid-cols-12">
           <Rise className="lg:col-span-6">
             <Eyebrow>Medición</Eyebrow>
-            <h2 className="mt-5 font-grotesk text-[clamp(2rem,3.8vw,3.4rem)] font-extrabold leading-[1.02] tracking-[-0.03em]" style={{ color: C.noche }}>
+            <h2 className="mt-5 font-grotesk text-[clamp(1.65rem,2.8vw,2.6rem)] font-extrabold leading-[1.02] tracking-[-0.03em]" style={{ color: C.noche }}>
               Qué cuenta como conversión se decide <span style={{ color: C.cian }}>antes</span> de construir la tienda.
             </h2>
           </Rise>
@@ -207,33 +204,10 @@ export default function BluLanding({ page }) {
 
       {/* 6 · Cierre */}
       <section className="px-6 py-28 text-center md:px-12 md:py-36" style={{ background: C.noche, color: C.blanco }}>
-        <p className="mx-auto max-w-3xl text-balance font-grotesk text-[clamp(1.7rem,3.4vw,3rem)] font-extrabold leading-tight tracking-[-0.03em]">
+        <p className="mx-auto max-w-3xl text-balance font-grotesk text-[clamp(1.65rem,2.8vw,2.6rem)] font-extrabold leading-tight tracking-[-0.03em]">
           ¿Tu proyecto está partido entre proveedores?
         </p>
-        <div className="mt-10 flex flex-wrap justify-center gap-4">
-          <a
-            href={profile.whatsappLink}
-            target="_blank"
-            rel="noreferrer"
-            onClick={() => trackWhatsapp('blu_landing')}
-            className="rounded-full px-7 py-3.5 text-sm font-semibold transition-transform hover:-translate-y-0.5"
-            style={{ background: C.cian, color: C.tinta }}
-          >
-            Hablemos de tu proyecto
-          </a>
-          {behance && (
-            <a
-              href={behance}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => trackOutbound(behance, 'Ver en Behance')}
-              className="rounded-full border px-7 py-3.5 text-sm font-semibold transition-transform hover:-translate-y-0.5"
-              style={{ borderColor: 'rgba(255,255,255,.3)' }}
-            >
-              Ver el caso en Behance ↗
-            </a>
-          )}
-        </div>
+        <CaseCtas meta={page.caseMeta} label="Hablemos de tu proyecto" source="blu_landing" solid={{ background: C.cian, color: C.tinta }} line="rgba(255,255,255,.3)" className="mt-10 justify-center" />
       </section>
     </div>
   )

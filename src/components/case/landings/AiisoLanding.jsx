@@ -1,7 +1,5 @@
-import { profile } from '../../../data'
-import { trackOutbound, trackWhatsapp } from '../../../seo/analytics'
 import { Breadcrumbs } from '../../page/Breadcrumbs'
-import { LoopVideo, Rise, GrowMedia } from '../LandingKit'
+import { CaseCtas, LoopVideo, Rise, GrowMedia } from '../LandingKit'
 
 // Landing del caso AIISO Consulting: consultora de sistemas ISO e IA.
 // Noche profunda de base y el degradado del símbolo (azul eléctrico → cian)
@@ -35,8 +33,6 @@ const SITIO = ['Inicio', 'Quiénes somos', 'Servicios', 'Servicio individual', '
 const TEMAS = ['3 reglas de IA', 'Gobierno', 'Matriz de riesgos', 'Validar la IA', 'Datos', 'Control', 'La ruta']
 
 export default function AiisoLanding({ page }) {
-  const behance = page.caseMeta?.externalUrl
-
   return (
     <div className="overflow-x-clip" style={{ background: C.noche, color: C.blanco }}>
       {/* 1 · Portada: el símbolo como luz */}
@@ -49,13 +45,14 @@ export default function AiisoLanding({ page }) {
         <div className="grid flex-1 items-center gap-8 py-6 lg:grid-cols-12">
           <div className="relative z-10 lg:col-span-6">
             <Eyebrow>AIISO Consulting · 2025</Eyebrow>
-            <h1 className="mt-7 max-w-[16ch] text-balance font-grotesk text-[clamp(2.4rem,5.2vw,4.6rem)] font-bold leading-[1] tracking-[-0.04em]">
+            <h1 className="mt-7 max-w-[21ch] text-balance font-grotesk text-[clamp(1.9rem,3.6vw,3.25rem)] font-bold leading-[1] tracking-[-0.04em]">
               {page.h1}
             </h1>
             <p className="mt-7 max-w-lg text-pretty text-lg leading-relaxed" style={{ color: C.niebla }}>
               Perfil de negocio, redes y sitio web para una consultora que implementa sistemas ISO e inteligencia
               artificial. Hecho junto a GrowthBro.
             </p>
+            <CaseCtas meta={page.caseMeta} label="Hablemos de tu presencia digital" source="aiiso_hero" solid={{ background: C.blanco, color: C.azul }} line="rgba(255,255,255,.5)" className="mt-8" />
           </div>
           <div className="relative lg:col-span-6">
             <img
@@ -63,7 +60,7 @@ export default function AiisoLanding({ page }) {
               alt="Símbolo de AIISO: dos trazos curvos que forman un triángulo abierto, en degradado de azul eléctrico a cian."
               width="600"
               height="600"
-              className="nova-float relative mx-auto w-[70%] max-w-[460px] drop-shadow-[0_0_80px_rgba(39,170,225,.35)]"
+              className="nova-float relative mx-auto w-[70%] max-w-[min(460px,56svh)] drop-shadow-[0_0_80px_rgba(39,170,225,.35)]"
             />
           </div>
         </div>
@@ -105,7 +102,7 @@ export default function AiisoLanding({ page }) {
         <div className="grid items-center gap-14 lg:grid-cols-12">
           <Rise className="lg:col-span-4">
             <Eyebrow>Sitio web</Eyebrow>
-            <h2 className="mt-5 font-grotesk text-[clamp(2rem,3.8vw,3.4rem)] font-bold leading-[1.02] tracking-[-0.035em]">
+            <h2 className="mt-5 font-grotesk text-[clamp(1.65rem,2.8vw,2.6rem)] font-bold leading-[1.02] tracking-[-0.035em]">
               Orden para crecer, <span style={{ color: C.cian }}>IA para escalar.</span>
             </h2>
             <p className="mt-6 max-w-sm text-base leading-relaxed" style={{ color: C.niebla }}>
@@ -136,7 +133,7 @@ export default function AiisoLanding({ page }) {
         <div className="grid items-center gap-14 lg:grid-cols-12">
           <Rise className="lg:col-span-5">
             <Eyebrow>Contenido</Eyebrow>
-            <h2 className="mt-5 font-grotesk text-[clamp(2rem,3.8vw,3.4rem)] font-bold leading-[1.02] tracking-[-0.035em]">
+            <h2 className="mt-5 font-grotesk text-[clamp(1.65rem,2.8vw,2.6rem)] font-bold leading-[1.02] tracking-[-0.035em]">
               La consultora hablando de lo que sabe, en video.
             </h2>
             <ul className="mt-8 flex flex-wrap gap-2">
@@ -180,33 +177,10 @@ export default function AiisoLanding({ page }) {
 
       {/* 6 · Cierre */}
       <section className="px-6 py-28 text-center md:px-12 md:py-36" style={{ background: DEG }}>
-        <p className="mx-auto max-w-3xl text-balance font-grotesk text-[clamp(1.8rem,3.6vw,3.2rem)] font-bold leading-tight tracking-[-0.035em]">
+        <p className="mx-auto max-w-3xl text-balance font-grotesk text-[clamp(1.65rem,2.8vw,2.6rem)] font-bold leading-tight tracking-[-0.035em]">
           ¿Tu negocio vende conocimiento pero no lo muestra en ningún lado?
         </p>
-        <div className="mt-10 flex flex-wrap justify-center gap-4">
-          <a
-            href={profile.whatsappLink}
-            target="_blank"
-            rel="noreferrer"
-            onClick={() => trackWhatsapp('aiiso_landing')}
-            className="rounded-full px-7 py-3.5 text-sm font-semibold transition-transform hover:-translate-y-0.5"
-            style={{ background: C.blanco, color: C.azul }}
-          >
-            Hablemos de tu presencia digital
-          </a>
-          {behance && (
-            <a
-              href={behance}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => trackOutbound(behance, 'Ver en Behance')}
-              className="rounded-full border px-7 py-3.5 text-sm font-semibold transition-transform hover:-translate-y-0.5"
-              style={{ borderColor: 'rgba(255,255,255,.5)' }}
-            >
-              Ver el caso en Behance ↗
-            </a>
-          )}
-        </div>
+        <CaseCtas meta={page.caseMeta} label="Hablemos de tu presencia digital" source="aiiso_landing" solid={{ background: C.blanco, color: C.azul }} line="rgba(255,255,255,.5)" className="mt-10 justify-center" />
       </section>
     </div>
   )

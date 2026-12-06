@@ -47,8 +47,8 @@ export default {
       },
       fontSize: {
         'mega': 'clamp(3.2rem, 13vw, 13rem)',
-        'huge': 'clamp(2.4rem, 8vw, 7rem)',
-        'big': 'clamp(1.8rem, 5vw, 4rem)',
+        'huge': 'clamp(2rem, 4.6vw, 4.2rem)',
+        'big': 'clamp(1.7rem, 3.4vw, 3rem)',
       },
       letterSpacing: {
         tightest: '-0.05em',

@@ -1,7 +1,5 @@
-import { profile } from '../../../data'
-import { trackOutbound, trackWhatsapp } from '../../../seo/analytics'
 import { Breadcrumbs } from '../../page/Breadcrumbs'
-import { Creature, Rise } from '../LandingKit'
+import { CaseCtas, Creature, Rise } from '../LandingKit'
 
 // Landing del caso Lumi, con la marca de la app: noche ciruela, el degradé
 // naranja → rosa de la criatura, Bricolage Grotesque para titular y Geist para
@@ -56,8 +54,6 @@ const STACK = [
 ]
 
 export default function LumiLanding({ page }) {
-  const live = page.caseMeta?.externalUrl
-
   return (
     <div
       className="overflow-x-clip"
@@ -77,13 +73,14 @@ export default function LumiLanding({ page }) {
         <div className="grid flex-1 items-center gap-10 py-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <Eyebrow>Producto propio · Bienestar emocional · 2026</Eyebrow>
-            <h1 style={display} className="mt-7 max-w-[18ch] text-balance text-[clamp(2.3rem,5.2vw,4.6rem)] font-extrabold leading-[1] tracking-[-0.035em]">
+            <h1 style={display} className="mt-7 max-w-[21ch] text-balance text-[clamp(1.9rem,3.6vw,3.25rem)] font-extrabold leading-[1] tracking-[-0.035em]">
               {page.h1}
             </h1>
             <p className="mt-7 max-w-xl text-pretty text-lg leading-relaxed opacity-80">
               Una app de bienestar emocional con IA: habla cuando la necesitas, detecta señales de riesgo y te da una
               razón para volver al día siguiente.
             </p>
+            <CaseCtas meta={page.caseMeta} label="Cuéntame tu idea" source="lumi_hero" solid={{ ...grad, color: '#1A0F14' }} line="rgba(255,240,225,.3)" className="mt-8" />
           </div>
           <div className="relative lg:col-span-5">
             <div aria-hidden className="absolute inset-[12%] rounded-full blur-3xl" style={{ ...grad, opacity: 0.35 }} />
@@ -91,7 +88,7 @@ export default function LumiLanding({ page }) {
               src={BASE + 'lumi-calma.webp'}
               blink={BASE + 'lumi-parpadeo.webp'}
               label="Lumi, la criatura de la app: un cubo peludo naranja y rosa con una pantalla por cara."
-              className="relative mx-auto w-[70%] max-w-[440px] lg:w-full"
+              className="relative mx-auto w-[70%] max-w-[min(440px,56svh)] lg:w-full"
             />
           </div>
         </div>
@@ -101,7 +98,7 @@ export default function LumiLanding({ page }) {
       <section className="px-6 py-24 md:px-12 md:py-32">
         <Rise>
           <Eyebrow>Lo que entró en el MVP</Eyebrow>
-          <h2 style={display} className="mt-5 max-w-3xl text-[clamp(2rem,4.2vw,3.8rem)] font-extrabold leading-[1] tracking-[-0.03em]">
+          <h2 style={display} className="mt-5 max-w-3xl text-[clamp(1.65rem,2.8vw,2.6rem)] font-extrabold leading-[1] tracking-[-0.03em]">
             Tres piezas. <span style={gradText}>Nada más.</span>
           </h2>
         </Rise>
@@ -165,7 +162,7 @@ export default function LumiLanding({ page }) {
       <section className="px-6 py-28 md:px-12 md:py-40">
         <Rise className="mx-auto max-w-5xl text-center">
           <Eyebrow>La decisión más difícil</Eyebrow>
-          <p style={display} className="mt-8 text-balance text-[clamp(1.9rem,4.4vw,4rem)] font-extrabold leading-[1.05] tracking-[-0.03em]">
+          <p style={display} className="mt-8 text-balance text-[clamp(1.7rem,3.2vw,3rem)] font-extrabold leading-[1.05] tracking-[-0.03em]">
             No fue técnica. Fue qué hace la app cuando aparece una señal de riesgo:{' '}
             <span style={gradText}>sacar la conversación del chat, no resolverla adentro.</span>
           </p>
@@ -177,7 +174,7 @@ export default function LumiLanding({ page }) {
         <div className="grid items-end gap-10 lg:grid-cols-12">
           <Rise className="lg:col-span-4">
             <Eyebrow>La criatura</Eyebrow>
-            <h2 style={display} className="mt-5 text-[clamp(2rem,3.6vw,3.2rem)] font-extrabold leading-[1.02] tracking-[-0.03em]">
+            <h2 style={display} className="mt-5 text-[clamp(1.65rem,2.8vw,2.6rem)] font-extrabold leading-[1.02] tracking-[-0.03em]">
               Una cara que acompaña el tono de la conversación.
             </h2>
           </Rise>
@@ -199,7 +196,7 @@ export default function LumiLanding({ page }) {
         <div className="grid gap-12 lg:grid-cols-12">
           <Rise className="lg:col-span-5">
             <Eyebrow>Cómo está hecha</Eyebrow>
-            <h2 style={display} className="mt-5 text-[clamp(2rem,3.6vw,3.2rem)] font-extrabold leading-[1.02] tracking-[-0.03em]">
+            <h2 style={display} className="mt-5 text-[clamp(1.65rem,2.8vw,2.6rem)] font-extrabold leading-[1.02] tracking-[-0.03em]">
               La menor cantidad de piezas entre la idea y algo publicado.
             </h2>
           </Rise>
@@ -226,33 +223,10 @@ export default function LumiLanding({ page }) {
           label="Lumi con cara de alegría"
           className="mx-auto w-32 md:w-40"
         />
-        <p style={display} className="mx-auto mt-8 max-w-3xl text-balance text-[clamp(1.7rem,3.4vw,3rem)] font-extrabold leading-tight tracking-[-0.03em]">
+        <p style={display} className="mx-auto mt-8 max-w-3xl text-balance text-[clamp(1.65rem,2.8vw,2.6rem)] font-extrabold leading-tight tracking-[-0.03em]">
           ¿Tienes una idea de producto con IA que no se puede quedar en Figma?
         </p>
-        <div className="mt-10 flex flex-wrap justify-center gap-4">
-          <a
-            href={profile.whatsappLink}
-            target="_blank"
-            rel="noreferrer"
-            onClick={() => trackWhatsapp('lumi_landing')}
-            className="rounded-full px-7 py-3.5 text-sm font-semibold transition-transform hover:-translate-y-0.5"
-            style={{ ...grad, color: '#1A0F14' }}
-          >
-            Cuéntame tu idea
-          </a>
-          {live && (
-            <a
-              href={live}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => trackOutbound(live, 'Ver Lumi en vivo')}
-              className="rounded-full border px-7 py-3.5 text-sm font-semibold transition-transform hover:-translate-y-0.5"
-              style={{ borderColor: 'rgba(255,240,225,.25)' }}
-            >
-              Ver Lumi en vivo ↗
-            </a>
-          )}
-        </div>
+        <CaseCtas meta={page.caseMeta} label="Cuéntame tu idea" source="lumi_landing" solid={{ ...grad, color: '#1A0F14' }} line="rgba(255,240,225,.3)" className="mt-10 justify-center" />
       </section>
     </div>
   )

@@ -1,9 +1,7 @@
-import { profile } from '../../../data'
 import { courses, AULA_LEGAL } from '../../../content/aula.js'
-import { trackOutbound, trackWhatsapp } from '../../../seo/analytics'
 import { Breadcrumbs } from '../../page/Breadcrumbs'
 import { Nova } from '../../bimo/Nova'
-import { Rise } from '../LandingKit'
+import { CaseCtas, Rise } from '../LandingKit'
 
 // Landing del caso BIMO Academy, con la marca de la academia: azul propio,
 // crema, Geist e Instrument Serif. Nada de azul claro (regla de la marca).
@@ -52,7 +50,6 @@ function Window({ title, children, dark = false }) {
 }
 
 export default function BimoLanding({ page }) {
-  const url = page.caseMeta?.externalUrl
   const count = courses.length
 
   return (
@@ -67,13 +64,14 @@ export default function BimoLanding({ page }) {
 
         <div className="grid flex-1 items-center gap-10 py-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <Wordmark className="text-[clamp(3.4rem,10vw,8.5rem)]" />
-            <h1 className="mt-8 max-w-[22ch] text-balance font-grotesk text-[clamp(1.6rem,3vw,2.6rem)] font-semibold leading-[1.1] tracking-[-0.02em]">
+            <Wordmark className="text-[clamp(2.8rem,6vw,5.4rem)]" />
+            <h1 className="mt-8 max-w-[22ch] text-balance font-grotesk text-[clamp(1.4rem,2.2vw,2rem)] font-semibold leading-[1.1] tracking-[-0.02em]">
               {page.h1}
             </h1>
+            <CaseCtas meta={page.caseMeta} label="Hablemos de tu plataforma" source="bimo_hero" solid={{ background: C.crema, color: C.azul }} line="rgba(245,238,220,.45)" className="mt-8" />
           </div>
           <div className="lg:col-span-5">
-            <Nova className="mx-auto w-[70%] max-w-[420px] drop-shadow-[0_50px_60px_rgba(6,7,13,0.4)] lg:w-full" />
+            <Nova className="mx-auto w-[70%] max-w-[min(420px,56svh)] drop-shadow-[0_50px_60px_rgba(6,7,13,0.4)] lg:w-full" />
           </div>
         </div>
 
@@ -115,7 +113,7 @@ export default function BimoLanding({ page }) {
       <section className="px-6 py-24 md:px-12 md:py-36" style={{ background: C.tinta, color: C.crema }}>
         <Rise>
           <p className={mono} style={{ color: '#8EA0FF' }}>Se aprende haciendo</p>
-          <h2 className="mt-5 max-w-3xl font-grotesk text-[clamp(2rem,4vw,3.6rem)] font-bold leading-[1.02] tracking-[-0.03em]">
+          <h2 className="mt-5 max-w-3xl font-grotesk text-[clamp(1.65rem,2.8vw,2.6rem)] font-bold leading-[1.02] tracking-[-0.03em]">
             SQL y la terminal corren <span style={serif} className="font-normal">dentro</span> del navegador.
           </h2>
         </Rise>
@@ -178,7 +176,7 @@ export default function BimoLanding({ page }) {
           <div className="lg:col-span-6">
             <Rise>
               <p className={mono} style={{ color: C.azul }}>Nova, la asistente</p>
-              <h2 className="mt-5 font-grotesk text-[clamp(2rem,4vw,3.6rem)] font-bold leading-[1.02] tracking-[-0.03em]">
+              <h2 className="mt-5 font-grotesk text-[clamp(1.65rem,2.8vw,2.6rem)] font-bold leading-[1.02] tracking-[-0.03em]">
                 Responde sin IA <span style={serif} className="font-normal">y sin conexión</span>.
               </h2>
               <p className="mt-6 max-w-lg text-pretty text-lg leading-relaxed" style={{ color: '#55544E' }}>
@@ -220,7 +218,7 @@ export default function BimoLanding({ page }) {
         <div className="grid items-center gap-14 lg:grid-cols-12">
           <Rise className="lg:col-span-5">
             <p className={mono} style={{ color: '#AFC0FF' }}>Al terminar</p>
-            <h2 className="mt-5 font-grotesk text-[clamp(2rem,4vw,3.6rem)] font-bold leading-[1.02] tracking-[-0.03em]">
+            <h2 className="mt-5 font-grotesk text-[clamp(1.65rem,2.8vw,2.6rem)] font-bold leading-[1.02] tracking-[-0.03em]">
               Un certificado que <span style={serif} className="font-normal">cualquiera</span> puede comprobar.
             </h2>
             <p className="mt-6 max-w-md text-lg leading-relaxed opacity-80">
@@ -252,30 +250,7 @@ export default function BimoLanding({ page }) {
         <p className="mx-auto mt-8 max-w-2xl text-balance font-grotesk text-[clamp(1.6rem,3vw,2.6rem)] font-bold leading-tight tracking-[-0.02em]">
           ¿Quieres enseñar en línea con práctica de verdad?
         </p>
-        <div className="mt-10 flex flex-wrap justify-center gap-4">
-          <a
-            href={profile.whatsappLink}
-            target="_blank"
-            rel="noreferrer"
-            onClick={() => trackWhatsapp('bimo_landing')}
-            className="rounded-full px-7 py-3.5 font-grotesk text-sm font-bold transition-transform hover:-translate-y-0.5"
-            style={{ background: C.crema, color: C.azul }}
-          >
-            Hablemos de tu plataforma
-          </a>
-          {url && (
-            <a
-              href={url}
-              target="_blank"
-              rel="noopener"
-              onClick={() => trackOutbound(url, 'Entrar a BIMO Academy')}
-              className="rounded-full border px-7 py-3.5 font-grotesk text-sm font-bold transition-transform hover:-translate-y-0.5"
-              style={{ borderColor: 'rgba(245,238,220,.45)', color: C.crema }}
-            >
-              Entrar a BIMO Academy ↗
-            </a>
-          )}
-        </div>
+        <CaseCtas meta={page.caseMeta} label="Hablemos de tu plataforma" source="bimo_landing" solid={{ background: C.crema, color: C.azul }} line="rgba(245,238,220,.45)" className="mt-10 justify-center" />
         <p className="mx-auto mt-10 max-w-md text-xs opacity-70">{AULA_LEGAL}</p>
       </section>
     </div>

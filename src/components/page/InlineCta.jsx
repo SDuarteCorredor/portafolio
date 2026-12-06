@@ -14,7 +14,7 @@ const DESTINATIONS = {
   github: { href: profile.github, external: true, track: () => trackCta('GitHub', 'inline_cta') },
 }
 
-export function InlineCta({ cta, note = 'Respondo el mismo día hábil.' }) {
+export function InlineCta({ cta, note = 'Respondo el mismo día hábil.', children }) {
   if (!cta) return null
 
   const label = cta.label
@@ -28,7 +28,7 @@ export function InlineCta({ cta, note = 'Respondo el mismo día hábil.' }) {
     'group inline-flex items-center gap-2.5 rounded-full bg-santi px-7 py-3.5 font-grotesk text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5'
 
   return (
-    <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 border-l-2 border-santi pl-6">
+    <div className="mt-7 flex flex-wrap items-center gap-3">
       {dest ? (
         <a href={dest.href} target="_blank" rel="noreferrer" onClick={dest.track} className={shell}>
           {label}
@@ -40,7 +40,8 @@ export function InlineCta({ cta, note = 'Respondo el mismo día hábil.' }) {
           <span className="transition-transform duration-300 group-hover:translate-x-0.5">→</span>
         </Link>
       )}
-      {note && <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">{note}</span>}
+      {children}
+      {note && <span className="w-full font-mono text-[11px] uppercase tracking-[0.14em] text-muted">{note}</span>}
     </div>
   )
 }

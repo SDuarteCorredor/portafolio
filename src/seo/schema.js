@@ -185,7 +185,7 @@ function creativeWorkSchema(page) {
     dateCreated: m.year ? String(m.year).slice(0, 4) : undefined,
     keywords: (page.keywords || []).join(', '),
     about: m.scope?.map((s) => ({ '@type': 'Thing', name: s })),
-    sameAs: m.externalUrl ? [m.externalUrl] : undefined,
+    sameAs: m.externalUrl ? [m.externalUrl, m.behanceUrl].filter(Boolean) : undefined,
     image: page.image?.src ? absUrl(page.image.src).replace(/\/$/, '') : undefined,
   })
 }
