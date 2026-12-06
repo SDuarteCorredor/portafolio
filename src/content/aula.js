@@ -254,7 +254,7 @@ export const doors = {
     },
     {
       n: '02',
-      title: 'Aprende conmigo',
+      title: 'Cursos',
       body: 'Cursos de código, IA, marketing y diseño en BIMO Academy, mi academia en línea, con práctica que se corrige sola. El primer módulo es gratis.',
       cta: 'Ver los cursos',
       to: '/aprende/',
@@ -271,7 +271,7 @@ export const doors = {
 
 /** Sección «Aprende conmigo» de la home. */
 export const homeAula = {
-  eyebrow: 'Aprende conmigo',
+  eyebrow: 'Cursos',
   title: 'BIMO *Academy*.',
   body: 'Lo que aplico con marcas también lo enseño. Cursos en línea con práctica que se corrige sola, un desafío aplicado a tu negocio, repaso y certificado verificable. Empiezas gratis con el primer módulo, sin tarjeta.',
   primary: { label: 'Entrar a BIMO Academy', aulaPath: '/' },
@@ -284,18 +284,19 @@ export const homeAula = {
 // ═════════════════════════════════════════════════════════════════════════════
 
 const totalModules = courses.reduce((n, c) => n + c.modules, 0)
+const byLevel = (level) => courses.filter((c) => c.level === level).length
 
 export const aprende = [
   {
     path: '/aprende/',
     cluster: 'aprende',
     parent: '/',
-    navLabel: 'Aprende',
+    navLabel: 'Cursos',
 
     metaTitle: 'Cursos de marketing digital Colombia | Iván Santiago Duarte',
     metaDescription:
       'Cursos de marketing digital, IA, diseño, SQL y Python con práctica que se corrige sola y certificado verificable. El primer módulo es gratis y sin tarjeta.',
-    h1: 'Aprende marketing practicando, a tu ritmo o en vivo',
+    h1: 'Cursos de marketing, IA, diseño y código',
     keywords: [
       'cursos de marketing digital colombia',
       'curso de marketing desde cero',
@@ -317,7 +318,7 @@ export const aprende = [
     },
 
     tldr: [
-      `${courses.length} cursos publicados y ${totalModules} módulos: marketing, IA, diseño gráfico, SQL y Python desde cero, más dos cursos avanzados.`,
+      `${courses.length} cursos publicados y ${totalModules} módulos: marketing, IA, diseño, video, datos y desarrollo web.`,
       'Cada módulo tiene práctica que se corrige sola, un desafío aplicado a tu negocio y repaso para que no se olvide.',
       'El primer módulo de cada curso es gratis y no pide tarjeta.',
       'También hay clases en grupo por Meet de lunes a jueves a las 7:30 p. m. y clases 1 a 1 desde $50.000.',
@@ -345,7 +346,7 @@ export const aprende = [
       {
         h2: 'Los cursos disponibles',
         body: [
-          'Cinco cursos para empezar desde cero y dos avanzados para quien ya maneja presupuesto. Todos se toman en línea y el primer módulo de cada uno está abierto.',
+          `${byLevel('Principiante')} cursos para empezar desde cero, ${byLevel('Intermedio')} intermedios y ${byLevel('Avanzado')} avanzados para quien ya maneja presupuesto. Todos se toman en línea y el primer módulo de cada uno está abierto.`,
         ],
         table: {
           caption: 'Cursos publicados en BIMO Academy, con nivel y número de módulos',
@@ -433,7 +434,7 @@ export const aprende = [
     },
 
     schemaType: 'CourseList',
-    updated: '2026-11-17',
+    updated: '2026-12-06',
     priority: 0.8,
   },
 ]

@@ -42,11 +42,11 @@ function Tile({ p, big }) {
       </div>
       <div className="flex items-center justify-between gap-4 px-5 py-4">
         <div className="min-w-0">
-          <p className="flex items-center gap-2 font-grotesk text-lg font-bold tracking-[-0.02em]">
+          <p className="flex items-center gap-2 font-grotesk text-xl font-extrabold tracking-[-0.025em] md:text-2xl">
             <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: p.accent }} />
             {p.title}
           </p>
-          <p className="mt-0.5 line-clamp-2 text-sm text-muted">{p.kind}</p>
+          <p className="mt-1 line-clamp-2 text-[15px] text-fg/75">{p.kind}</p>
         </div>
         <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.2em] text-muted transition-colors group-hover:text-santi">
           {big ? (p.to ? 'Ver el caso →' : 'Behance ↗') : p.to ? '→' : '↗'}
@@ -69,7 +69,7 @@ export function MoreDesign() {
         <h2 id="mas-diseno" className="font-grotesk text-big font-bold leading-[1.06] tracking-[-0.02em]">
           Más diseño
         </h2>
-        <p className="mt-4 max-w-xl text-muted">
+        <p className="mt-4 max-w-xl text-lg text-fg/80">
           Más casos, identidades, empaques, piezas y dibujo. Los casos abren aquí; el resto, su galería en Behance.
         </p>
       </Reveal>

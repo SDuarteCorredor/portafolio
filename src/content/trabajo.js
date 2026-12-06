@@ -515,7 +515,7 @@ export const trabajo = [
     ],
 
     related: [
-      { path: '/aprende/', label: 'Aprende conmigo', note: 'Los cursos de BIMO Academy y las formas de estudiar.' },
+      { path: '/aprende/', label: 'Cursos', note: 'Los cursos de BIMO Academy y las formas de estudiar.' },
       { path: '/trabajo/lumi/', label: 'Caso Lumi', note: 'El otro producto propio, de la misma familia de Nova.' },
       { path: '/servicios/', label: 'Servicios', note: 'Producto con IA, marca y marketing para tu negocio.' },
       { path: '/contacto/', label: 'Contacto', note: 'Si quieres enseñar en línea con práctica de verdad, hablemos.' },
