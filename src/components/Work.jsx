@@ -3,7 +3,7 @@ import { work, featuredSlugs } from '../data'
 import { Reveal } from './Reveal'
 import { trackCta } from '../seo/analytics'
 import { CaseCover } from './CaseCover'
-import { caseUrl, accentVars } from './CaseCard'
+import { caseUrl, accentVars, accentText } from './CaseCard'
 import { CaseStack } from './CaseStack'
 import { SplitText } from './motion/SplitText'
 import { ScrollCard } from './motion/ScrollCard'
@@ -28,15 +28,15 @@ function Featured({ w, i }) {
         <div className="relative grid gap-8 md:grid-cols-12 md:items-center">
           <div className="md:col-span-6">
             <span
-              className="inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em]"
-              style={{ borderColor: 'var(--a-40)', background: 'var(--a-15)', color: 'var(--a)' }}
+              className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] ${accentText}`}
+              style={{ borderColor: 'var(--a-40)', background: 'var(--a-15)' }}
             >
               <span className="h-1.5 w-1.5 animate-pulse rounded-full" style={{ background: 'var(--a)' }} />
               Producto destacado
             </span>
 
             <div className="mt-6 flex items-center gap-4 font-mono text-xs uppercase tracking-widest text-muted">
-              <span style={{ color: 'var(--a)' }}>{w.kind}</span>
+              <span className={accentText}>{w.kind}</span>
               {w.year && <span className="h-px w-8 bg-line" />}
               {w.year && <span>{w.year}</span>}
             </div>

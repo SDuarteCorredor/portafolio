@@ -17,10 +17,38 @@ export const caseUrl = (w) => (w.slug ? `/trabajo/${w.slug}/` : '/trabajo/')
 // Las variantes con alfa se arman concatenando dígitos hex al final (#RRGGBB +
 // AA). Tailwind no sabe aplicar opacidad sobre un color que viene de una
 // variable arbitraria, así que esta es la vía que no depende de su compilador.
+// El acento como texto: se aclara (tema oscuro) o se oscurece (tema claro) solo
+// lo necesario para leerse sobre la tarjeta: 4.5:1 en claro y 6:1 en oscuro, donde
+// la letra fina se ve más apagada. Si ya se lee, queda igual.
+const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
+const lum = (c) => {
+  const [r, g, b] = c.map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4))
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+const legible = (hex, bg, toward, min) => {
+  const base = rgb(hex)
+  const lb = lum(rgb(bg))
+  for (let t = 0; t < 1; t += 0.05) {
+    const c = base.map((v) => Math.round(v + (toward - v) * t))
+    const l = lum(c)
+    if ((Math.max(l, lb) + 0.05) / (Math.min(l, lb) + 0.05) >= min) return `rgb(${c.join(' ')})`
+  }
+  return hex
+}
+
 export const accentVars = (w) => {
   const a = w.accent || '#1B3CFF'
-  return { '--a': a, '--a-40': `${a}66`, '--a-15': `${a}26`, '--a-08': `${a}14` }
+  return {
+    '--a': a,
+    '--a-40': `${a}66`,
+    '--a-15': `${a}26`,
+    '--a-08': `${a}14`,
+    '--a-text': legible(a, '#FFFFFF', 0, 4.5),
+    '--a-text-dark': legible(a, '#0B0D17', 255, 6),
+  }
 }
+
+export const accentText = 'text-[color:var(--a-text)] dark:text-[color:var(--a-text-dark)]'
 
 // Formato horizontal — portada a un lado, texto al otro.
 //
@@ -92,7 +120,7 @@ export function CaseCard({ w, source = 'work_card', wide = null }) {
 
         <div className={`flex flex-1 flex-col px-3 pb-2 pt-5 ${v.text}`}>
           <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-widest">
-            <span style={{ color: 'var(--a)' }}>{w.kind}</span>
+            <span className={accentText}>{w.kind}</span>
             {w.year && <span className="text-muted">{w.year}</span>}
           </div>
 
