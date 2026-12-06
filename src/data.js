@@ -136,7 +136,7 @@ export const work = [
     coverAlt: 'Manos escribiendo en un portátil con el inicio de BIMO Academy en pantalla y Nova, su asistente, sonriendo. Al lado, un cuaderno, libros y una taza sobre un escritorio oscuro con luz azul.',
     kind: 'Producto propio · EdTech',
     year: '2026',
-    desc: 'Academia en línea con SQL, Python y terminal que corren en el navegador, repaso con cards, certificados verificables y Nova, una asistente que responde sin IA ni conexión.',
+    desc: 'Academia en línea con SQL y terminal de práctica en el navegador, Python en tu computador, repaso con cards, certificados verificables y Nova, una asistente que responde sin IA ni conexión.',
     metric: '17 cursos publicados',
     link: 'https://bimo.ivansantiagoduarte.com/?utm_source=portafolio&utm_medium=web&utm_campaign=tarjeta-caso',
     cta: 'Entrar a BIMO Academy',

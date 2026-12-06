@@ -415,7 +415,7 @@ export const trabajo = [
 
     metaTitle: 'BIMO Academy: academia en línea que se aprende haciendo',
     metaDescription:
-      'BIMO Academy es mi academia en línea: 17 cursos de código, IA, marketing y diseño, con SQL, Python y terminal en el navegador y una asistente que responde sin IA.',
+      'BIMO Academy es mi academia en línea: 17 cursos de código, IA, marketing y diseño, con SQL y terminal en el navegador y una asistente que responde sin IA.',
     h1: 'Una academia donde se aprende haciendo: así construí BIMO Academy',
     keywords: [
       'plataforma de cursos en línea',
@@ -449,7 +449,7 @@ export const trabajo = [
     tldr: [
       'BIMO Academy es mi academia en línea de código, IA, marketing y diseño, publicada en bimo.ivansantiagoduarte.com.',
       'Hoy tiene 17 cursos disponibles en cuatro escuelas, y rutas que encadenan varios cursos.',
-      'Se aprende haciendo: SQL, Python y una terminal de práctica corren dentro del navegador, sin instalar nada.',
+      'Se aprende haciendo: SQL y una terminal de práctica corren en el navegador, sin instalar nada. Python se practica en tu computador, con VS Code.',
       'Nova, la asistente, responde sin IA ni conexión: busca en unas 3.500 entradas armadas con el contenido real de los cursos.',
       'Cada curso termina con un certificado que se verifica con un enlace. Son cursos de educación informal.',
     ],
@@ -469,7 +469,7 @@ export const trabajo = [
       {
         h2: 'Práctica que se corrige sola',
         body: [
-          'Los laboratorios corren en el navegador: SQL sobre una base de datos de práctica, Python real y una terminal donde se pueden ensayar comandos sin miedo a dañar nada.',
+          'En el navegador corren SQL, sobre una base de datos de práctica, y una terminal donde se pueden ensayar comandos sin miedo a dañar nada. En Python, el alumno escribe el programa en VS Code, lo ejecuta en su computador y pega el resultado; la academia lo compara con el esperado.',
           'Cada módulo combina ejercicios de completar, predecir el resultado, arreglar algo roto y un reto sin ayuda. La respuesta llega al instante, sin esperar a que alguien revise.',
         ],
         list: {
