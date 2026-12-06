@@ -196,8 +196,6 @@ export const work = [
     year: '2024',
     desc: 'Monté desde cero toda la operación de marketing y la presencia digital de la agencia.',
     metric: 'Operación completa',
-    link: 'https://growthbro.co/',
-    cta: 'Ver sitio',
   },
   {
     title: 'Nona Gastro Bar',
