@@ -96,23 +96,26 @@ export function CaseCard({ w, source = 'work_card', wide = null }) {
             {w.year && <span className="text-muted">{w.year}</span>}
           </div>
 
-          <h3 className="mt-3 text-left font-grotesk text-2xl font-bold tracking-[-0.02em] md:text-3xl">
+          <h3
+            className={`mt-4 text-balance text-left font-grotesk font-extrabold leading-[0.95] tracking-[-0.035em] text-fg ${
+              wide === 'md' ? 'text-[clamp(2.4rem,5vw,4.75rem)]' : 'text-3xl md:text-4xl'
+            }`}
+          >
             {w.title}
           </h3>
 
           {/* Gancho corto en vez del párrafo completo. En formato ancho hay
               sitio de sobra, así que va la descripción larga. */}
-          <p className={`mt-2 flex-1 text-pretty text-sm text-muted ${v.lead}`}>
+          <p className={`mt-4 flex-1 text-pretty text-base leading-relaxed text-fg/80 ${wide === 'md' ? 'lg:text-xl lg:leading-relaxed' : ''} ${v.lead}`}>
             {/* 'mdOnly' vuelve a ser una tarjeta angosta en escritorio, así que
                 conserva el gancho corto. */}
             {wide && wide !== 'mdOnly' ? w.desc || w.hook : w.hook || w.desc}
           </p>
 
-          <div className="mt-5 flex items-center justify-between gap-4 border-t border-line pt-4">
-            <span className="font-grotesk text-sm font-medium text-fg">{w.metric}</span>
+          <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
+            <span className="font-grotesk text-base font-bold text-fg lg:text-lg">{w.metric}</span>
             <span
-              className="inline-flex items-center gap-1.5 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.15em] transition-colors duration-300"
-              style={{ color: 'var(--a)' }}
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-fg px-5 py-2.5 font-grotesk text-sm font-semibold text-bg"
             >
               Ver el caso
               <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>

@@ -14,7 +14,7 @@ import { trackWhatsapp, trackCta, trackOutbound } from '../seo/analytics'
 const links = [
   { to: '/servicios/', label: 'Servicios', cluster: true },
   { to: '/trabajo/', label: 'Trabajo' },
-  { to: '/aprende/', label: 'Aprende' },
+  { to: '/aprende/', label: 'Cursos' },
   { to: '/recursos/', label: 'Recursos' },
   { to: '/perfil/', label: 'Perfil' },
   { to: '/contacto/', label: 'Contacto' },
@@ -65,7 +65,7 @@ export function Nav() {
           <NombreSantiago className="hidden h-[19px] w-auto sm:block" />
         </Link>
 
-        <ul className="hidden items-center gap-9 md:flex">
+        <ul className="hidden items-center gap-9 lg:flex">
           {links.map((l) => (
             <li
               key={l.to}
@@ -94,7 +94,7 @@ export function Nav() {
           ))}
         </ul>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           <a
             href={profile.github}
             target="_blank"
@@ -119,7 +119,7 @@ export function Nav() {
           </Magnetic>
         </div>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <ThemeToggle />
           <button
             className="text-fg"
@@ -140,7 +140,7 @@ export function Nav() {
       {/* Menú móvil — incluye el cluster de servicios desplegado */}
       <div
         id="menu-movil"
-        className={`md:hidden overflow-y-auto overscroll-contain transition-all duration-500 ${
+        className={`lg:hidden overflow-y-auto overscroll-contain transition-all duration-500 ${
           open ? 'max-h-[75vh]' : 'max-h-0'
         }`}
       >

@@ -102,7 +102,7 @@ export const core = [
       {
         h2: 'Resultados y casos que puedo mostrar',
         body: [
-          'Prefiero mostrar trabajo terminado antes que adjetivos. Estos son los casos con los que empezaría si quieres ver cómo trabajo antes de escribirme. El listado completo, con los nueve proyectos y su tabla resumen, está en /trabajo/.',
+          'Prefiero mostrar trabajo terminado antes que adjetivos. Estos son los casos con los que empezaría si quieres ver cómo trabajo antes de escribirme. El listado completo, con todos los proyectos y su tabla resumen, está en /trabajo/.',
         ],
         list: {
           variant: 'check',
@@ -190,7 +190,7 @@ export const core = [
       },
       {
         path: '/aprende/',
-        label: 'Aprende conmigo',
+        label: 'Cursos',
         note: 'BIMO Academy: cursos de código, IA, marketing y diseño con práctica que se corrige sola. El primer módulo es gratis.',
       },
       {
@@ -547,11 +547,11 @@ export const core = [
       problem:
         'Los portafolios suelen mostrar piezas bonitas sin decir qué problema resolvían ni qué pasó después.',
       outcome:
-        'Un mapa de los nueve proyectos con tipo, año y resultado, y el detalle de cada uno en su ficha.',
+        'Un mapa de los proyectos con tipo, año y resultado, y el detalle de cada uno en su ficha.',
     },
 
     tldr: [
-      'Ocho casos documentados que cubren marca, e-commerce, pauta, operación de marketing y producto con IA.',
+      'Casos documentados que cubren marca, e-commerce, pauta, operación de marketing y producto con IA.',
       'Dos con resultado en ventas medido: Bio Laboratorios con +278% y Nona Gastro Bar con +120%.',
       'Tres son proyectos de punta a punta: BLU Smartphones, Limonada Pink y AIISO Consulting.',
       'Lumi es producto propio: app de bienestar emocional con IA en React 19, Supabase y Claude, desplegada.',
@@ -784,7 +784,7 @@ export const core = [
 
     image: {
       src: '/og/portafolio-casos-marketing-digital-bogota.png',
-      alt: 'Mosaico con los ocho proyectos del portafolio de Iván Santiago Duarte, entre identidades de marca, tiendas online y la app Lumi',
+      alt: 'Mosaico con proyectos del portafolio de Iván Santiago Duarte, entre identidades de marca, tiendas online y la app Lumi',
       width: 1200,
       height: 630,
     },

@@ -83,7 +83,7 @@ export const services = [
 //   accent:   '#FF6B35'                color propio del caso. Tiñe la escena
 //                                      generativa, el borde en hover y las
 //                                      etiquetas de la tarjeta. Es lo que hace
-//                                      que la grilla se lea como ocho proyectos
+//                                      que la grilla se lea como proyectos
 //                                      distintos y no como ocho iguales.
 //   cover:    '/img/casos/lumi.webp'   imagen de portada (16/10 en las tarjetas
 //                                      normales, 4/3 en la destacada)
@@ -108,8 +108,8 @@ export const work = [
     metric: 'De la idea al deploy',
     featured: true,
     accent: '#FF6B35',
-    cover: '/casos/lumi/lumi-portada.webp',
-    coverAlt: 'Dos manos sostienen un iPhone con el chat de Lumi abierto: la criatura arriba y una conversación en burbujas naranja y blancas, sobre fondo oscuro con un brillo naranja y rosa.',
+    cover: '/casos/lumi/lumi-mockup-chat.webp',
+    coverAlt: 'Dos manos sostienen un iPhone con el chat de Lumi en modo claro: Lumi propone un ejercicio corto de respiración, sobre fondo oscuro con un brillo naranja y rosa.',
     link: 'https://www.lumimentalapp.com/',
     cta: 'Ver Lumi en vivo',
   },

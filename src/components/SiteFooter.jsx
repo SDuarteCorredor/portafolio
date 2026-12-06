@@ -74,7 +74,7 @@ export function SiteFooter() {
                 <h2 className="font-mono text-[11px] uppercase tracking-[0.25em] text-santi">Sitio</h2>
                 <ul className="mt-5 space-y-2.5">
                   <li><Link to="/" className="footer-link">Inicio</Link></li>
-                  <li><Link to="/aprende/" className="footer-link">Aprende</Link></li>
+                  <li><Link to="/aprende/" className="footer-link">Cursos</Link></li>
                   <li>
                     <a
                       href={aulaUrl('/', 'footer')}

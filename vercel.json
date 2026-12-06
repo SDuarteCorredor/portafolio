@@ -22,7 +22,16 @@
       ]
     },
     {
-      "source": "/(.*).(png|jpg|jpeg|svg|webp|avif|woff2)",
+      "source": "/((?!assets/).*).(png|jpg|jpeg|svg|webp|avif)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/(.*).woff2",
       "headers": [
         {
           "key": "Cache-Control",

@@ -51,13 +51,6 @@ export function CaseCover({ w, className = '', ratio = 'aspect-[16/10]' }) {
     'border border-line ring-1 ring-black/10 shadow-[0_10px_30px_-12px_rgba(6,7,13,0.35)] ' +
     'dark:ring-0 dark:shadow-none'
 
-  // El degradado inferior solo tiene sentido cuando la imagen llena el marco:
-  // sobre una pieza contenida oscurecería el propio arte.
-  const scrim =
-    w.coverFit === 'contain'
-      ? null
-      : <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg/60 via-transparent to-transparent" />
-
   if (w.video && !failed) {
     return (
       <div className={base}>
@@ -74,7 +67,6 @@ export function CaseCover({ w, className = '', ratio = 'aspect-[16/10]' }) {
           preload="none"
           onError={() => setFailed(true)}
         />
-        {scrim}
       </div>
     )
   }
@@ -99,7 +91,6 @@ export function CaseCover({ w, className = '', ratio = 'aspect-[16/10]' }) {
             onError={() => setFailed(true)}
           />
         </picture>
-        {scrim}
       </div>
     )
   }
