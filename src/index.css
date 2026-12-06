@@ -224,3 +224,10 @@ html:not(.dark) .tema-luna{opacity:0;transform:rotate(90deg) scale(.5)}
 .tema:active .tema-v{transform:scale(.94);transition:transform .1s}
 .tema:focus-visible{outline:2px solid #1B3CFF;outline-offset:6px;border-radius:999px}
 @media (prefers-reduced-motion:reduce){.tema *{transition:none!important;animation:none!important}}
+
+/* Nova (BIMO Academy): flota y parpadea. */
+@keyframes nova-float { 0%, 100% { transform: translateY(0) rotate(0deg) } 50% { transform: translateY(-4%) rotate(-2deg) } }
+@keyframes nova-blink { 0%, 93%, 100% { opacity: 0 } 94%, 97% { opacity: 1 } }
+.nova-float { animation: nova-float 6s ease-in-out infinite }
+.nova-blink { opacity: 0; animation: nova-blink 4.5s infinite }
+@media (prefers-reduced-motion: reduce) { .nova-float, .nova-blink { animation: none } }

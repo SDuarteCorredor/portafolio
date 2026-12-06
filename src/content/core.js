@@ -191,7 +191,7 @@ export const core = [
       {
         path: '/aprende/',
         label: 'Aprende conmigo',
-        note: 'Mi aula: cursos de marketing, IA, diseño y datos con práctica que se corrige sola. El primer módulo es gratis.',
+        note: 'BIMO Academy: cursos de código, IA, marketing y diseño con práctica que se corrige sola. El primer módulo es gratis.',
       },
       {
         path: '/perfil/',
