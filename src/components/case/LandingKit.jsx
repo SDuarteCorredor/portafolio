@@ -92,3 +92,17 @@ export function GrowMedia({ children, className = '' }) {
     </motion.div>
   )
 }
+
+/**
+ * Personaje 3D que flota y parpadea: una imagen base y, encima, el cuadro de
+ * ojos cerrados que se enciende un instante. Usa las clases .nova-float y
+ * .nova-blink de index.css (se apagan con "reducir movimiento").
+ */
+export function Creature({ src, blink, className = '', label, size = 512 }) {
+  return (
+    <div className={`nova-float relative aspect-square ${className}`} role="img" aria-label={label}>
+      <img src={src} alt="" width={size} height={size} className="absolute inset-0 h-full w-full" />
+      {blink && <img src={blink} alt="" width={size} height={size} className="nova-blink absolute inset-0 h-full w-full" />}
+    </div>
+  )
+}
