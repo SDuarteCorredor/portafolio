@@ -3,8 +3,10 @@ import { trackOutbound, trackWhatsapp } from '../../../seo/analytics'
 import { Breadcrumbs } from '../../page/Breadcrumbs'
 import { LoopVideo, HorizontalReel, Rise, GrowMedia } from '../LandingKit'
 
-// Landing del caso oasis. Usa la paleta y la tipografía de la marca, no las del
-// sitio: el caso se ve como oasis aunque el visitante tenga el modo oscuro.
+// Landing del caso oasis. Usa la paleta y las tipografías de la marca, no las
+// del sitio: el caso se ve como oasis aunque el visitante tenga el modo oscuro.
+// Regla de la marca: gris de base y verde lima SOLO como acento (puntos,
+// flechas, un dato, un subrayado). Nunca un fondo ni un bloque grande en lima.
 const C = {
   niebla: '#ECEDEE',
   humo: '#F4F5F5',
@@ -12,12 +14,29 @@ const C = {
   acero: '#A6AAAE',
   grafito: '#5C6064',
   carbon: '#222426',
+  lima: '#C8F03C',
 }
 const BASE = '/casos/oasis/'
-const font = { fontFamily: "'Inter', 'Geist', system-ui, sans-serif" }
+const body = { fontFamily: "'Inter', 'Geist', system-ui, sans-serif" }
+const display = { fontFamily: "'Unbounded', 'Inter', system-ui, sans-serif" }
 const mono = 'font-mono text-[11px] uppercase tracking-[0.22em]'
 
-const palette = [
+/** Punto lima: el acento mínimo de la marca. */
+function Dot({ className = '' }) {
+  return <span aria-hidden className={`inline-block h-2 w-2 rounded-full ${className}`} style={{ background: C.lima }} />
+}
+
+/** Etiqueta mono con su punto lima delante. */
+function Label({ children, color = C.grafito }) {
+  return (
+    <p className={`${mono} flex items-center gap-3`} style={{ color }}>
+      <Dot />
+      {children}
+    </p>
+  )
+}
+
+const grays = [
   { name: 'Carbón', hex: C.carbon, dark: true },
   { name: 'Grafito', hex: C.grafito, dark: true },
   { name: 'Acero', hex: C.acero },
@@ -35,11 +54,19 @@ const renders = [
   { src: 'oasis-render-propuesta.webp', alt: 'Propuesta comercial impresa con la identidad de oasis, render 3D.' },
 ]
 
-const laminas = [
-  { src: 'oasis-lamina-isologo.webp', alt: 'Lámina del manual: construcción del isologo de la palmera.' },
-  { src: 'oasis-lamina-firmas.webp', alt: 'Lámina del manual: firmas horizontal y vertical de oasis.' },
-  { src: 'oasis-lamina-versiones-color.webp', alt: 'Lámina del manual: versiones de color de la marca.' },
-  { src: 'oasis-lamina-pruebas-fallidas.webp', alt: 'Lámina del manual: pruebas que se descartaron en el proceso.' },
+// Lo que cubre el manual, contado en vez de mostrar sus páginas: las láminas
+// del brandbook funcionan dentro del manual, no como imágenes sueltas acá.
+const manual = [
+  'Concepto',
+  'Logotipo',
+  'Isologo',
+  'Firmas',
+  'Área de protección',
+  'Tamaños mínimos',
+  'Paleta',
+  'Versiones de color',
+  'Tipografía',
+  'Usos incorrectos',
 ]
 
 function Media({ item, className = '' }) {
@@ -49,11 +76,39 @@ function Media({ item, className = '' }) {
   return <img src={BASE + item.src} alt={item.alt} loading="lazy" decoding="async" className={className} />
 }
 
+/** Botón píldora como los del sitio de oasis: oscuro, con la flecha en lima. */
+function Pill({ href, onClick, children, light = false }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      onClick={onClick}
+      className="group inline-flex items-center gap-3 rounded-full py-2 pl-6 pr-2 text-sm font-semibold transition-transform duration-300 hover:-translate-y-0.5"
+      style={{
+        ...display,
+        background: light ? C.humo : C.carbon,
+        color: light ? C.carbon : C.humo,
+        boxShadow: '0 14px 30px -14px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.12)',
+      }}
+    >
+      {children}
+      <span
+        aria-hidden
+        className="grid h-9 w-9 place-items-center rounded-full transition-transform duration-300 group-hover:rotate-45"
+        style={{ background: light ? C.carbon : 'rgba(255,255,255,.06)', color: C.lima }}
+      >
+        ↗
+      </span>
+    </a>
+  )
+}
+
 export default function OasisLanding({ page }) {
   const behance = page.caseMeta?.externalUrl
 
   return (
-    <div style={{ ...font, background: C.niebla, color: C.carbon }} className="overflow-x-clip">
+    <div style={{ ...body, background: C.niebla, color: C.carbon }} className="overflow-x-clip">
       {/* 1 · Portada: la firma animada es lo primero que se ve */}
       <section className="relative flex min-h-[100svh] flex-col px-6 pb-10 md:px-12">
         {/* Franja bajo el menú: en modo oscuro el menú es claro y se perdería
@@ -68,38 +123,44 @@ export default function OasisLanding({ page }) {
             src={BASE + 'oasis-firma-animada.mp4'}
             poster={BASE + 'oasis-portada.webp'}
             label="La firma de oasis dibujándose: isologo de la palmera y logotipo."
-            className="max-h-[52svh] w-full max-w-5xl object-contain"
+            className="max-h-[50svh] w-full max-w-5xl object-contain"
           />
         </div>
 
         <div className="grid gap-6 md:grid-cols-12 md:items-end">
-          <h1 className="text-balance text-[clamp(2rem,4.6vw,4rem)] font-semibold leading-[1.02] tracking-[-0.035em] md:col-span-8">
+          <h1
+            style={display}
+            className="text-balance text-[clamp(1.8rem,3.9vw,3.5rem)] font-bold leading-[1.04] tracking-[-0.03em] md:col-span-8"
+          >
             {page.h1}
           </h1>
-          <p className={`${mono} md:col-span-4 md:text-right`} style={{ color: C.grafito }}>
-            Identidad de marca · Motion · 3D
-            <br />
-            2026
-          </p>
+          <div className="md:col-span-4 md:justify-self-end">
+            <Label>Identidad · Motion · 3D · 2026</Label>
+          </div>
         </div>
       </section>
 
-      {/* 2 · La idea en tres palabras */}
+      {/* 2 · La idea en tres palabras. El punto final de "Meta" es el lima:
+          la meta es lo único que se marca en color. */}
       <section className="px-6 py-28 md:px-12 md:py-40" style={{ background: C.carbon, color: C.humo }}>
         <Rise>
-          <p className={mono} style={{ color: C.acero }}>Tres palabras ordenaron todo</p>
+          <Label color={C.acero}>Tres palabras ordenaron todo</Label>
         </Rise>
-        <div className="mt-10 space-y-2">
-          {['Colectivo.', 'Meta.', 'Tecnología.'].map((w, i) => (
+        <div className="mt-10 space-y-3" style={display}>
+          {['Colectivo', 'Meta', 'Tecnología'].map((w, i) => (
             <Rise key={w} y={80 + i * 20}>
-              <p className="text-[clamp(3.2rem,12vw,11rem)] font-semibold leading-[0.9] tracking-[-0.05em]">{w}</p>
+              <p className="text-[clamp(2.8rem,10vw,9.5rem)] font-bold leading-[0.95] tracking-[-0.04em]">
+                {w}
+                <span style={{ color: w === 'Meta' ? C.lima : C.humo }}>.</span>
+              </p>
             </Rise>
           ))}
         </div>
         <Rise className="mt-14 max-w-2xl">
           <p className="text-pretty text-lg leading-relaxed md:text-xl" style={{ color: C.plata }}>
             Un colectivo de marketing, tecnología y negocios. El oasis es el lugar al que todos quieren llegar y la
-            palmera es su señal. La marca es gris a propósito: el color lo ponen los proyectos de los clientes.
+            palmera es su señal. El gris sostiene la marca; el verde lima aparece solo como acento, nunca como color
+            principal. El color fuerte lo ponen los proyectos de los clientes.
           </p>
         </Rise>
       </section>
@@ -109,8 +170,8 @@ export default function OasisLanding({ page }) {
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-4">
             <Rise>
-              <p className={mono} style={{ color: C.grafito }}>Logotipo sobre módulo</p>
-              <h2 className="mt-5 text-[clamp(2rem,3.6vw,3.2rem)] font-semibold leading-[1.02] tracking-[-0.035em]">
+              <Label>Logotipo sobre módulo</Label>
+              <h2 style={display} className="mt-5 text-[clamp(1.7rem,2.8vw,2.6rem)] font-semibold leading-[1.08] tracking-[-0.03em]">
                 Se puede reconstruir sin el archivo original
               </h2>
             </Rise>
@@ -122,16 +183,15 @@ export default function OasisLanding({ page }) {
                 ['2,5', 'de espaciado'],
               ].map(([n, l]) => (
                 <div key={l} className="p-5" style={{ background: C.humo }}>
-                  <dt className="text-4xl font-semibold tracking-[-0.04em] md:text-5xl">{n}</dt>
+                  <dt style={display} className="text-3xl font-bold tracking-[-0.04em] md:text-4xl">{n}</dt>
                   <dd className="mt-1 text-sm" style={{ color: C.grafito }}>{l}</dd>
                 </div>
               ))}
             </dl>
           </div>
-          <GrowMedia className="lg:col-span-8" >
+          <GrowMedia className="lg:col-span-8">
             <LoopVideo
               src={BASE + 'oasis-construccion-logo.mp4'}
-              poster={BASE + 'oasis-lamina-logotipo.webp'}
               label="Construcción del logotipo de oasis sobre su retícula."
               className="block aspect-video w-full object-cover"
             />
@@ -142,18 +202,17 @@ export default function OasisLanding({ page }) {
       {/* 4 · El isologo */}
       <section className="px-6 pb-24 md:px-12 md:pb-36">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-          <GrowMedia className="lg:order-1 lg:col-span-7">
+          <GrowMedia className="lg:col-span-7">
             <LoopVideo
               src={BASE + 'oasis-palmera.mp4'}
-              poster={BASE + 'oasis-lamina-isologo.webp'}
               label="El isologo de oasis: la palmera de siete hojas saliendo del cuadro."
               className="block aspect-video w-full object-cover"
             />
           </GrowMedia>
-          <div className="lg:order-2 lg:col-span-5">
+          <div className="lg:col-span-5">
             <Rise>
-              <p className={mono} style={{ color: C.grafito }}>Isologo</p>
-              <h2 className="mt-5 text-[clamp(2rem,3.6vw,3.2rem)] font-semibold leading-[1.02] tracking-[-0.035em]">
+              <Label>Isologo</Label>
+              <h2 style={display} className="mt-5 text-[clamp(1.7rem,2.8vw,2.6rem)] font-semibold leading-[1.08] tracking-[-0.03em]">
                 Siete hojas que se escapan del cuadro
               </h2>
               <p className="mt-6 max-w-md text-pretty text-lg leading-relaxed" style={{ color: C.grafito }}>
@@ -164,49 +223,62 @@ export default function OasisLanding({ page }) {
         </div>
       </section>
 
-      {/* 5 · Paleta viva: los colores son HTML, no una foto de los colores */}
+      {/* 5 · Paleta viva. Seis grises a todo lo ancho y el lima como una franja
+          angosta: el tamaño en pantalla cuenta la regla de uso. */}
       <section aria-labelledby="oasis-paleta">
         <div className="px-6 pb-10 md:px-12">
-          <p className={mono} style={{ color: C.grafito }}>Paleta</p>
-          <h2 id="oasis-paleta" className="mt-5 text-[clamp(2rem,3.6vw,3.2rem)] font-semibold leading-[1.02] tracking-[-0.035em]">
-            Solo grises. Sin negro puro, sin blanco puro.
+          <Label>Paleta</Label>
+          <h2 id="oasis-paleta" style={display} className="mt-5 max-w-3xl text-[clamp(1.7rem,2.8vw,2.6rem)] font-semibold leading-[1.08] tracking-[-0.03em]">
+            Seis grises de base. Un lima que solo acompaña.
           </h2>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-6">
-          {palette.map((p) => (
-            <div
-              key={p.name}
-              className="group flex aspect-[3/4] flex-col justify-end p-5 transition-[flex] md:aspect-auto md:h-[62vh]"
-              style={{ background: p.hex, color: p.dark ? C.humo : C.carbon }}
-            >
-              <p className="text-xl font-semibold tracking-[-0.02em] md:text-2xl">{p.name}</p>
-              <p className="mt-1 font-mono text-xs uppercase tracking-[0.12em] opacity-70">{p.hex}</p>
-            </div>
-          ))}
+        <div className="flex flex-col md:h-[60vh] md:flex-row">
+          <div className="grid flex-1 grid-cols-2 md:grid-cols-6">
+            {grays.map((p) => (
+              <div
+                key={p.name}
+                className="flex aspect-[3/4] flex-col justify-end p-5 md:aspect-auto"
+                style={{ background: p.hex, color: p.dark ? C.humo : C.carbon }}
+              >
+                <p className="text-lg font-semibold tracking-[-0.01em] md:text-xl">{p.name}</p>
+                <p className="mt-1 font-mono text-xs uppercase tracking-[0.12em] opacity-70">{p.hex}</p>
+              </div>
+            ))}
+          </div>
+          <div
+            className="flex items-end justify-between p-5 md:w-[7.5%] md:min-w-[96px] md:flex-col md:items-start md:justify-end"
+            style={{ background: C.lima, color: C.carbon }}
+          >
+            <p className="text-lg font-semibold tracking-[-0.01em]">Lima</p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.12em] opacity-70">
+              #C8F03C
+              <br />
+              acento
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* 6 · Tipografía */}
+      {/* 6 · Tipografía: Unbounded para titular, Inter para leer */}
       <section className="px-6 py-24 md:px-12 md:py-36" style={{ background: C.humo }}>
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-          <Rise className="lg:col-span-6">
-            <p aria-hidden className="text-[clamp(9rem,26vw,22rem)] font-semibold leading-[0.8] tracking-[-0.06em]">Aa</p>
+        <Label>Tipografía</Label>
+        <div className="mt-12 grid gap-16 lg:grid-cols-2">
+          <Rise>
+            <p aria-hidden style={display} className="text-[clamp(7rem,18vw,15rem)] font-bold leading-[0.85] tracking-[-0.05em]">
+              Aa
+            </p>
+            <p className="mt-6 text-xl font-semibold" style={display}>Unbounded</p>
+            <p className="mt-1" style={{ color: C.grafito }}>Titulares y cifras. Ancha, tecnológica, se lee de lejos.</p>
           </Rise>
-          <Rise className="lg:col-span-6">
-            <p className={mono} style={{ color: C.grafito }}>Tipografía · Inter</p>
-            <p className="mt-6 break-words text-[clamp(1.4rem,2.6vw,2.2rem)] font-medium leading-snug tracking-[-0.02em]">
+          <Rise>
+            <p aria-hidden className="text-[clamp(7rem,18vw,15rem)] font-semibold leading-[0.85] tracking-[-0.05em]">Aa</p>
+            <p className="mt-6 text-xl font-semibold">Inter</p>
+            <p className="mt-1" style={{ color: C.grafito }}>Textos, interfaces y documentos. Neutra y clara.</p>
+            <p className="mt-6 break-words text-[clamp(1.1rem,1.8vw,1.5rem)] font-medium leading-snug" style={{ color: C.grafito }}>
               ABCDEFGHIJKLMNÑOPQRSTUVWXYZ
               <br />
-              abcdefghijklmnñopqrstuvwxyz
-              <br />
-              0123456789
+              abcdefghijklmnñopqrstuvwxyz 0123456789
             </p>
-            <div className="mt-8 flex flex-wrap gap-x-8 gap-y-2 text-lg" style={{ color: C.grafito }}>
-              <span className="font-normal">Regular</span>
-              <span className="font-medium">Medium</span>
-              <span className="font-semibold">Semibold</span>
-              <span className="font-bold">Bold</span>
-            </div>
           </Rise>
         </div>
       </section>
@@ -214,8 +286,8 @@ export default function OasisLanding({ page }) {
       {/* 7 · Mockups 3D en riel horizontal */}
       <section aria-labelledby="oasis-3d" className="py-24 md:py-0" style={{ background: C.carbon, color: C.humo }}>
         <div className="px-6 pb-10 md:px-12 md:pb-0 md:pt-32">
-          <p className={mono} style={{ color: C.acero }}>Mockups 3D</p>
-          <h2 id="oasis-3d" className="mt-5 max-w-3xl text-[clamp(2rem,3.6vw,3.2rem)] font-semibold leading-[1.02] tracking-[-0.035em]">
+          <Label color={C.acero}>Mockups 3D</Label>
+          <h2 id="oasis-3d" style={display} className="mt-5 max-w-3xl text-[clamp(1.7rem,2.8vw,2.6rem)] font-semibold leading-[1.08] tracking-[-0.03em]">
             La marca puesta en objetos que el colectivo usa de verdad
           </h2>
         </div>
@@ -228,59 +300,47 @@ export default function OasisLanding({ page }) {
         </HorizontalReel>
       </section>
 
-      {/* 8 · Manual de marca */}
+      {/* 8 · Manual de marca, contado en HTML */}
       <section className="px-6 py-24 md:px-12 md:py-36">
-        <Rise>
-          <p className={mono} style={{ color: C.grafito }}>Manual de marca · 10 páginas</p>
-          <h2 className="mt-5 max-w-3xl text-[clamp(2rem,3.6vw,3.2rem)] font-semibold leading-[1.02] tracking-[-0.035em]">
-            Reglas escritas para que cualquiera del equipo la aplique igual
-          </h2>
-        </Rise>
-        <GrowMedia className="mt-14">
-          <img
-            src={BASE + 'oasis-lamina-logotipo.webp'}
-            alt="Lámina del manual: logotipo de oasis con su retícula y medidas."
-            loading="lazy"
-            className="block aspect-[16/10] w-full object-cover"
-          />
-        </GrowMedia>
-        <div className="mt-6 grid gap-6 sm:grid-cols-2">
-          {laminas.map((l) => (
-            <Rise key={l.src}>
-              <img src={BASE + l.src} alt={l.alt} loading="lazy" className="block aspect-[16/10] w-full rounded-2xl object-cover" />
-            </Rise>
-          ))}
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
+          <Rise className="lg:col-span-5">
+            <Label>Manual de marca</Label>
+            <p style={display} className="mt-6 text-[clamp(5rem,12vw,10rem)] font-bold leading-[0.85] tracking-[-0.05em]">
+              10
+            </p>
+            <p className="mt-4 max-w-sm text-pretty text-lg leading-relaxed" style={{ color: C.grafito }}>
+              páginas con reglas escritas, para que cualquiera del equipo aplique la marca igual.
+            </p>
+          </Rise>
+          <ol className="lg:col-span-7">
+            {manual.map((m, i) => (
+              <li
+                key={m}
+                className="flex items-baseline justify-between gap-6 border-t py-4 last:border-b"
+                style={{ borderColor: C.plata }}
+              >
+                <span style={display} className="text-lg font-semibold tracking-[-0.01em] md:text-2xl">{m}</span>
+                <span className="font-mono text-xs" style={{ color: C.acero }}>{String(i + 1).padStart(2, '0')}</span>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
       {/* 9 · Cierre */}
       <section className="px-6 py-28 text-center md:px-12 md:py-40" style={{ background: C.carbon, color: C.humo }}>
         <img src={BASE + 'oasis-logotipo.svg'} alt="" aria-hidden className="mx-auto h-10 w-auto opacity-90 invert md:h-14" />
-        <p className="mx-auto mt-10 max-w-2xl text-balance text-[clamp(1.6rem,3vw,2.6rem)] font-semibold leading-tight tracking-[-0.03em]">
+        <p style={display} className="mx-auto mt-10 max-w-3xl text-balance text-[clamp(1.5rem,2.8vw,2.4rem)] font-semibold leading-tight tracking-[-0.02em]">
           ¿Tu marca necesita un sistema así de medido?
         </p>
         <div className="mt-10 flex flex-wrap justify-center gap-4">
-          <a
-            href={profile.whatsappLink}
-            target="_blank"
-            rel="noreferrer"
-            onClick={() => trackWhatsapp('oasis_landing')}
-            className="rounded-full px-7 py-3.5 text-sm font-semibold transition-transform hover:-translate-y-0.5"
-            style={{ background: C.humo, color: C.carbon }}
-          >
+          <Pill href={profile.whatsappLink} onClick={() => trackWhatsapp('oasis_landing')} light>
             Hablemos de tu marca
-          </a>
+          </Pill>
           {behance && (
-            <a
-              href={behance}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => trackOutbound(behance, 'Ver en Behance')}
-              className="rounded-full border px-7 py-3.5 text-sm font-semibold transition-transform hover:-translate-y-0.5"
-              style={{ borderColor: C.grafito, color: C.humo }}
-            >
-              Ver el proyecto en Behance ↗
-            </a>
+            <Pill href={behance} onClick={() => trackOutbound(behance, 'Ver en Behance')}>
+              Ver en Behance
+            </Pill>
           )}
         </div>
       </section>

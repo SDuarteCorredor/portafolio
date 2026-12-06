@@ -243,7 +243,7 @@ export const trabajo = [
     metaTitle: 'oasis: identidad de marca con retícula y espiral áurea',
     metaDescription:
       'Identidad del colectivo oasis: logotipo modular, isologo con hojas en espiral áurea, manual de 10 páginas, animaciones y mockups 3D. Mira el sistema completo.',
-    h1: 'Una marca gris a propósito: la identidad de oasis, del trazo al manual',
+    h1: 'Gris de base, lima de acento: la identidad de oasis, del trazo al manual',
     keywords: [
       'identidad de marca',
       'diseño de logotipo modular',
@@ -275,14 +275,14 @@ export const trabajo = [
 
     tldr: [
       'oasis es un colectivo de marketing, publicidad, tecnología y automatización que fundé con un socio. La identidad la diseñé completa en 2026.',
-      'La marca es gris a propósito: sin color de acento, para que el color lo pongan los proyectos de los clientes.',
+      'La base es gris y el acento es un verde lima (#C8F03C) que nunca es protagonista: aparece en detalles puntuales y deja el resto a los proyectos de los clientes.',
       'El logotipo está construido sobre un módulo: 16 de alto, trazo de 4, letras de 24 de ancho y un espaciado estándar de 2,5.',
       'El isologo es una palmera de siete hojas que nace de un cuadro y se escapa de él, con las puntas sobre una espiral áurea.',
       'Se entregó con manual de marca de 10 páginas, tres animaciones y una serie de mockups 3D, publicados en Behance.',
     ],
 
     lead:
-      'Una agencia tiene un problema de marca raro: su portafolio está lleno de colores ajenos. Si la marca propia también grita, todo compite. En oasis decidimos lo contrario: una identidad gris, limpia y tecnológica, que funcione como el marco de una galería. El color lo traen los proyectos. Este es el detalle de cómo se construyó, con las medidas y las reglas que la sostienen.',
+      'Una agencia tiene un problema de marca raro: su portafolio está lleno de colores ajenos. Si la marca propia también grita, todo compite. En oasis decidimos lo contrario: una identidad gris, limpia y tecnológica, que funcione como el marco de una galería, con un solo acento verde lima que aparece en detalles y nunca manda. El color fuerte lo traen los proyectos. Este es el detalle de cómo se construyó, con las medidas y las reglas que la sostienen.',
     ctaInline: { label: 'Hablemos de tu marca', href: 'whatsapp' },
 
     sections: [
@@ -296,7 +296,7 @@ export const trabajo = [
           variant: 'check',
           title: 'Las reglas que me puse antes de dibujar',
           items: [
-            'Paleta solo en grises, sin negro puro, sin blanco puro y sin color de acento.',
+            'Base en grises, sin negro puro ni blanco puro, y un único acento verde lima que nunca es el color principal.',
             'Todo medido sobre un módulo, para que la marca se pueda reconstruir sin el archivo original.',
             'Un símbolo que cuente la idea de red sin caer en el ícono obvio de nodos conectados.',
           ],
@@ -356,7 +356,7 @@ export const trabajo = [
         list: {
           variant: 'check',
           items: [
-            'Una marca sin color puede tener mucha personalidad si las medidas están bien resueltas.',
+            'Una marca casi sin color puede tener mucha personalidad si las medidas están bien resueltas y el acento se usa con cuidado.',
             'Las correcciones ópticas se deciden a ojo, pero se documentan con número para que no se pierdan.',
             'El símbolo mejora cuando se separa del logotipo y se le da su propia historia.',
             'Para una marca de agencia, el mejor elogio es que el trabajo de los clientes se vea mejor a su lado.',
@@ -367,8 +367,8 @@ export const trabajo = [
 
     faq: [
       {
-        q: '¿Por qué una marca de agencia en gris y sin color de acento?',
-        a: 'Porque una agencia vive mostrando trabajo de otros. Si la marca propia trae un color fuerte, compite con cada proyecto del portafolio. El gris funciona como el marco de una galería: ordena y deja que el color lo pongan los clientes.',
+        q: '¿Por qué una marca de agencia en gris, con el lima solo como acento?',
+        a: 'Porque una agencia vive mostrando trabajo de otros. Si la marca propia trae un color fuerte, compite con cada proyecto del portafolio. El gris funciona como el marco de una galería: ordena y deja que el color lo pongan los clientes. El verde lima queda para detalles puntuales, nunca como color principal.',
       },
       {
         q: '¿Qué significa que el logotipo esté construido sobre una retícula?',
