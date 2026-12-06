@@ -116,7 +116,7 @@ export default function BimoLanding({ page }) {
         <Rise>
           <p className={mono} style={{ color: '#8EA0FF' }}>Se aprende haciendo</p>
           <h2 className="mt-5 max-w-3xl font-grotesk text-[clamp(2rem,4vw,3.6rem)] font-bold leading-[1.02] tracking-[-0.03em]">
-            SQL, Python y la terminal corren <span style={serif} className="font-normal">dentro</span> del navegador.
+            SQL y la terminal corren <span style={serif} className="font-normal">dentro</span> del navegador.
           </h2>
         </Rise>
 
