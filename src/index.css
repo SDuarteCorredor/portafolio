@@ -244,3 +244,9 @@ html:not(.dark) .tema-luna{opacity:0;transform:rotate(90deg) scale(.5)}
 .gb-idea { animation: gb-idea 7s linear infinite }
 .gb-negocio { opacity: 0; animation: gb-negocio 7s linear infinite }
 @media (prefers-reduced-motion: reduce) { .gb-derecha, .gb-izquierda, .gb-pieza, .gb-idea, .gb-negocio { animation: none } }
+
+/* BIMO Academy: las portadas de los cursos pasan en la portada de /cursos/. */
+@keyframes bimo-cinta { to { transform: translateX(-50%) } }
+.bimo-cinta { animation: bimo-cinta 70s linear infinite }
+.bimo-cinta:hover { animation-play-state: paused }
+@media (prefers-reduced-motion: reduce) { .bimo-cinta { animation: none } }

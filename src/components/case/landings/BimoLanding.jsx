@@ -1,88 +1,10 @@
 import { courses, AULA_LEGAL } from '../../../content/aula.js'
 import { Breadcrumbs } from '../../page/Breadcrumbs'
 import { Nova } from '../../bimo/Nova'
-import { CaseCtas, LoopVideo, Rise } from '../LandingKit'
+import { C, Em, IMG, Phone, Practice, SCHOOLS, Screen, Wordmark, display, mono } from '../../bimo/BimoKit'
+import { CaseCtas, Rise } from '../LandingKit'
 
-// Landing del caso BIMO Academy, con la marca de la academia: azul propio,
-// crema, Geist e Instrument Serif. Nada de azul claro (regla de la marca).
-// Las pantallas y los ejercicios son reales, los mismos del proyecto en Behance.
-const C = {
-  azul: '#1B3CFF',
-  hondo: '#0A1A8A',
-  crema: '#F5EEDC',
-  papel: '#F4F3EE',
-  tinta: '#06070D',
-  gris: '#55544E',
-}
-const serif = { fontFamily: "'Instrument Serif', Georgia, serif", fontStyle: 'italic' }
-const mono = 'font-mono text-[11px] uppercase tracking-[0.22em]'
-
-const SCHOOLS = [
-  { area: 'Marketing', name: 'Marketing' },
-  { area: 'IA', name: 'Inteligencia artificial' },
-  { area: 'Diseño', name: 'Diseño y video' },
-  { area: 'Programación', name: 'Programación' },
-]
-
-function Wordmark({ className = '' }) {
-  return (
-    <p className={`font-grotesk leading-none tracking-[-0.04em] ${className}`}>
-      <span className="font-extrabold">BIMO</span> <span className="font-normal">academy</span>
-    </p>
-  )
-}
-
-const IMG = '/casos/bimo/bimo-'
-const display = 'text-balance font-grotesk text-[clamp(2rem,4.2vw,3.6rem)] font-extrabold leading-[0.98] tracking-[-0.04em]'
-
-/** La parte del titular que va en Instrument Serif, como en la marca. */
-const Em = ({ children }) => <span style={serif} className="text-[1.08em] font-normal tracking-[-0.02em]">{children}</span>
-
-/** Pantalla real de la academia. Las capturas usan una cuenta de ejemplo. */
-function Screen({ src, alt, w, h, className = '' }) {
-  return (
-    <img
-      src={`${IMG}${src}.webp`}
-      alt={alt}
-      width={w}
-      height={h}
-      loading="lazy"
-      className={`block h-auto w-full rounded-2xl shadow-[0_40px_90px_-35px_rgba(6,7,13,.6)] md:rounded-3xl ${className}`}
-    />
-  )
-}
-
-function Phone({ src, alt, className = '' }) {
-  return (
-    <div className={`w-[62vw] max-w-[270px] shrink-0 snap-center rounded-[2.6rem] bg-[#06070D] p-2 shadow-[0_40px_80px_-35px_rgba(6,7,13,.6)] ${className}`}>
-      <div className="relative overflow-hidden rounded-[2.15rem] bg-[#F3F1ED] pt-8">
-        <span aria-hidden className="absolute left-1/2 top-2 h-5 w-20 -translate-x-1/2 rounded-full bg-black" />
-        <img src={`${IMG}${src}.webp`} alt={alt} width="780" height="1688" loading="lazy" className="block h-auto w-full" />
-      </div>
-    </div>
-  )
-}
-
-/** Un ejercicio grabado en la academia, al lado de lo que hace. */
-function Practice({ video, label, title, children, flip = false }) {
-  return (
-    <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
-      <Rise className={`lg:col-span-6 ${flip ? 'lg:order-2' : ''}`}>
-        <h3 className={display}>{title}</h3>
-        <p className="mt-6 max-w-md text-pretty text-lg leading-relaxed opacity-80">{children}</p>
-      </Rise>
-      <Rise className="lg:col-span-6">
-        <LoopVideo
-          src={`${IMG}${video}.mp4`}
-          poster={`${IMG}${video}.webp`}
-          label={label}
-          className="mx-auto block aspect-[660/860] w-full max-w-[500px] rounded-[1.35rem]"
-        />
-      </Rise>
-    </div>
-  )
-}
-
+// Landing del caso BIMO Academy. La marca y las pantallas salen de BimoKit.
 export default function BimoLanding({ page }) {
   return (
     <div className="overflow-x-clip" style={{ background: C.papel, color: C.tinta }}>
@@ -96,7 +18,7 @@ export default function BimoLanding({ page }) {
 
         <div className="grid flex-1 items-center gap-10 py-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <Wordmark className="text-[clamp(2.8rem,6vw,5.4rem)]" />
+            <Wordmark className="w-full max-w-[min(580px,84vw)]" />
             <h1 className="mt-8 max-w-[22ch] text-balance font-grotesk text-[clamp(1.4rem,2.2vw,2rem)] font-semibold leading-[1.1] tracking-[-0.02em]">
               {page.h1}
             </h1>

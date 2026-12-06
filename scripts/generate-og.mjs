@@ -63,7 +63,7 @@ const CLUSTER_LABEL = {
   home: 'Marketing digital · Bogotá',
   servicios: 'Servicio',
   trabajo: 'Caso de estudio',
-  aprende: 'BIMO Academy · Cursos',
+  cursos: 'BIMO Academy · Cursos',
   recursos: 'Recurso abierto',
   perfil: 'Perfil',
   contacto: 'Contacto',
@@ -142,6 +142,7 @@ let count = 0
 for (const page of pages) {
   const src = page.image?.src
   if (!src || !src.startsWith('/og/')) continue
+  if (page.image.fixed) continue // tarjeta hecha aparte, no se regenera
   if (seen.has(src)) continue
   seen.add(src)
 

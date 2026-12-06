@@ -189,7 +189,7 @@ export const core = [
         note: 'Los proyectos con tipo, año y resultado, para ver el método aplicado y no solo descrito.',
       },
       {
-        path: '/aprende/',
+        path: '/cursos/',
         label: 'Cursos',
         note: 'BIMO Academy: cursos de código, IA, marketing y diseño con práctica que se corrige sola. El primer módulo es gratis.',
       },

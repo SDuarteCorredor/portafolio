@@ -8,7 +8,7 @@ así que **los nombres de campo no se cambian**.
 {
   // ── Identidad y URL ───────────────────────────────────────────────────────
   path: '/servicios/google-ads/',   // SIN números ni conectores (de, y, con, para, en, el, la)
-  cluster: 'servicios',             // 'home' | 'servicios' | 'trabajo' | 'aprende' | 'recursos' | 'perfil' | 'contacto'
+  cluster: 'servicios',             // 'home' | 'servicios' | 'trabajo' | 'cursos' | 'recursos' | 'perfil' | 'contacto'
   parent: '/servicios/',            // null en la home. Alimenta breadcrumbs.
   navLabel: 'Google Ads',           // texto corto para breadcrumb y enlaces internos
 
@@ -109,11 +109,11 @@ Las páginas de recursos no se escriben en este formato a mano: las genera
 y de los textos opcionales de `recursos-curado.js`. Cumplen el mismo contrato,
 así que un repo nuevo pasa la auditoría sin intervención.
 
-## Página /aprende/ y el aula
+## Página /cursos/ y el aula
 
 `src/content/aula.js` concentra todo lo que el portafolio sabe del aula
 (`bimo.ivansantiagoduarte.com`): cursos, método, formas de aprender, textos de
-la home (`doors`, `homeAula`) y la página `/aprende/` (`schemaType: 'CourseList'`,
+la home (`doors`, `homeAula`) y la página `/cursos/` (`schemaType: 'CourseList'`,
 que emite un `ItemList` de `Course`). Una sección puede pedir un bloque visual
 con `custom: 'aula-cursos'` o `custom: 'aula-formas'`.
 

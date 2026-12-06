@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { Reveal } from './Reveal'
 import { homeAula, courses, aulaUrl } from '../content/aula.js'
 import { AulaCourses, AulaLegal } from './aula/AulaBlocks'
+import { Wordmark } from './bimo/BimoKit'
 import { Nova } from './bimo/Nova'
 import { trackCta, trackOutbound } from '../seo/analytics'
 
@@ -20,7 +21,7 @@ export function LearnWithMe() {
   const schools = [...new Set(courses.map((c) => c.area))]
 
   return (
-    <section id="aprende" className="container-x py-16 md:py-24">
+    <section id="cursos" className="container-x py-16 md:py-24">
       <Reveal>
         <div
           className="relative overflow-hidden rounded-[2rem] px-7 py-12 md:px-14 md:py-16"
@@ -33,10 +34,7 @@ export function LearnWithMe() {
                 <p className="font-mono text-[11px] uppercase tracking-[0.22em] opacity-80">{homeAula.eyebrow}</p>
               </div>
 
-              <h2 className="font-grotesk leading-[0.9] tracking-[-0.04em]">
-                <span className="text-[clamp(3.2rem,9vw,7.5rem)] font-extrabold">BIMO</span>{' '}
-                <span className="text-[clamp(2.4rem,6.5vw,5.5rem)] font-normal">academy</span>
-              </h2>
+              <h2><Wordmark className="w-full max-w-[620px]" /></h2>
 
               <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed md:text-lg" style={{ color: CREMA, opacity: 0.88 }}>
                 {homeAula.body}
@@ -63,7 +61,7 @@ export function LearnWithMe() {
                 </a>
                 <Link
                   to={homeAula.secondary.to}
-                  onClick={() => trackCta('Ver página aprende', 'home_aprende')}
+                  onClick={() => trackCta('Ver página cursos', 'home_aprende')}
                   className="link-underline font-grotesk text-sm"
                   style={{ color: CREMA }}
                 >
@@ -90,7 +88,7 @@ export function LearnWithMe() {
           <AulaLegal />
           {courses.length > homeAula.shown && (
             <Link
-              to="/aprende/"
+              to="/cursos/"
               onClick={() => trackCta('Ver todos los cursos', 'home_aprende_cursos')}
               className="link-underline font-grotesk text-sm text-santi"
             >

@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { profile } from '../data'
-import { trackWhatsapp, trackCta } from '../seo/analytics'
+import { aulaUrl } from '../content/aula.js'
+import { trackWhatsapp, trackCta, trackOutbound } from '../seo/analytics'
 
 // Punto 4 — CTA fijo en móvil.
 // Barra inferior persistente que aparece cuando el usuario pasó el primer
@@ -27,6 +28,10 @@ export function MobileCta({ page }) {
   // En /contacto/ sobra: la página entera ya es el CTA.
   if (page?.path === '/contacto/') return null
 
+  // En la página de la academia, la acción es empezar un curso, no contratar.
+  const cursos = page?.path === '/cursos/'
+  const aulaHref = aulaUrl('/bienvenida', 'pagina-cursos-movil')
+
   return (
     <AnimatePresence>
       {visible && (
@@ -41,13 +46,25 @@ export function MobileCta({ page }) {
           <div className="flex items-center gap-3 px-4 py-3">
             <div className="min-w-0 flex-1">
               <p className="truncate font-grotesk text-sm font-semibold leading-tight text-fg">
-                ¿Hacemos crecer tu marca?
+                {cursos ? 'BIMO Academy' : '¿Hacemos crecer tu marca?'}
               </p>
               <p className="truncate font-mono text-[10px] uppercase tracking-[0.15em] text-muted">
-                Respondo el mismo día
+                {cursos ? 'Módulo 1 gratis' : 'Respondo el mismo día'}
               </p>
             </div>
 
+            {cursos ? (
+              <a
+                href={aulaHref}
+                target="_blank"
+                rel="noopener"
+                onClick={() => trackOutbound(aulaHref, 'Empezar gratis móvil')}
+                className="shrink-0 rounded-full bg-santi px-5 py-2.5 font-grotesk text-sm font-semibold text-white"
+              >
+                Empezar gratis
+              </a>
+            ) : (
+            <>
             <Link
               to="/contacto/"
               onClick={() => trackCta('Contacto', 'mobile_sticky')}
@@ -65,6 +82,8 @@ export function MobileCta({ page }) {
             >
               Hablemos
             </a>
+            </>
+            )}
           </div>
         </motion.div>
       )}

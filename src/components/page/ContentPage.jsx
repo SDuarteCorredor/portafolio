@@ -10,7 +10,6 @@ import { ShareButton } from '../ShareButton'
 import { PageArt, hasPageArt } from './PageArt'
 import { DeveloperShowcase } from './DeveloperShowcase'
 import { RepoMeta } from './RepoMeta'
-import { AulaCourses, AulaModes, AulaLegal } from '../aula/AulaBlocks'
 import { trackOutbound } from '../../seo/analytics'
 import { caseLinks } from '../case/LandingKit'
 
@@ -64,8 +63,6 @@ function Section({ section, index }) {
           {section.subsections?.map((sub) => <Subsection key={sub.h3} sub={sub} />)}
 
           {section.custom === 'developer' && <DeveloperShowcase />}
-          {section.custom === 'aula-cursos' && <AulaCourses campaign="pagina-aprende" />}
-          {section.custom === 'aula-formas' && <AulaModes campaign="pagina-aprende" />}
         </div>
       </section>
     </Reveal>
@@ -229,9 +226,6 @@ export function ContentPage({ page, children, afterHeader, projectsFirst = false
 
           {/* Punto 15: los botones van siempre en la portada, a la vista. */}
           <HeroActions page={page} />
-
-          {/* Aviso obligatorio en toda promoción de los cursos del aula. */}
-          {page.cluster === 'aprende' && <AulaLegal className="mt-6" />}
         </div>
 
         {hasArt && (

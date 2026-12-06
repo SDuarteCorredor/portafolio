@@ -177,6 +177,12 @@ export const courses = [
   },
 ]
 
+/** La ruta que ya se puede hacer completa, en orden. */
+export const fullStackRoute = {
+  aulaPath: '/cursos/carrera-full-stack',
+  slugs: ['herramientas-del-desarrollador', 'sql-desde-cero', 'python-desde-cero', 'web-desde-cero', 'backend-desde-cero', 'aplicacion-full-stack'],
+}
+
 /** Cómo se aprende dentro del aula (el método, no el precio). */
 export const method = [
   {
@@ -210,9 +216,9 @@ export const modes = [
     id: 'ritmo',
     title: 'A tu ritmo',
     price: 'Primer módulo gratis',
-    body: 'El primer módulo de cada curso es gratis y no pide tarjeta. Entras, lo haces completo y decides si sigues.',
+    body: 'El primer módulo de cada curso es gratis, sin tarjeta y sin cuenta. Lo haces completo, a la hora que puedas, y decides si sigues.',
     cta: 'Empezar gratis',
-    aulaPath: '/',
+    aulaPath: '/bienvenida',
   },
   {
     id: 'grupo',
@@ -257,7 +263,7 @@ export const doors = {
       title: 'Cursos',
       body: 'Cursos de código, IA, marketing y diseño en BIMO Academy, mi academia en línea, con práctica que se corrige sola. El primer módulo es gratis.',
       cta: 'Ver los cursos',
-      to: '/aprende/',
+      to: '/cursos/',
     },
     {
       n: '03',
@@ -275,28 +281,28 @@ export const homeAula = {
   title: 'BIMO *Academy*.',
   body: 'Lo que aplico con marcas también lo enseño. Cursos en línea con práctica que se corrige sola, un desafío aplicado a tu negocio, repaso y certificado verificable. Empiezas gratis con el primer módulo, sin tarjeta.',
   primary: { label: 'Entrar a BIMO Academy', aulaPath: '/' },
-  secondary: { label: 'Cursos, formas de aprender y preguntas →', to: '/aprende/' },
+  secondary: { label: 'Cursos, formas de aprender y preguntas →', to: '/cursos/' },
   shown: 3,
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-// Página /aprende/
+// Página /cursos/
 // ═════════════════════════════════════════════════════════════════════════════
 
 const totalModules = courses.reduce((n, c) => n + c.modules, 0)
 const byLevel = (level) => courses.filter((c) => c.level === level).length
 
-export const aprende = [
+export const cursos = [
   {
-    path: '/aprende/',
-    cluster: 'aprende',
+    path: '/cursos/',
+    cluster: 'cursos',
     parent: '/',
     navLabel: 'Cursos',
 
-    metaTitle: 'Cursos de marketing digital Colombia | Iván Santiago Duarte',
+    metaTitle: 'BIMO Academy: cursos de marketing digital, IA y código',
     metaDescription:
-      'Cursos de marketing digital, IA, diseño, SQL y Python con práctica que se corrige sola y certificado verificable. El primer módulo es gratis y sin tarjeta.',
-    h1: 'Cursos de marketing, IA, diseño y código',
+      'Cursos de marketing digital, IA, diseño, SQL y Python con práctica que se corrige sola y certificado verificable. El primer módulo es gratis y sin cuenta.',
+    h1: 'Cursos de marketing, IA, diseño y programación que se aprenden haciendo',
     keywords: [
       'cursos de marketing digital colombia',
       'curso de marketing desde cero',
@@ -344,7 +350,7 @@ export const aprende = [
         },
       },
       {
-        h2: 'Los cursos disponibles',
+        h2: 'Los cursos en una tabla',
         body: [
           `${byLevel('Principiante')} cursos para empezar desde cero, ${byLevel('Intermedio')} intermedios y ${byLevel('Avanzado')} avanzados para quien ya maneja presupuesto. Todos se toman en línea y el primer módulo de cada uno está abierto.`,
         ],
@@ -353,19 +359,6 @@ export const aprende = [
           head: ['Curso', 'Nivel', 'Módulos', 'Qué aprendes'],
           rows: courses.map((c) => [c.title, c.level, String(c.modules), c.summary]),
         },
-        custom: 'aula-cursos',
-      },
-      {
-        h2: 'Tres formas de aprender',
-        body: [
-          'Puedes estudiar solo, con un grupo o conmigo uno a uno. No son excluyentes: hay quien lleva el curso a su ritmo y agenda una clase personalizada cuando se traba.',
-        ],
-        list: {
-          variant: 'ul',
-          title: 'En resumen',
-          items: modes.map((m) => `${m.title} (${m.price}): ${m.body}`),
-        },
-        custom: 'aula-formas',
       },
       {
         h2: 'Qué recibes al terminar y qué no',
@@ -427,8 +420,9 @@ export const aprende = [
     ],
 
     image: {
-      src: '/og/cursos-marketing-digital-aula-ivan-santiago-duarte.png',
-      alt: 'Tarjeta de BIMO Academy, la academia de Iván Santiago Duarte con el titular de la página de cursos de marketing digital',
+      src: '/og/cursos-bimo-academy-ivan-santiago-duarte.png',
+      alt: 'Tarjeta de BIMO Academy, la academia en línea de Iván Santiago Duarte',
+      fixed: true,
       width: 1200,
       height: 630,
     },
