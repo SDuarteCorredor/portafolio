@@ -743,7 +743,7 @@ export const core = [
       },
       {
         q: '¿Puedo ver estos proyectos en vivo y no solo en capturas?',
-        a: 'Varios sí. Nona Gastro Bar, Limonada Pink, BLU Smartphones y AIISO Consulting están publicados en mi Behance, GrowthBro se puede visitar en su sitio y Lumi está en línea y se puede usar. Cada ficha tiene el enlace directo cuando existe.',
+        a: 'Varios sí. Nona Gastro Bar, Limonada Pink, BLU Smartphones y AIISO Consulting están publicados en mi Behance, y Lumi está en línea y se puede usar. Cada ficha tiene el enlace directo cuando existe.',
       },
       {
         q: '¿Tienes casos en mi industria?',

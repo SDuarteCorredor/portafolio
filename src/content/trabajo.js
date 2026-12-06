@@ -1401,8 +1401,6 @@ export const trabajo = [
       role: 'Montaje completo de la operación de marketing y de la presencia digital de la agencia.',
       scope: ['Estrategia', 'Marketing', 'Presencia digital', 'Operación'],
       headline: 'Operación de marketing montada desde cero',
-      externalUrl: 'https://growthbro.co/',
-      externalLabel: 'Ver el sitio',
     },
 
     intent: {
@@ -1518,14 +1516,14 @@ export const trabajo = [
       {
         h2: 'Qué resultó: una operación que quedó en pie',
         body: [
-          'El resultado verificable es que la presencia digital de GrowthBro existe y está en línea, y que la operación siguió funcionando después de montada. De ese trabajo salieron proyectos concretos: la estrategia digital de AIISO Consulting se hizo junto a la agencia.',
-          'No tengo cifras públicas de la operación interna y no corresponde inventarlas. Lo que reclamo como resultado es haber montado desde cero algo que quedó funcionando y que hoy se puede visitar.',
+          'La agencia pasó de no tener marketing propio a tener posicionamiento, sitio web, medición y una rutina de contenido. De ese trabajo salieron proyectos concretos: la estrategia digital de AIISO Consulting se hizo junto a la agencia.',
+          'No tengo cifras públicas de la operación interna y no corresponde inventarlas. Lo que reclamo como resultado es haber montado la operación completa desde cero y haberla dejado funcionando.',
         ],
         list: {
           variant: 'check',
           items: [
             'Posicionamiento definido y aplicado en todas las superficies.',
-            'Sitio web propio, en línea y verificable.',
+            'Sitio web propio, con la promesa de la agencia por escrito.',
             'Una rutina de contenido con dueño y frecuencia, no dependiente del ánimo de la semana.',
             'Proyectos de cliente que salieron con la agencia, como AIISO Consulting.',
           ],
