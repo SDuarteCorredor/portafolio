@@ -609,9 +609,9 @@ export const core = [
             ],
             [
               'GrowthBro',
-              'Marketing · Operación',
+              'Identidad · Editorial · Web',
               '2024–2025',
-              'Operación montada desde cero',
+              'Marca completa, desde cero',
               '/trabajo/growthbro/',
             ],
             [
@@ -681,7 +681,7 @@ export const core = [
             list: {
               variant: 'ul',
               items: [
-                'GrowthBro — la operación de marketing y la presencia digital de la agencia, montadas desde cero: /trabajo/growthbro/',
+                'GrowthBro — identidad, tres guías, sitio web y redes de una incubadora de negocios: /trabajo/growthbro/',
                 'AIISO Consulting — perfil de negocio, redes y sitio web, junto al equipo de GrowthBro: /trabajo/aiiso-consulting/',
                 'Lumi — app de bienestar emocional con IA para conversar, registrar emociones y avanzar por misiones cortas: /trabajo/lumi/',
               ],
@@ -870,7 +870,7 @@ export const core = [
           {
             h3: 'Marketing: la formación y las marcas',
             body: [
-              'La Maestría en Marketing en la Universidad Santo Tomás, entre 2019 y 2024, fue el puente entre hacer piezas y responder por resultados. En paralelo pasé a operar cuentas, montar tiendas y liderar equipos: en Nona Gastro Bar lideré un equipo de 5 durante la apertura, y en GrowthBro monté la operación de marketing y la presencia digital de la agencia desde cero, un caso que está en /trabajo/growthbro/.',
+              'La Maestría en Marketing en la Universidad Santo Tomás, entre 2019 y 2024, fue el puente entre hacer piezas y responder por resultados. En paralelo pasé a operar cuentas, montar tiendas y liderar equipos: en Nona Gastro Bar lideré un equipo de 5 durante la apertura, y en GrowthBro, una incubadora de negocios, hice la marca, las guías, el sitio y las redes desde cero, un caso que está en /trabajo/growthbro/.',
             ],
             list: {
               variant: 'ul',

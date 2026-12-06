@@ -231,3 +231,16 @@ html:not(.dark) .tema-luna{opacity:0;transform:rotate(90deg) scale(.5)}
 .nova-float { animation: nova-float 6s ease-in-out infinite }
 .nova-blink { opacity: 0; animation: nova-blink 4.5s infinite }
 @media (prefers-reduced-motion: reduce) { .nova-float, .nova-blink { animation: none } }
+
+/* GrowthBro: el isotipo se abre como un portal, pasa una pieza y se cierra. */
+@keyframes gb-derecha { 0%, 12%, 88%, 100% { transform: translate(0, 0) } 28%, 72% { transform: translate(34px, -9px) } }
+@keyframes gb-izquierda { 0%, 12%, 88%, 100% { transform: translate(0, 0) } 28%, 72% { transform: translate(-34px, 9px) } }
+@keyframes gb-pieza { 0%, 24% { transform: translateY(92px); opacity: 0 } 32% { opacity: 1 } 64% { opacity: 1 } 72%, 100% { transform: translateY(-92px); opacity: 0 } }
+@keyframes gb-idea { 0%, 45% { opacity: 1 } 50%, 100% { opacity: 0 } }
+@keyframes gb-negocio { 0%, 45% { opacity: 0 } 50%, 100% { opacity: 1 } }
+.gb-derecha { animation: gb-derecha 7s cubic-bezier(.65, 0, .35, 1) infinite }
+.gb-izquierda { animation: gb-izquierda 7s cubic-bezier(.65, 0, .35, 1) infinite }
+.gb-pieza { opacity: 0; animation: gb-pieza 7s linear infinite }
+.gb-idea { animation: gb-idea 7s linear infinite }
+.gb-negocio { opacity: 0; animation: gb-negocio 7s linear infinite }
+@media (prefers-reduced-motion: reduce) { .gb-derecha, .gb-izquierda, .gb-pieza, .gb-idea, .gb-negocio { animation: none } }

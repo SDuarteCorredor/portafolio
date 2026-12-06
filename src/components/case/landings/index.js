@@ -4,6 +4,7 @@ import LumiLanding from './LumiLanding'
 import BluLanding from './BluLanding'
 import LimonadaLanding from './LimonadaLanding'
 import AiisoLanding from './AiisoLanding'
+import GrowthbroLanding from './GrowthbroLanding'
 
 // Casos que tienen landing propia, por ruta. Los que no estén aquí usan la
 // plantilla editorial de siempre.
@@ -14,6 +15,7 @@ const LANDINGS = {
   '/trabajo/blu-smartphones/': BluLanding,
   '/trabajo/limonada-pink/': LimonadaLanding,
   '/trabajo/aiiso-consulting/': AiisoLanding,
+  '/trabajo/growthbro/': GrowthbroLanding,
 }
 
 export function landingFor(path) {

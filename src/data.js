@@ -187,14 +187,14 @@ export const work = [
   {
     title: 'GrowthBro',
     slug: 'growthbro',
-    hook: 'La operación de marketing de la agencia, montada desde cero.',
+    hook: 'Entra una idea, sale un negocio: la marca de una incubadora.',
     accent: '#5A20FB',
     cover: '/casos/growthbro/growthbro-portada-portal.webp',
     coverAlt: 'El logo de Growth Bro Consulting encendido en el centro de un portal de dos bandas curvas moradas, con piso de concreto adelante y pulido atrás.',
-    kind: 'Marketing · Operación',
+    kind: 'Identidad · Editorial · Web',
     year: '2024–2025',
-    desc: 'Monté desde cero toda la operación de marketing y la presencia digital de la agencia.',
-    metric: 'Operación completa',
+    desc: 'Logo e identidad, tres guías para emprender, sitio web y redes de una incubadora de negocios.',
+    metric: 'Marca completa',
   },
   {
     title: 'Nona Gastro Bar',
