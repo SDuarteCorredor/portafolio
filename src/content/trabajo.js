@@ -156,7 +156,7 @@ export const trabajo = [
     metaTitle: 'oasis: identidad de marca con retícula y espiral áurea',
     metaDescription:
       'Identidad del colectivo oasis: logotipo modular, isologo con hojas en espiral áurea, manual de 10 páginas, animaciones y mockups 3D. Mira el sistema completo.',
-    h1: 'Gris de base, lima de acento: la identidad de oasis, del trazo al manual',
+    h1: 'oasis, una marca que deja brillar a las demás',
     keywords: [
       'identidad de marca',
       'diseño de logotipo modular',
@@ -166,9 +166,9 @@ export const trabajo = [
     ],
 
     caseMeta: {
-      client: 'oasis · colectivo de marketing, tecnología y negocios',
+      client: 'Proyecto propio, fundado con un socio',
       year: '2026',
-      role: 'Concepto, logotipo, isologo, manual de marca, animaciones y dirección de los mockups. Todo el sistema visual.',
+      role: 'Toda la identidad: concepto, logotipo, isologo, manual, animaciones y dirección de los mockups.',
       scope: ['Branding', 'Logotipo', 'Manual de marca', 'Motion', 'Mockups 3D'],
       headline: 'Sistema de marca completo',
       externalUrl: 'https://www.behance.net/gallery/259216679/oasis-Brand-Identity',
@@ -187,102 +187,51 @@ export const trabajo = [
     },
 
     tldr: [
-      'oasis es un colectivo de marketing, publicidad, tecnología y automatización que fundé con un socio. La identidad la diseñé completa en 2026.',
-      'La base es gris y el acento es un verde lima (#C8F03C) que nunca es protagonista: aparece en detalles puntuales y deja el resto a los proyectos de los clientes.',
-      'El logotipo está construido sobre un módulo: 16 de alto, trazo de 4, letras de 24 de ancho y un espaciado estándar de 2,5.',
-      'El isologo es una palmera de siete hojas que nace de un cuadro y se escapa de él, con las puntas sobre una espiral áurea.',
-      'Se entregó con manual de marca de 10 páginas, tres animaciones y una serie de mockups 3D, publicados en Behance.',
+      'oasis es un colectivo de marketing, tecnología y negocios que fundé con un socio. Diseñé toda su identidad en 2026.',
+      'La marca es gris a propósito, con un verde lima que solo aparece en detalles. El color fuerte lo ponen los proyectos de los clientes.',
+      'El resultado es un sistema completo: logotipo, isologo, manual de 10 páginas, tres animaciones y mockups 3D.',
     ],
 
     lead:
-      'Una agencia tiene un problema de marca raro: su portafolio está lleno de colores ajenos. Si la marca propia también grita, todo compite. En oasis decidimos lo contrario: una identidad gris, limpia y tecnológica, que funcione como el marco de una galería, con un solo acento verde lima que aparece en detalles y nunca manda. El color fuerte lo traen los proyectos. Este es el detalle de cómo se construyó, con las medidas y las reglas que la sostienen.',
+      'oasis es un colectivo de marketing, tecnología y negocios que fundé con un socio. Una agencia tiene un problema de marca raro: su portafolio está lleno de colores ajenos, y si la marca propia también grita, todo compite. Por eso hicimos lo contrario: una identidad gris y limpia, con un acento verde lima que aparece solo en detalles.',
     ctaInline: { label: 'Hablemos de tu marca', href: 'whatsapp' },
 
     sections: [
       {
-        h2: 'El punto de partida: un nombre y una idea de red',
+        h2: 'Por qué es gris',
         body: [
-          'oasis nace como un colectivo: personas de marketing, tecnología y negocios que se suman para conseguir clientes, abrir mercados y cerrar negocios juntos. El nombre viene de la meta: el oasis es el lugar al que todos quieren llegar, y la palmera es su señal.',
-          'De ahí salieron tres palabras que ordenaron todas las decisiones: colectivo, meta y tecnología. Cada pieza de la marca tenía que poder explicarse con alguna de las tres.',
-        ],
-        list: {
-          variant: 'check',
-          title: 'Las reglas que me puse antes de dibujar',
-          items: [
-            'Base en grises, sin negro puro ni blanco puro, y un único acento verde lima que nunca es el color principal.',
-            'Todo medido sobre un módulo, para que la marca se pueda reconstruir sin el archivo original.',
-            'Un símbolo que cuente la idea de red sin caer en el ícono obvio de nodos conectados.',
-          ],
-        },
-      },
-      {
-        h2: 'El logotipo: cuatro letras sobre una retícula',
-        body: [
-          'El logotipo es la palabra oasis en minúscula, sin punto en la i. Todas las letras salen de la misma retícula: 16 módulos de alto, trazo de 4 y un ancho de 24 para la o, la a y las dos s. La i mide 4, lo mismo que el trazo.',
-          'El espaciado no es automático. Se definió una medida estándar, X = 2,5, y una excepción óptica: entre la o y la a el espacio baja a 2, porque las dos curvas juntas se ven más separadas de lo que están.',
-        ],
-        table: {
-          caption: 'Medidas del logotipo de oasis en módulos de la retícula',
-          head: ['Elemento', 'Medida', 'Por qué'],
-          rows: [
-            ['Alto de las letras', '16 módulos', 'La base de toda la retícula'],
-            ['Trazo', '4 módulos', 'Peso suficiente para leerse pequeño'],
-            ['Ancho de o, a y s', '24 módulos', 'Letras extendidas, de presencia técnica'],
-            ['Espaciado estándar', '2,5 módulos', 'Ritmo parejo entre letras'],
-            ['Espacio entre o y a', '2 módulos', 'Corrección óptica entre dos curvas'],
-          ],
-        },
-      },
-      {
-        h2: 'El isologo: una palmera que se sale del cuadro',
-        body: [
-          'El símbolo es una palmera de siete hojas que nace dentro de un cuadro y se escapa de él. Dentro del cuadro las hojas son cortes en negativo; afuera se vuelven positivas. Es la idea del colectivo dicha sin palabras: se trabaja dentro de un sistema, pero la meta está afuera.',
-          'Las hojas giran alrededor de un mismo centro y sus puntas caen sobre una espiral áurea. La hoja larga, el tronco, conserva una separación más fina que las del abanico para que el símbolo siga leyéndose como palmera cuando se reduce.',
-        ],
-        subsections: [
-          {
-            h3: 'Por qué no una palmera literal',
-            body: [
-              'El primer impulso fue poner la palmera dentro del logotipo. Se descartó pronto: competía con las letras y perdía la idea de sistema. Separar el símbolo y meterlo en un cuadro resolvió las dos cosas: el logotipo quedó limpio y la palmera ganó una historia propia.',
-            ],
-          },
+          'Una agencia vive de mostrar el trabajo de otros. El gris funciona como el marco de una galería: ordena y deja que el color lo ponga cada proyecto.',
+          'No usamos negro puro ni blanco puro. El verde lima llegó como acento y tiene una regla simple: señala algo puntual y nunca es el color principal.',
         ],
       },
       {
-        h2: 'El manual y las piezas que lo acompañan',
+        h2: 'Por qué la palmera salió del logotipo',
         body: [
-          'La marca se entregó con un manual de marca de 10 páginas, armado en el mismo archivo maestro del logotipo para que las medidas no se pierdan entre versiones.',
+          'El primer impulso fue poner la palmera dentro de la palabra. Se descartó pronto, porque competía con las letras. Al separarla y meterla en un cuadro, el logotipo quedó limpio y la palmera ganó su propia historia.',
+          'También quería hablar de trabajo en red sin caer en el ícono de puntos conectados. Por eso todas las hojas nacen del mismo centro.',
         ],
-        list: {
-          variant: 'ul',
-          title: 'Lo que quedó entregado',
-          items: [
-            'Manual de marca: concepto, logotipo, isologo, firmas, área de protección y tamaños mínimos, paleta, versiones de color, tipografía y usos incorrectos.',
-            'Tres animaciones: la construcción del logotipo sobre la retícula, el crecimiento de la palmera y la firma animada.',
-            'Una serie de mockups 3D en escenarios oscuros con luz, donde el gris de la marca deja brillar el color de cada objeto.',
-            'El proyecto publicado en Behance, con el manual, las animaciones y los mockups.',
-          ],
-        },
       },
       {
-        h2: 'Qué me llevé',
+        h2: 'La medida que se corrigió a ojo',
+        body: [
+          'Las cinco letras salen de la misma retícula y casi todas están separadas por 2,5 módulos. Entre la o y la a el espacio baja a 2, porque dos curvas juntas se ven más separadas de lo que están.',
+          'Esa excepción quedó escrita con su número. Así nadie la borra por accidente al volver a dibujar el logotipo.',
+        ],
+      },
+      {
+        h2: 'Qué aprendí',
         list: {
           variant: 'check',
           items: [
-            'Una marca casi sin color puede tener mucha personalidad si las medidas están bien resueltas y el acento se usa con cuidado.',
-            'Las correcciones ópticas se deciden a ojo, pero se documentan con número para que no se pierdan.',
-            'El símbolo mejora cuando se separa del logotipo y se le da su propia historia.',
-            'Para una marca de agencia, el mejor elogio es que el trabajo de los clientes se vea mejor a su lado.',
+            'Una marca casi sin color puede tener mucha personalidad si las medidas están bien resueltas.',
+            'Las correcciones ópticas se deciden a ojo, pero se escriben con número.',
+            'El símbolo mejora cuando se separa del logotipo.',
           ],
         },
       },
     ],
 
     faq: [
-      {
-        q: '¿Por qué una marca de agencia en gris, con el lima solo como acento?',
-        a: 'Porque una agencia vive mostrando trabajo de otros. Si la marca propia trae un color fuerte, compite con cada proyecto del portafolio. El gris funciona como el marco de una galería: ordena y deja que el color lo pongan los clientes. El verde lima queda para detalles puntuales, nunca como color principal.',
-      },
       {
         q: '¿Qué significa que el logotipo esté construido sobre una retícula?',
         a: 'Que cada letra sale de las mismas medidas: alto, grosor del trazo, ancho y espaciado. Eso permite reconstruir la marca sin el archivo original y que se vea idéntica en una tarjeta, en un video o en un letrero.',
@@ -312,7 +261,7 @@ export const trabajo = [
     },
 
     schemaType: 'CreativeWork',
-    updated: '2026-12-01',
+    updated: '2026-12-06',
     priority: 0.75,
   },
 
