@@ -5,10 +5,12 @@ import BluLanding from './BluLanding'
 import LimonadaLanding from './LimonadaLanding'
 import AiisoLanding from './AiisoLanding'
 import GrowthbroLanding from './GrowthbroLanding'
+import CursosLanding from '../../bimo/CursosLanding'
 
-// Casos que tienen landing propia, por ruta. Los que no estén aquí usan la
+// Casos y páginas que tienen landing propia, por ruta. Los que no estén aquí usan la
 // plantilla editorial de siempre.
 const LANDINGS = {
+  '/cursos/': CursosLanding,
   '/trabajo/oasis/': OasisLanding,
   '/trabajo/bimo-academy/': BimoLanding,
   '/trabajo/lumi/': LumiLanding,

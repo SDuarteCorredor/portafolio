@@ -113,6 +113,21 @@
       "source": "/sobre-mi/",
       "destination": "/perfil/",
       "permanent": true
+    },
+    {
+      "source": "/cursos",
+      "destination": "/cursos/",
+      "permanent": true
+    },
+    {
+      "source": "/aprende",
+      "destination": "/cursos/",
+      "permanent": true
+    },
+    {
+      "source": "/aprende/",
+      "destination": "/cursos/",
+      "permanent": true
     }
   ]
 }

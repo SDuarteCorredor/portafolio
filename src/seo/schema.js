@@ -261,7 +261,7 @@ export function graphFor(page, allPages = []) {
   if (page.schemaType === 'CreativeWork') nodes.push(creativeWorkSchema(page))
   if (page.schemaType === 'SoftwareSourceCode') nodes.push(softwareSourceCodeSchema(page))
 
-  // /aprende/ lista los cursos del aula como Course. El aviso de educación
+  // /cursos/ lista los cursos del aula como Course. El aviso de educación
   // informal viaja en la descripción de cada curso para que no se pierda en
   // ningún resultado enriquecido.
   if (page.schemaType === 'CourseList') {
