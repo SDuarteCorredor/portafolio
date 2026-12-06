@@ -1,6 +1,7 @@
+import { Link } from 'react-router-dom'
 import { designWork } from '../data'
 import { Reveal } from './Reveal'
-import { trackOutbound } from '../seo/analytics'
+import { trackOutbound, trackCta } from '../seo/analytics'
 
 // "Más diseño": los proyectos que solo están en Behance. Va debajo de los
 // casos en /trabajo/. Es una galería: imagen grande, nombre y a dónde ir.
@@ -8,13 +9,15 @@ import { trackOutbound } from '../seo/analytics'
 
 function Tile({ p, big }) {
   const [main, ...rest] = p.images
+  // Los casos con página propia abren adentro; los de Behance, afuera.
+  const Wrap = p.to ? Link : 'a'
+  const wrapProps = p.to
+    ? { to: p.to, onClick: () => trackCta(`Galería ${p.title}`, 'trabajo_galeria') }
+    : { href: p.link, target: '_blank', rel: 'noopener', onClick: () => trackOutbound(p.link, `Behance ${p.title}`) }
   return (
-    <a
-      href={p.link}
-      target="_blank"
-      rel="noopener"
-      onClick={() => trackOutbound(p.link, `Behance ${p.title}`)}
-      className={`group relative block overflow-hidden rounded-[1.75rem] border border-line bg-surface`}
+    <Wrap
+      {...wrapProps}
+      className="group relative block overflow-hidden rounded-[1.75rem] border border-line bg-surface"
     >
       <div className={`relative overflow-hidden ${big ? 'aspect-[16/10]' : 'aspect-[4/5]'}`} style={{ background: p.accent }}>
         <img
@@ -46,16 +49,16 @@ function Tile({ p, big }) {
           <p className="mt-0.5 line-clamp-2 text-sm text-muted">{p.kind}</p>
         </div>
         <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.2em] text-muted transition-colors group-hover:text-santi">
-          Behance ↗
+          {big ? (p.to ? 'Ver el caso →' : 'Behance ↗') : p.to ? '→' : '↗'}
         </span>
       </div>
-    </a>
+    </Wrap>
   )
 }
 
 export function MoreDesign() {
-  // Patrón: grande, chica, chica, grande… para que la grilla respire.
-  const bigIdx = new Set([0, 3])
+  // Patrón: grande + chica, chica + grande, y así, para que la grilla respire.
+  const isBig = (i) => i % 4 === 0 || i % 4 === 3
   return (
     <section aria-labelledby="mas-diseno" className="mt-28">
       <Reveal>
@@ -67,13 +70,13 @@ export function MoreDesign() {
           Más diseño
         </h2>
         <p className="mt-4 max-w-xl text-muted">
-          Identidades, empaques, piezas y dibujo. Cada uno abre su galería completa en Behance.
+          Más casos, identidades, empaques, piezas y dibujo. Los casos abren aquí; el resto, su galería en Behance.
         </p>
       </Reveal>
       <div className="mt-10 grid gap-5 md:grid-cols-3">
         {designWork.map((p, i) => (
-          <Reveal key={p.title} className={bigIdx.has(i) ? 'md:col-span-2' : ''}>
-            <Tile p={p} big={bigIdx.has(i)} />
+          <Reveal key={p.title} className={isBig(i) ? 'md:col-span-2' : ''}>
+            <Tile p={p} big={isBig(i)} />
           </Reveal>
         ))}
       </div>

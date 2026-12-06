@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { work } from '../data'
+import { work, featuredSlugs } from '../data'
 import { Reveal } from './Reveal'
 import { trackCta } from '../seo/analytics'
 import { CaseCover } from './CaseCover'
@@ -109,7 +109,7 @@ export function Work() {
         </div>
       </Reveal>
 
-      <CaseStack items={work} />
+      <CaseStack items={featuredSlugs.map((slug) => work.find((w) => w.slug === slug)).filter(Boolean)} />
     </section>
   )
 }

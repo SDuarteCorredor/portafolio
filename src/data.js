@@ -290,8 +290,16 @@ export const developer = {
 
 // Proyectos de diseño que viven en Behance y no tienen página propia. Solo se
 // dice lo que se ve en las imágenes; el detalle está en cada galería.
+// Los casos que van arriba, en /trabajo/ y en la home, en este orden. El
+// resto de casos con página propia pasa a la galería.
+export const featuredSlugs = ['lumi', 'oasis', 'bimo-academy', 'aiiso-consulting', 'growthbro', 'blu-smartphones']
+
 const D = '/casos/diseno/'
 export const designWork = [
+  { title: 'Limonada Pink', kind: 'Brand book, tienda online y ads', accent: '#C80164', images: ['/casos/limonada/limonada-portada.webp'], to: '/trabajo/limonada-pink/' },
+  { title: 'Bio Laboratorios', kind: 'Marca, e-commerce y SEO/SEM · +278% en ventas', accent: '#00E08A', images: ['/img/casos/bio-laboratorios.webp'], to: '/trabajo/bio-laboratorios/' },
+  { title: 'Nona Gastro Bar', kind: 'Identidad y apertura · +120% en ventas', accent: '#FF2D55', images: ['/img/casos/nona-gastro-bar.webp'], to: '/trabajo/nona-gastro-bar/' },
+  { title: 'Asignar', kind: 'Campañas y funnels', accent: '#00D4FF', images: ['/img/casos/asignar.webp'], to: '/trabajo/asignar/' },
   { title: 'Miski', kind: 'Comida peruana · menú, pendones y volantes', accent: '#C8102E', images: [D + 'miski-1.webp', D + 'miski-2.webp', D + 'miski-3.webp'], link: 'https://www.behance.net/gallery/235644761/Miski' },
   { title: 'Roast & Radiance', kind: 'Café y panadería · empaque, vaso y sticker', accent: '#E0621B', images: [D + 'roast-and-radiance-1.webp', D + 'roast-and-radiance-2.webp', D + 'roast-and-radiance-3.webp'], link: 'https://www.behance.net/gallery/190991323/Roast-and-Radiance' },
   { title: 'TradeWorks', kind: 'Sitio web para un mayorista de productos de consumo', accent: '#7B2CBF', images: [D + 'tradeworks-1.webp'], link: 'https://www.behance.net/gallery/231444421/TradeWorks' },

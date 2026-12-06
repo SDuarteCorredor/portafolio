@@ -3,7 +3,7 @@ import { ContentPage } from '../components/page/ContentPage'
 import { childrenOf } from '../content/index.js'
 import { Reveal } from '../components/Reveal'
 import { trackCta } from '../seo/analytics'
-import { work } from '../data'
+import { work, featuredSlugs } from '../data'
 import { MoreDesign } from '../components/MoreDesign'
 import { CaseStack } from '../components/CaseStack'
 import { ResourceGrid } from '../components/ResourceCard'
@@ -110,7 +110,9 @@ export default function ClusterHub({ page }) {
   // el hub no puede contradecirla. Solo se muestran los que además tienen
   // página propia en el registro de contenido.
   const cases = isWork
-    ? work.filter((w) => children.some((c) => c.path === `/trabajo/${w.slug}/`))
+    ? featuredSlugs
+        .map((slug) => work.find((w) => w.slug === slug))
+        .filter((w) => w && children.some((c) => c.path === `/trabajo/${w.slug}/`))
     : []
 
   let afterHeader = null
