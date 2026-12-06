@@ -35,7 +35,7 @@ export function MobileCta({ page }) {
           animate={{ y: 0 }}
           exit={{ y: '110%' }}
           transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-bg/92 backdrop-blur-xl md:hidden"
+          className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-bg/95 backdrop-blur-xl md:hidden"
           style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
         >
           <div className="flex items-center gap-3 px-4 py-3">

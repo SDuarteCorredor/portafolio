@@ -1,9 +1,9 @@
 import { Breadcrumbs } from '../../page/Breadcrumbs'
-import { CaseCtas, Creature, Rise } from '../LandingKit'
+import { CaseCtas, Creature, LoopVideo, Rise } from '../LandingKit'
 
 // Landing del caso Lumi, con la marca de la app: noche ciruela, el degradé
 // naranja → rosa de la criatura, Bricolage Grotesque para titular y Geist para
-// leer. Las pantallas se cuentan en HTML, como las muestra la propia app.
+// leer. Las pantallas y los videos son de la app real, con datos de ejemplo.
 const C = {
   noche: '#110E14',
   ciruela: '#2A1824',
@@ -27,30 +27,30 @@ function Eyebrow({ children }) {
   )
 }
 
-/** Tarjeta de vidrio oscuro, como los paneles de la app. */
-function Glass({ children, className = '' }) {
+/** Teléfono con una pantalla real de la app: imagen fija o grabación en bucle. */
+function Phone({ src, video, alt, className = '' }) {
   return (
-    <div
-      className={`rounded-3xl border p-6 backdrop-blur md:p-7 ${className}`}
-      style={{ background: 'rgba(255,240,225,.05)', borderColor: 'rgba(255,240,225,.1)' }}
-    >
-      {children}
+    <div className={`rounded-[2.6rem] bg-[#050406] p-2 shadow-[0_40px_90px_-30px_rgba(0,0,0,.8)] ring-1 ring-[#4B4148] ${className}`}>
+      <div className="relative overflow-hidden rounded-[2.15rem] bg-[#16131A] pt-[11%]">
+        <span aria-hidden className="absolute left-1/2 top-[1.2%] z-10 h-[2.6%] w-[28%] -translate-x-1/2 rounded-full bg-black" />
+        {video ? (
+          <LoopVideo src={BASE + video} poster={BASE + src} label={alt} className="block aspect-[720/1558] w-full" />
+        ) : (
+          <img src={BASE + src} alt={alt} loading="lazy" width="720" height="1558" className="block w-full" />
+        )}
+      </div>
     </div>
   )
 }
+
+const h2 = 'mt-5 text-balance text-[clamp(1.65rem,2.8vw,2.6rem)] font-extrabold leading-[1.04] tracking-[-0.03em]'
+const texto = 'mt-6 max-w-md text-pretty text-lg leading-relaxed opacity-80'
 
 const STATES = [
   { src: 'lumi-escuchando.webp', name: 'Escuchando' },
   { src: 'lumi-acompanando.webp', name: 'Acompañando' },
   { src: 'lumi-alegria.webp', name: 'Alegría' },
   { src: 'lumi-calma.webp', name: 'Calma' },
-]
-
-const STACK = [
-  ['Interfaz', 'React 19'],
-  ['Conversación', 'Claude'],
-  ['Datos y sesión', 'Supabase'],
-  ['Publicación', 'Vercel'],
 ]
 
 export default function LumiLanding({ page }) {
@@ -77,8 +77,8 @@ export default function LumiLanding({ page }) {
               {page.h1}
             </h1>
             <p className="mt-7 max-w-xl text-pretty text-lg leading-relaxed opacity-80">
-              Una app de bienestar emocional con IA: habla cuando la necesitas, detecta señales de riesgo y te da una
-              razón para volver al día siguiente.
+              Conversas con una criatura que te escucha, registras cómo te sientes y te cuidas con misiones cortas. Hice
+              la idea, el diseño, el desarrollo y la publicación.
             </p>
             <CaseCtas meta={page.caseMeta} label="Cuéntame tu idea" source="lumi_hero" solid={{ ...grad, color: '#1A0F14' }} line="rgba(255,240,225,.3)" className="mt-8" />
           </div>
@@ -94,79 +94,44 @@ export default function LumiLanding({ page }) {
         </div>
       </section>
 
-      {/* 2 · Las tres piezas del MVP, cada una mostrada como se ve en la app */}
-      <section className="px-6 py-24 md:px-12 md:py-32">
-        <Rise>
-          <Eyebrow>Lo que entró en el MVP</Eyebrow>
-          <h2 style={display} className="mt-5 max-w-3xl text-[clamp(1.65rem,2.8vw,2.6rem)] font-extrabold leading-[1] tracking-[-0.03em]">
-            Tres piezas. <span style={gradText}>Nada más.</span>
-          </h2>
-        </Rise>
-
-        <div className="mt-14 grid gap-5 lg:grid-cols-3">
-          <Rise>
-            <Glass className="h-full">
-              <p className="font-mono text-xs opacity-60">01 · Chat en tiempo real</p>
-              <div className="mt-6 space-y-3 text-sm">
-                <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md px-4 py-2.5" style={{ ...grad, color: '#1A0F14' }}>
-                  Hoy no paro de pensar en la entrevista de mañana.
-                </p>
-                <p className="w-fit max-w-[90%] rounded-2xl rounded-bl-md px-4 py-2.5" style={{ background: 'rgba(255,240,225,.08)' }}>
-                  Tiene sentido que te ocupe la cabeza. ¿Qué es lo que más te preocupa
-                  <span className="ml-0.5 inline-block h-4 w-1.5 translate-y-0.5 animate-pulse" style={{ background: C.arena }} />
-                </p>
-              </div>
-              <p className="mt-6 text-sm leading-relaxed opacity-70">La respuesta aparece mientras se escribe, no como un bloque al final.</p>
-            </Glass>
-          </Rise>
-
-          <Rise y={90}>
-            <Glass className="h-full">
-              <p className="font-mono text-xs opacity-60">02 · Detección de crisis</p>
-              <div className="mt-6 rounded-2xl border p-4 text-sm" style={{ borderColor: 'rgba(240,86,122,.45)', background: 'rgba(240,86,122,.08)' }}>
-                <p className="font-semibold" style={{ color: '#FFB3C4' }}>Señal de riesgo detectada</p>
-                <p className="mt-2 leading-relaxed opacity-85">La conversación sale del chat en vez de seguir corriendo.</p>
-              </div>
-              <p className="mt-6 text-sm leading-relaxed opacity-70">
-                La regla se decidió antes de escribir código: frente a una señal de riesgo, el modelo no improvisa.
+      {/* 2 · El registro: cómo llega la persona */}
+      <section className="px-6 py-20 md:px-12 md:py-28">
+        <div className="grid items-center gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <Rise>
+              <Eyebrow>El registro</Eyebrow>
+              <h2 style={display} className={h2}>Primero, cómo llegas.</h2>
+              <p className={texto}>
+                Antes de conversar, Lumi hace cinco preguntas cortas: qué sientes, qué tan fuerte es, con qué se
+                relaciona, cómo has dormido y, si quieres, qué más pasa.
               </p>
-            </Glass>
-          </Rise>
-
-          <Rise y={120}>
-            <Glass className="h-full">
-              <p className="font-mono text-xs opacity-60">03 · Journey gamificado</p>
-              <div className="mt-6 space-y-3">
-                <div className="flex items-center justify-between rounded-2xl px-4 py-3 text-sm" style={{ background: 'rgba(255,240,225,.08)' }}>
-                  <span>Racha</span>
-                  <span style={display} className="text-lg font-extrabold">6 días</span>
-                </div>
-                <div className="rounded-2xl px-4 py-3 text-sm" style={{ background: 'rgba(255,240,225,.08)' }}>
-                  <div className="flex justify-between">
-                    <span>Meta del día</span>
-                    <span>2/3</span>
-                  </div>
-                  <div className="mt-2.5 h-1.5 overflow-hidden rounded-full" style={{ background: 'rgba(255,240,225,.12)' }}>
-                    <div className="h-full w-2/3 rounded-full" style={grad} />
-                  </div>
-                </div>
-              </div>
-              <p className="mt-6 text-sm leading-relaxed opacity-70">Sin una razón para volver, un chat de bienestar se usa una vez.</p>
-            </Glass>
-          </Rise>
+              <p className={texto}>Con los días, esos registros te muestran cómo va tu semana.</p>
+            </Rise>
+          </div>
+          <div className="flex items-start justify-center gap-4 md:gap-8 lg:col-span-7">
+            <Phone src="lumi-registro-poster.webp" video="lumi-registro.mp4" alt="Grabación del registro emocional de Lumi: la persona elige una emoción y responde preguntas cortas." className="w-[48%] max-w-[290px]" />
+            <Phone src="lumi-pantalla-semana.webp" alt="Pantalla Tu bienestar: la racha, los colores de la semana y el botón para registrar cómo te sientes." className="mt-12 w-[48%] max-w-[290px] md:mt-20" />
+          </div>
         </div>
-        <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.2em] opacity-50">Pantallas de ejemplo, redibujadas en HTML</p>
       </section>
 
-      {/* 3 · La decisión que más pesó */}
-      <section className="px-6 py-28 md:px-12 md:py-40">
-        <Rise className="mx-auto max-w-5xl text-center">
-          <Eyebrow>La decisión más difícil</Eyebrow>
-          <p style={display} className="mt-8 text-balance text-[clamp(1.7rem,3.2vw,3rem)] font-extrabold leading-[1.05] tracking-[-0.03em]">
-            No fue técnica. Fue qué hace la app cuando aparece una señal de riesgo:{' '}
-            <span style={gradText}>sacar la conversación del chat, no resolverla adentro.</span>
-          </p>
-        </Rise>
+      {/* 3 · La conversación */}
+      <section className="px-6 py-20 md:px-12 md:py-28" style={{ background: `radial-gradient(60% 80% at 28% 50%, rgba(240,86,122,.28) 0%, transparent 70%), ${C.ciruela}` }}>
+        <div className="grid items-center gap-14 lg:grid-cols-12">
+          <div className="order-last flex justify-center lg:order-first lg:col-span-6">
+            <Phone src="lumi-pantalla-chat.webp" alt="Chat de Lumi: propone un ejercicio corto de respiración y después pregunta por la presentación que preocupa a la persona." className="w-[72%] max-w-[330px]" />
+          </div>
+          <Rise className="lg:col-span-5">
+            <Eyebrow>La conversación</Eyebrow>
+            <h2 style={display} className={h2}>
+              Que se sienta como hablar, <span style={gradText}>no como llenar un formulario.</span>
+            </h2>
+            <p className={texto}>
+              Puedes escribir o hablar en voz alta, y la respuesta aparece mientras se escribe. El resto de la pantalla
+              es discreto: lo importante es lo que se está diciendo.
+            </p>
+          </Rise>
+        </div>
       </section>
 
       {/* 4 · La criatura y sus estados */}
@@ -175,7 +140,7 @@ export default function LumiLanding({ page }) {
           <Rise className="lg:col-span-4">
             <Eyebrow>La criatura</Eyebrow>
             <h2 style={display} className="mt-5 text-[clamp(1.65rem,2.8vw,2.6rem)] font-extrabold leading-[1.02] tracking-[-0.03em]">
-              Una cara que acompaña el tono de la conversación.
+              Una cara que dice mucho con pocas palabras.
             </h2>
           </Rise>
           <div className="grid grid-cols-2 gap-6 sm:grid-cols-4 lg:col-span-8">
@@ -191,32 +156,60 @@ export default function LumiLanding({ page }) {
         </div>
       </section>
 
-      {/* 5 · El stack, capa por capa */}
-      <section className="px-6 py-24 md:px-12 md:py-32">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <Rise className="lg:col-span-5">
-            <Eyebrow>Cómo está hecha</Eyebrow>
-            <h2 style={display} className="mt-5 text-[clamp(1.65rem,2.8vw,2.6rem)] font-extrabold leading-[1.02] tracking-[-0.03em]">
-              La menor cantidad de piezas entre la idea y algo publicado.
-            </h2>
-          </Rise>
-          <ol className="space-y-3 lg:col-span-7">
-            {STACK.map(([layer, tool], i) => (
-              <Rise key={layer} y={30 + i * 15}>
-                <li
-                  className="flex items-center justify-between rounded-2xl border px-6 py-5"
-                  style={{ borderColor: 'rgba(255,240,225,.1)', background: 'rgba(255,240,225,.04)', marginLeft: `${i * 4}%` }}
-                >
-                  <span className="font-mono text-xs uppercase tracking-[0.18em] opacity-60">{layer}</span>
-                  <span style={display} className="text-2xl font-extrabold md:text-3xl">{tool}</span>
-                </li>
-              </Rise>
-            ))}
-          </ol>
+      {/* 5 · La travesía */}
+      <section className="px-6 py-20 md:px-12 md:py-28">
+        <div className="grid items-center gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <Rise>
+              <Eyebrow>La travesía</Eyebrow>
+              <h2 style={display} className={h2}>Sesenta paradas para cuidarse de a poco.</h2>
+              <p className={texto}>
+                Son misiones cortas repartidas en seis temas. Cada parada enciende una estrella y, al completar un tema,
+                las estrellas forman una constelación.
+              </p>
+            </Rise>
+          </div>
+          <div className="flex items-start justify-center gap-4 md:gap-8 lg:col-span-7">
+            <Phone src="lumi-travesia-poster.webp" video="lumi-travesia.mp4" alt="Grabación del mapa de la travesía: un camino de paradas sobre un cielo nocturno." className="w-[48%] max-w-[290px]" />
+            <Phone src="lumi-pantalla-constelaciones.webp" alt="Pantalla Tu constelación interior: El Espejo completa, con diez estrellas unidas, y El Río en camino." className="mt-12 w-[48%] max-w-[290px] md:mt-20" />
+          </div>
         </div>
       </section>
 
-      {/* 6 · Cierre */}
+      {/* 6 · La decisión que más pesó */}
+      <section className="px-6 py-20 md:px-12 md:py-28" style={{ background: 'rgba(255,240,225,.04)' }}>
+        <div className="grid items-center gap-14 lg:grid-cols-12">
+          <div className="order-last flex justify-center lg:order-first lg:col-span-5">
+            <Phone src="lumi-pantalla-ayuda.webp" alt="Pantalla de ayuda de Lumi con el mensaje «No estás solo» y botones para llamar a líneas de atención en Colombia." className="w-[72%] max-w-[310px]" />
+          </div>
+          <Rise className="lg:col-span-7">
+            <Eyebrow>La decisión más difícil</Eyebrow>
+            <h2 style={display} className={h2}>
+              Ante una señal de riesgo, Lumi deja de conversar <span style={gradText}>y muestra a quién llamar.</span>
+            </h2>
+            <p className={texto}>
+              La detección funciona con reglas fijas, no con IA generativa, y lleva a líneas de ayuda en Colombia. Lumi
+              acompaña; no reemplaza la atención profesional.
+            </p>
+          </Rise>
+        </div>
+      </section>
+
+      {/* 7 · Los personajes */}
+      <section className="overflow-hidden px-6 pt-20 md:px-12 md:pt-28" style={{ background: C.crema, color: C.ciruela }}>
+        <div className="grid items-center gap-10 lg:grid-cols-12">
+          <Rise className="lg:col-span-5 lg:pb-28">
+            <h2 style={display} className={h2}>Llama y Luna, para que elijas quién eres en la app.</h2>
+            <p className={texto}>Cada persona escoge el personaje que la representa y la acompaña en la travesía.</p>
+          </Rise>
+          <div className="flex items-end justify-center gap-6 md:gap-14 lg:col-span-7">
+            <img src={BASE + 'lumi-personaje-llama.webp'} alt="Llama: personaje con cabeza de fuego, saco tejido crema y bufanda roja." loading="lazy" width="600" height="1200" className="w-[42%] max-w-[270px]" />
+            <img src={BASE + 'lumi-personaje-luna.webp'} alt="Luna: personaje con cabeza de luna y gorro tejido oscuro." loading="lazy" width="600" height="1200" className="w-[42%] max-w-[270px]" />
+          </div>
+        </div>
+      </section>
+
+      {/* 8 · Cierre */}
       <section className="px-6 py-28 text-center md:px-12 md:py-36">
         <Creature
           src={BASE + 'lumi-alegria.webp'}
@@ -224,7 +217,7 @@ export default function LumiLanding({ page }) {
           className="mx-auto w-32 md:w-40"
         />
         <p style={display} className="mx-auto mt-8 max-w-3xl text-balance text-[clamp(1.65rem,2.8vw,2.6rem)] font-extrabold leading-tight tracking-[-0.03em]">
-          ¿Tienes una idea de producto con IA que no se puede quedar en Figma?
+          ¿Tienes una idea y quieres verla funcionando?
         </p>
         <CaseCtas meta={page.caseMeta} label="Cuéntame tu idea" source="lumi_landing" solid={{ ...grad, color: '#1A0F14' }} line="rgba(255,240,225,.3)" className="mt-10 justify-center" />
       </section>
