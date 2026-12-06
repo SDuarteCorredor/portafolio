@@ -190,14 +190,17 @@ export function ContentPage({ page, children, afterHeader, projectsFirst = false
       {!withLanding && (
       <header className={hasArt ? 'grid gap-x-12 gap-y-10 lg:grid-cols-12' : ''}>
         <div className={hasArt ? 'lg:col-span-7' : ''}>
-          <div className="flex flex-wrap items-start justify-between gap-x-8 gap-y-5">
+          <div className={`flex flex-wrap justify-between gap-x-8 gap-y-5 ${projectsFirst ? 'items-center' : 'items-start'}`}>
             <div className="min-w-0 flex-1">
               <p className="eyebrow">{page.navLabel}</p>
 
               {/* Punto 5: este es el único H1 de la página. Punto 8: dice algo
                   distinto del metaTitle, no lo repite. */}
+              {/* En /trabajo/ el titular no se muestra: los proyectos van
+                  primero. Sigue en el HTML (sr-only) como único H1. */}
               <h1
                 className={
+                  projectsFirst ? 'sr-only' :
                   'mt-5 max-w-[20ch] text-balance font-grotesk font-extrabold leading-[0.98] tracking-[-0.035em] text-fg ' +
                   // A siete columnas, el tamaño display se come el ancho y parte
                   // el titular en demasiadas líneas.
@@ -209,7 +212,7 @@ export function ContentPage({ page, children, afterHeader, projectsFirst = false
             </div>
 
             {/* Punto 6 */}
-            <ShareButton page={page} className="mt-2 shrink-0" />
+            <ShareButton page={page} className={projectsFirst ? 'shrink-0' : 'mt-2 shrink-0'} />
           </div>
 
           {!projectsFirst && <ProseP>{page.lead}</ProseP>}
