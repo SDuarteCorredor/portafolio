@@ -928,7 +928,7 @@ export const servicios = [
     parent: '/servicios/',
     navLabel: 'Producto con IA',
 
-    metaTitle: 'Producto digital con IA | Del concepto al deploy',
+    metaTitle: 'Producto digital con IA | De la idea a la publicación',
     metaDescription:
       'Construyo productos digitales con IA: React, Supabase y Claude, en producción. Lumi es la prueba y se puede abrir hoy. Cuéntame tu idea y la aterrizamos.',
     h1: 'De la idea a algo que la gente puede abrir y usar hoy',
@@ -947,14 +947,14 @@ export const servicios = [
 
     tldr: [
       'La diferencia entre una idea y un producto es que el producto se abre en el navegador. Lo demás es un documento.',
-      'Lumi es la prueba: app de bienestar emocional con chat de IA en tiempo real, detección de crisis y journey gamificado, en React 19, Supabase y Claude.',
+      'Lumi es la prueba: una app de bienestar emocional con IA para conversar, registrar emociones y avanzar por misiones cortas. Está hecha con React, Supabase y Claude.',
       'Trabajo por recorte: definimos la única cosa que la versión uno tiene que hacer bien y todo lo demás se anota para después.',
       'La IA rinde en conversación guiada y clasificación. En "un agente que hace todo solo" casi siempre es humo: sin procesos definidos, automatizas el desorden.',
       'El código, el repositorio y las cuentas quedan a tu nombre desde el primer commit.',
     ],
 
     lead:
-      'Vengo del marketing, no de la ingeniería, y eso define cómo construyo: empiezo por a quién le sirve y cómo se va a medir, no por la arquitectura. Lumi salió de una idea a una app desplegada, con chat de IA en tiempo real, detección de crisis y un journey gamificado, construida en React 19 sobre Supabase con Claude. La construí yo, de punta a punta. Eso es lo que ofrezco: llevar una idea a algo que se pueda usar, no a un documento de sesenta páginas.',
+      'Vengo del marketing, no de la ingeniería, y eso define cómo construyo: empiezo por a quién le sirve y cómo se va a medir, no por la arquitectura. Lumi empezó como una idea y hoy es una app en línea: conversas con ella, registras cómo te sientes y avanzas por misiones cortas. Hice la idea, el diseño, el desarrollo y la publicación. Eso es lo que ofrezco: llevar una idea a algo que se pueda usar, no a un documento de sesenta páginas.',
     ctaInline: { label: 'Cuéntame la idea y te digo si es viable', href: 'whatsapp' },
 
     sections: [
@@ -1003,18 +1003,18 @@ export const servicios = [
       {
         h2: 'Lumi: el ejemplo que puedes abrir',
         body: [
-          'Lumi es un producto propio, no un encargo, y por eso puedo mostrarlo completo. Es una app de bienestar emocional donde la conversación con IA ocurre en tiempo real, con detección de señales de crisis y un journey gamificado para sostener el hábito, que es el problema real de esta categoría.',
-          'Lo importante para este servicio no es la app en sí, sino que existe: está desplegada, se abre en el navegador y se puede usar. Un portafolio de producto donde todo son mockups no prueba que sepas terminar algo.',
+          'Lumi es un producto propio, no un encargo, y por eso puedo mostrarlo completo. Es una app de bienestar emocional con IA, hecha en Colombia: se puede conversar por escrito o en voz alta, registrar emociones y avanzar por 60 misiones cortas.',
+          'Lo importante para este servicio no es la app en sí, sino que existe: está en línea, se abre en el navegador y se puede usar. Un portafolio de producto donde todo son mockups no prueba que sepas terminar algo.',
         ],
         list: {
           variant: 'check',
           title: 'Qué hay dentro',
           items: [
-            'Chat con IA en tiempo real, no un formulario que responde en diferido.',
-            'Detección de señales de crisis, con una ruta distinta cuando la conversación lo requiere.',
-            'Journey gamificado, porque en bienestar el reto no es la primera sesión sino la décima.',
+            'Conversación con IA, por escrito o en voz alta.',
+            'Ante una señal de riesgo, la app deja de conversar y muestra líneas de ayuda en Colombia.',
+            '60 misiones cortas y una racha, porque en bienestar el reto no es la primera sesión sino la décima.',
             'React 19 en el front y Supabase como base de datos, autenticación y capa de tiempo real.',
-            'Desplegada y accesible en la web: no es un prototipo clickeable en Figma.',
+            'Publicada en la web: no es un prototipo de Figma.',
           ],
         },
         subsections: [
@@ -1089,7 +1089,7 @@ export const servicios = [
 
     image: {
       src: '/og/producto-digital-con-ia-lumi.png',
-      alt: 'Pantalla de la app Lumi con el chat de IA en tiempo real y el journey de seguimiento, construida en React y Supabase',
+      alt: 'Tarjeta del servicio de producto con IA: De la idea a algo que la gente puede abrir y usar hoy',
       width: 1200,
       height: 630,
     },
