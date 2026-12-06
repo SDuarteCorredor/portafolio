@@ -4,7 +4,7 @@ import { Reveal } from './Reveal'
 import { trackCta } from '../seo/analytics'
 import { CaseCover } from './CaseCover'
 import { caseUrl, accentVars } from './CaseCard'
-import { CaseGrid } from './CaseGrid'
+import { CaseStack } from './CaseStack'
 import { SplitText } from './motion/SplitText'
 import { ScrollCard } from './motion/ScrollCard'
 
@@ -109,15 +109,7 @@ export function Work() {
         </div>
       </Reveal>
 
-      <div className="space-y-4">
-        {featured.map((w) => (
-          <ScrollCard key={w.title} lift={90}>
-            <Featured w={w} i={work.indexOf(w)} />
-          </ScrollCard>
-        ))}
-
-        <CaseGrid items={rest} />
-      </div>
+      <CaseStack items={work} />
     </section>
   )
 }
