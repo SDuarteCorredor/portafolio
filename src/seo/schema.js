@@ -84,7 +84,7 @@ export function personSchema(services = []) {
     name: SITE_NAME,
     alternateName: 'Santiago Duarte',
     url: `${SITE_URL}/`,
-    image: absUrl('/img/ivan-santiago-duarte-especialista-marketing-digital-bogota.png').replace(/\/$/, ''),
+    image: absUrl('/img/ivan-santiago-duarte-retrato-fondo-azul.jpg').replace(/\/$/, ''),
     jobTitle: 'Especialista en Marketing Digital',
     email: BUSINESS.email,
     telephone: BUSINESS.telephone,

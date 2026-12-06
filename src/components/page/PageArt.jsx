@@ -343,15 +343,15 @@ function PortraitHeroArt({ facts }) {
   return (
     <Panel className="aspect-[4/3] sm:aspect-[16/10] lg:aspect-[4/5]">
       <picture>
-        <source srcSet="/img/ivan-santiago-duarte-retrato-profesional.avif" type="image/avif" />
-        <source srcSet="/img/ivan-santiago-duarte-retrato-profesional.webp" type="image/webp" />
+        <source srcSet="/img/ivan-santiago-duarte-estudio-fotografico.avif" type="image/avif" />
+        <source srcSet="/img/ivan-santiago-duarte-estudio-fotografico.webp" type="image/webp" />
         <img
-          src="/img/ivan-santiago-duarte-retrato-profesional.png"
-          alt="Retrato profesional de Iván Santiago Duarte"
+          src="/img/ivan-santiago-duarte-estudio-fotografico.jpg"
+          alt="Iván Santiago Duarte sentado en un banco alto, de saco negro, en un estudio de fotografía"
           width="1200"
           height="1500"
           decoding="async"
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover object-[50%_20%]"
         />
       </picture>
 
