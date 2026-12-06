@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { trackCta } from '../seo/analytics'
 import { CaseCover } from './CaseCover'
-import { Tilt } from './motion/Tilt'
 
 // La tarjeta de caso vivía dentro de Work.jsx, así que solo existía en la home.
 // El hub /trabajo/ — la página que un reclutador abre cuando quiere ver el
@@ -77,7 +76,7 @@ export function CaseCard({ w, source = 'work_card', wide = null }) {
   const v = WIDE[wide] || { body: '', cover: '', text: '', lead: '' }
 
   return (
-    <Tilt max={6} className="h-full rounded-2xl" color={w.accent}>
+    <div className="h-full rounded-2xl">
       <Link
         to={caseUrl(w)}
         onClick={() => trackCta(w.title, source)}
@@ -87,7 +86,7 @@ export function CaseCard({ w, source = 'work_card', wide = null }) {
           v.body
         }
       >
-        <div className={v.cover} style={{ transform: 'translateZ(30px)' }}>
+        <div className={v.cover}>
           <CaseCover w={w} ratio="aspect-[16/10]" />
         </div>
 
@@ -121,6 +120,6 @@ export function CaseCard({ w, source = 'work_card', wide = null }) {
           </div>
         </div>
       </Link>
-    </Tilt>
+    </div>
   )
 }

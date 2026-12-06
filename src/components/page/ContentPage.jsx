@@ -35,29 +35,37 @@ function Subsection({ sub }) {
 }
 
 function Section({ section, index }) {
+  // Dos columnas desde escritorio: el H2 grande se queda fijo a la izquierda
+  // mientras el texto corre a la derecha. En móvil vuelve a una sola columna.
   return (
     <Reveal>
-      <section className="mt-16 border-t border-line pt-12 first:mt-14">
-        <div className="mb-5 flex items-center gap-3">
-          <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-santi">
-            {String(index + 1).padStart(2, '0')}
-          </span>
-          <span className="h-px w-10 bg-line" />
+      <section className="mt-16 border-t border-line pt-12 first:mt-14 lg:grid lg:grid-cols-12 lg:gap-14">
+        <div className="lg:col-span-5">
+          <div className="lg:sticky lg:top-28">
+            <div className="mb-5 flex items-center gap-3">
+              <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-santi">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <span className="h-px w-10 bg-line" />
+            </div>
+
+            <h2 className="max-w-[16ch] text-balance font-grotesk text-[clamp(1.9rem,3.3vw,3.1rem)] font-bold leading-[1.06] tracking-[-0.025em] text-fg">
+              {section.h2}
+            </h2>
+          </div>
         </div>
 
-        <h2 className="max-w-[24ch] text-balance font-grotesk text-big font-bold leading-[1.06] tracking-[-0.02em] text-fg">
-          {section.h2}
-        </h2>
+        <div className="mt-2 lg:col-span-7 lg:mt-0">
+          {section.body?.map((p, i) => <ProseP key={i}>{p}</ProseP>)}
+          <ProseList list={section.list} />
+          <ProseTable table={section.table} />
 
-        {section.body?.map((p, i) => <ProseP key={i}>{p}</ProseP>)}
-        <ProseList list={section.list} />
-        <ProseTable table={section.table} />
+          {section.subsections?.map((sub) => <Subsection key={sub.h3} sub={sub} />)}
 
-        {section.subsections?.map((sub) => <Subsection key={sub.h3} sub={sub} />)}
-
-        {section.custom === 'developer' && <DeveloperShowcase />}
-        {section.custom === 'aula-cursos' && <AulaCourses campaign="pagina-aprende" />}
-        {section.custom === 'aula-formas' && <AulaModes campaign="pagina-aprende" />}
+          {section.custom === 'developer' && <DeveloperShowcase />}
+          {section.custom === 'aula-cursos' && <AulaCourses campaign="pagina-aprende" />}
+          {section.custom === 'aula-formas' && <AulaModes campaign="pagina-aprende" />}
+        </div>
       </section>
     </Reveal>
   )

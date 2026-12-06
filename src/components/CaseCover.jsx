@@ -62,7 +62,7 @@ export function CaseCover({ w, className = '', ratio = 'aspect-[16/10]' }) {
     return (
       <div className={base}>
         <video
-          className={`h-full w-full ${fit} transition-transform duration-700 group-hover:scale-[1.03]`}
+          className={`h-full w-full ${fit}`}
           src={w.video}
           poster={w.poster || w.cover}
           autoPlay
@@ -95,7 +95,7 @@ export function CaseCover({ w, className = '', ratio = 'aspect-[16/10]' }) {
             alt={w.coverAlt || `${w.title} — ${w.kind}`}
             loading="lazy"
             decoding="async"
-            className={`h-full w-full ${fit} transition-transform duration-700 group-hover:scale-[1.03]`}
+            className={`h-full w-full ${fit}`}
             onError={() => setFailed(true)}
           />
         </picture>
@@ -106,7 +106,7 @@ export function CaseCover({ w, className = '', ratio = 'aspect-[16/10]' }) {
 
   return (
     <div className={base}>
-      <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.04]">
+      <div className="absolute inset-0">
         <CaseArt
           slug={w.slug || w.title}
           accent={w.accent}

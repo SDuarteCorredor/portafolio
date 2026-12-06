@@ -83,7 +83,7 @@ export function Hero({ h1, lead, eyebrow }) {
     <section
       id="top"
       ref={ref}
-      className="relative isolate flex min-h-[100svh] flex-col items-center justify-center overflow-hidden bg-bg px-6 pb-32 pt-24 text-center"
+      className="relative isolate flex min-h-[100svh] flex-col items-center justify-center overflow-hidden bg-bg px-6 pb-20 pt-24 text-center md:pb-24 md:pt-28"
     >
       {/* `isolate` en la sección no es decorativo: sin él la sección no crea
           contexto de apilamiento, y las capas con z negativo se pintan DETRÁS
@@ -113,7 +113,7 @@ export function Hero({ h1, lead, eyebrow }) {
         style={{ opacity, scale }}
         className="relative z-0 flex max-w-6xl flex-col items-center"
       >
-        <motion.p {...fade(0.1)} className="eyebrow mb-7">
+        <motion.p {...fade(0.1)} className="eyebrow mb-5 md:mb-6">
           {eyebrow || 'Marketing Digital · Diseño UI/UX'}
         </motion.p>
 
@@ -127,12 +127,12 @@ export function Hero({ h1, lead, eyebrow }) {
           inView={false}
           delay={0.2}
           stagger={0.022}
-          className="max-w-[16ch] text-balance font-grotesk text-[clamp(1.75rem,6.5vw,5.5rem)] font-extrabold leading-[0.95] tracking-[-0.03em] text-fg"
+          className="max-w-[16ch] text-balance font-grotesk text-[clamp(1.75rem,min(6.5vw,10.5svh),5.5rem)] font-extrabold leading-[0.95] tracking-[-0.03em] text-fg"
         />
 
         <motion.p
           {...fade(0.8)}
-          className="mt-8 max-w-xl text-balance text-lg text-muted md:text-xl"
+          className="mt-6 max-w-xl text-balance text-lg text-muted md:mt-7 md:text-xl"
         >
           {lead || (
             <>
@@ -143,7 +143,7 @@ export function Hero({ h1, lead, eyebrow }) {
           )}
         </motion.p>
 
-        <motion.div {...fade(0.95)} className="mt-10 flex flex-wrap items-center justify-center gap-4">
+        <motion.div {...fade(0.95)} className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <HoverButton
             href={profile.whatsappLink}
             target="_blank"

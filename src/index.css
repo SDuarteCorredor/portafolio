@@ -9,7 +9,7 @@
     --c-bg: 247 246 242;       /* #F7F6F2 blanco cálido editorial */
     --c-surface: 255 255 255;  /* #FFFFFF paneles */
     --c-fg: 6 7 13;            /* #06070D tinta */
-    --c-muted: 90 92 105;      /* gris secundario */
+    --c-muted: 72 74 88;       /* gris secundario, más contraste */
     --c-line: rgba(6, 7, 13, 0.12);
     --c-faint: rgba(6, 7, 13, 0.035);
     --c-grid: rgba(6, 7, 13, 0.06);   /* rejilla del hero */
@@ -50,6 +50,7 @@
 
   html {
     scroll-behavior: smooth;
+    font-size: 106.25%; /* 17px: el sitio leía chico */
   }
 
   body {
@@ -98,6 +99,14 @@
   .btn-blue:hover {
     @apply -translate-y-0.5;
     box-shadow: 0 14px 40px -8px rgba(27,60,255,0.7);
+  }
+
+  /* Enlaces del pie: al pasar el mouse, el texto se desliza y se pinta en azul */
+  .footer-link {
+    @apply inline-block text-[0.95rem] text-muted transition-all duration-300 ease-out;
+  }
+  .footer-link:hover {
+    @apply translate-x-1.5 text-santi;
   }
 
   .btn-ghost {
@@ -178,3 +187,40 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 }
+
+/* ── Interruptor de tema (plantilla de Gilberto) ──────────────────────────
+   Base = oscuro. El claro es `html:not(.dark)`. */
+.tema{--w:6.25rem;--g:2.75rem;position:relative;flex:none;width:var(--w);height:44px;
+  -webkit-tap-highlight-color:transparent}
+.tema:before{content:"";position:absolute;left:0;right:0;top:calc(50% - 1.125rem);height:2.25rem;border-radius:999px;
+  background:#1c1c20;box-shadow:inset 0 1px 2px #0009,inset 0 -1px #ffffff0f}
+html:not(.dark) .tema:before{background:#dcdad4;box-shadow:inset 0 1px 2px #00000024,inset 0 -1px #fffc}
+.tema-l{position:absolute;top:calc(50% - 1.125rem);height:2.25rem;display:flex;align-items:center;
+  font-size:.6875rem;font-weight:500;letter-spacing:.01em;color:#ffffff80;
+  transition:opacity .35s cubic-bezier(.32,.72,0,1),transform .55s cubic-bezier(.32,.72,0,1)}
+.tema-l--o{left:.6rem}
+.tema-l--c{right:.85rem;opacity:0;transform:translate(-.5rem);color:#0000008c}
+html:not(.dark) .tema-l--o{opacity:0;transform:translate(.5rem)}
+html:not(.dark) .tema-l--c{opacity:1;transform:none}
+.tema-g{position:absolute;top:calc(50% - 1.375rem);left:0;width:var(--g);height:2.75rem;
+  transform:translate(calc(var(--w) - var(--g) + .25rem));
+  transition:transform .62s cubic-bezier(.32,.72,0,1)}
+html:not(.dark) .tema-g{transform:translate(-.25rem)}
+.tema-v{position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(120% 80% at 30% 18%,rgb(255 255 255/.32),transparent 55%),#ffffff0a;
+  box-shadow:inset 0 0 0 1px #ffffff57,inset 0 1px 1px #ffffff8c,0 6px 14px #00000052}
+.tema-v:before{content:"";position:absolute;inset:.4rem;border-radius:50%;background:#0d0d10;
+  box-shadow:inset 0 1px 1px #ffffff1f}
+html:not(.dark) .tema-v{background:radial-gradient(120% 80% at 30% 18%,rgb(255 255 255/.75),transparent 55%),#ffffff0a;
+  box-shadow:inset 0 0 0 1px #ffffffb3,inset 0 1px 1px #fff,0 6px 14px #0000002e}
+html:not(.dark) .tema-v:before{background:#b9b8b3}
+.tema.mov .tema-v{animation:gota .62s cubic-bezier(.32,.72,0,1)}
+@keyframes gota{0%{transform:none}40%{transform:scale(1.12,.9)}100%{transform:none}}
+.tema-i{position:absolute;inset:0;margin:auto;width:1.125rem;height:1.125rem;color:#fff;
+  transition:opacity .4s cubic-bezier(.32,.72,0,1),transform .62s cubic-bezier(.32,.72,0,1)}
+.tema-sol{opacity:0;transform:rotate(-90deg) scale(.5)}
+html:not(.dark) .tema-sol{opacity:1;transform:none}
+html:not(.dark) .tema-luna{opacity:0;transform:rotate(90deg) scale(.5)}
+.tema:active .tema-v{transform:scale(.94);transition:transform .1s}
+.tema:focus-visible{outline:2px solid #1B3CFF;outline-offset:6px;border-radius:999px}
+@media (prefers-reduced-motion:reduce){.tema *{transition:none!important;animation:none!important}}
