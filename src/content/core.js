@@ -610,7 +610,7 @@ export const core = [
             [
               'GrowthBro',
               'Marketing · Operación',
-              '2024',
+              '2024–2025',
               'Operación montada desde cero',
               '/trabajo/growthbro/',
             ],
