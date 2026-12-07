@@ -134,6 +134,7 @@ export const trabajo = [
 
     image: {
       src: '/og/lumi-app-para-lo-que-sientes.png',
+      fixed: true,
       alt: 'Dos manos sostienen un teléfono con el chat de Lumi, la app de bienestar emocional con IA de Iván Santiago Duarte',
       width: 1200,
       height: 630,
@@ -255,6 +256,7 @@ export const trabajo = [
 
     image: {
       src: '/og/oasis-identidad-marca-colectivo.png',
+      fixed: true,
       alt: 'Computador vintage sobre una mesa verde lima con el logotipo de OASIS en pantalla, parte de los mockups de la identidad de marca',
       width: 1200,
       height: 630,
@@ -384,6 +386,7 @@ export const trabajo = [
 
     image: {
       src: '/og/bimo-academy-academia-en-linea.png',
+      fixed: true,
       alt: 'Nova, la asistente de BIMO Academy, junto al nombre BIMO academy y la frase código, IA, marketing y diseño, sobre fondo azul',
       width: 1200,
       height: 630,
@@ -606,153 +609,106 @@ export const trabajo = [
     parent: '/trabajo/',
     navLabel: 'BLU Smartphones',
 
-    metaTitle: 'BLU Smartphones: e-commerce y branding end-to-end',
+    metaTitle: 'BLU Smartphones: lanzamiento digital en Colombia',
     metaDescription:
-      'Proyecto integral para BLU Smartphones: identidad, tienda online, contenido y analítica trabajados como una sola pieza. El caso completo está en Behance.',
-    h1: 'Cuando la marca, la tienda y la medición se arman juntas',
+      'Cómo armé la presencia digital de BLU Smartphones en Colombia: página web, SEO, redes, WhatsApp con catálogo y venta por Mercado Libre.',
+    h1: 'BLU quería vender en Colombia y en digital empezaba de cero',
     keywords: [
-      'proyecto ecommerce end to end',
-      'branding y ecommerce smartphones',
-      'ficha de producto que vende',
-      'analítica para tienda online',
+      'lanzamiento digital de marca en colombia',
+      'vender en mercado libre con página propia',
+      'seo para marca de celulares',
       'caso ecommerce electrónica',
+      'contenido para marca de tecnología',
     ],
 
     caseMeta: {
-      client: 'BLU Smartphones',
+      client: 'BLU Smartphones Colombia',
       year: '2025',
-      role: 'Proyecto integral: identidad, e-commerce, contenido y analítica, de punta a punta.',
-      scope: ['Branding', 'E-commerce', 'Contenido', 'Analítica'],
-      headline: 'Proyecto end-to-end: marca, tienda, contenido y medición',
+      role: 'Página web, SEO, contenido para redes, canales de venta y pauta para la operación de la marca en Colombia.',
+      scope: ['Web', 'SEO', 'Contenido', 'Mercado Libre'],
+      headline: 'Presencia digital desde cero en Colombia',
       externalUrl: 'https://www.behance.net/gallery/235221393/Blu-Smartphones-End-to-End-Project',
       externalLabel: 'Ver en Behance',
     },
 
     intent: {
       type: 'comercial',
-      query: 'proyecto de ecommerce y branding de punta a punta',
+      query: 'cómo lanzar una marca en Colombia con página web y Mercado Libre',
       audience:
-        'Marcas de producto que tienen la identidad por un lado, la tienda por otro y la medición en ninguno, y quieren que las tres cosas hablen el mismo idioma.',
+        'Marcas de producto que llegan a Colombia, o vuelven, y todavía no tienen página, redes ni un canal de venta claro.',
       problem:
-        'Proyectos partidos entre proveedores distintos, donde el diseño no conoce la ficha de producto y la analítica llega cuando ya no se puede cambiar nada.',
+        'Abrir todos los canales al tiempo sin decidir dónde se compra, y que la gente interesada no sepa a dónde ir.',
       outcome:
-        'Ver cómo se ordena un proyecto integral y qué se gana cuando marca, tienda, contenido y datos los trabaja la misma cabeza.',
+        'Ver cómo se conectan página, redes, WhatsApp y Mercado Libre para que todos lleven a la misma compra.',
     },
 
     tldr: [
-      'Proyecto integral de 2025: identidad, e-commerce, contenido y analítica para la marca de smartphones, trabajados como un solo encargo.',
-      'La ventaja de un proyecto end-to-end no es el precio: es que nadie puede echarle la culpa al eslabón anterior.',
-      'En electrónica la decisión de compra se toma comparando especificaciones, así que la ficha de producto es la pieza que más pesa.',
-      'La medición se definió al principio del proyecto, no al final: qué se considera conversión se decide antes de construir la tienda.',
-      'El caso está documentado y publicado en Behance, con las piezas visibles.',
+      'BLU, marca de celulares de Estados Unidos, necesitaba presencia digital para vender en Colombia.',
+      'La compra se concentró en Mercado Libre. La página, Instagram y WhatsApp llevaban allá.',
+      'El Club VIP recogía los datos de quienes tenían interés, pero todavía no iban a comprar.',
+      'El SEO separó a la marca de Blu Radio y le asignó una página a cada búsqueda.',
+      'La identidad es de BLU. Mi trabajo fue aplicarla en la web, los banners y las redes.',
     ],
 
     lead:
-      'La mayoría de los proyectos digitales llegan partidos: una agencia hizo la marca, un freelance montó la tienda, alguien más escribe el contenido y la analítica la instaló un desarrollador que ya no responde. Cada pieza está bien por separado y el conjunto no funciona. BLU Smartphones fue lo contrario: un proyecto de punta a punta donde identidad, e-commerce, contenido y analítica se decidieron juntos. Este es el mapa de cómo se ordenó y qué cambia cuando el proyecto no está partido.',
-    ctaInline: { label: 'Escríbeme si tu proyecto está partido en pedazos', href: 'whatsapp' },
+      'BLU Smartphones quería vender en Colombia y no tenía una presencia digital que la respaldara. Hice la página web, investigué cómo se buscan sus celulares, produje contenido para redes y conecté Instagram, WhatsApp y la web con la tienda en Mercado Libre. Este caso cuenta qué decidí en cada parte y por qué.',
+    ctaInline: { label: 'Escríbeme si tu marca va a llegar a Colombia', href: 'whatsapp' },
 
     sections: [
       {
-        h2: 'El punto de partida: cuatro frentes que suelen ir por separado',
+        h2: 'Primero decidimos dónde se compra',
         body: [
-          'Identidad, tienda, contenido y analítica son cuatro trabajos distintos, con perfiles distintos, y por eso casi siempre se contratan por separado. El problema aparece en las costuras: el manual de marca no dice cómo se ve una ficha de producto, el contenido se escribe sin saber qué busca la gente, y la analítica se instala cuando la tienda ya está hecha y no se puede cambiar lo que se mide.',
-          'Tomar los cuatro frentes en un mismo encargo tiene una ventaja concreta: las decisiones se pueden tomar en el orden correcto en lugar de en el orden en que se firmaron los contratos.',
-        ],
-        list: {
-          variant: 'ul',
-          title: 'Las costuras donde se rompen los proyectos partidos',
-          items: [
-            'La marca se entrega sin reglas para el entorno digital, y la tienda termina inventando su propio estilo.',
-            'El contenido se produce sin saber qué términos de búsqueda importan para la categoría.',
-            'La tienda se construye antes de definir qué es una conversión, y después medir bien implica rehacer.',
-            'Nadie es responsable del resultado completo: cada proveedor entregó lo suyo y el número no se movió.',
-          ],
-        },
-      },
-      {
-        h2: 'Qué decidimos hacer: una sola línea desde la marca hasta la ficha de producto',
-        body: [
-          'La decisión de fondo fue tratar el proyecto como una sola cadena. La identidad no terminaba en un manual: terminaba en cómo se ve un producto listado junto a otros seis y por qué alguien elige ese. En electrónica la gente compara especificaciones, precio y garantía, y compara en pestañas abiertas al tiempo. Diseñar sin asumir esa comparación es diseñar para un usuario que no existe.',
-        ],
-        subsections: [
-          {
-            h3: 'La ficha de producto como pieza central',
-            body: [
-              'En una tienda de smartphones, la ficha de producto no es una página más: es donde se gana o se pierde la venta. Ahí conviven la parte emocional de la marca y la parte fría de la comparación, y ambas tienen que caber sin estorbarse.',
-            ],
-            list: {
-              variant: 'check',
-              items: [
-                'Especificaciones legibles y comparables, no un bloque de texto que hay que descifrar.',
-                'Fotografía consistente entre productos, para que la comparación sea justa dentro del propio catálogo.',
-                'Las dudas que frenan la compra resueltas en la misma página: garantía, compatibilidad, qué trae la caja.',
-                'Jerarquía clara entre lo que diferencia al producto y lo que solo lo describe.',
-              ],
-            },
-          },
-          {
-            h3: 'La medición se define antes, no después',
-            body: [
-              'Antes de construir, definimos qué cuenta como conversión y qué eventos hay que registrar en el camino. Trabajo la analítica con GA4 y Looker Studio, y esa decisión temprana es lo que evita el escenario clásico: una tienda en línea que vende y un reporte que no puede explicar por qué.',
-            ],
-          },
-        ],
-      },
-      {
-        h2: 'Cómo se ejecutó: el mapa del proyecto',
-        body: [
-          'Cada frente tuvo un entregable propio, pero todos respondían a la misma pregunta: qué necesita alguien que está comparando smartphones para decidirse aquí y no en otra pestaña.',
+          'Una marca que apenas se está dando a conocer tiene que resolver la confianza: si el pago es seguro, quién responde y cuándo llega el pedido. En Colombia, mucha gente ya compra en Mercado Libre, así que ese fue el punto de venta principal.',
+          'Con esa decisión tomada, los demás canales tenían una tarea clara: presentar el producto, responder dudas y llevar a la compra.',
         ],
         table: {
-          caption: 'Frentes del proyecto BLU Smartphones y decisión de fondo en cada uno',
-          head: ['Frente', 'Entregable', 'Decisión de fondo'],
+          caption: 'Qué hacía cada canal de BLU en Colombia',
+          head: ['Canal', 'Para qué servía', 'A dónde llevaba'],
           rows: [
-            ['Identidad', 'Sistema visual aplicado al entorno digital', 'Que la marca funcione en pantalla pequeña, no solo en presentación'],
-            ['E-commerce', 'Tienda y arquitectura de catálogo', 'Diseñar para comparación, no para navegación curiosa'],
-            ['Contenido', 'Fichas y piezas de comunicación', 'Responder dudas de compra antes de que se conviertan en abandono'],
-            ['Analítica', 'Definición de conversiones y tablero de lectura', 'Decidir qué se mide antes de construir lo que se mide'],
+            ['Instagram', 'Presentar los equipos y reunir a la comunidad', 'Página web y Mercado Libre'],
+            ['WhatsApp Business', 'Responder dudas con el catálogo en el chat', 'Mercado Libre'],
+            ['Página web', 'Mostrar los modelos, el soporte y la garantía', 'Mercado Libre y Club VIP'],
+            ['Club VIP', 'Guardar los datos de quien aún no iba a comprar', 'Contacto posterior'],
           ],
         },
-        subsections: [
-          {
-            h3: 'Qué gana el proyecto cuando no está partido',
-            list: {
-              variant: 'ol',
-              items: [
-                'Las decisiones se toman una sola vez y bajan a todas las piezas al tiempo.',
-                'No hay traducción intermedia entre lo que se diseñó y lo que se implementó.',
-                'Los cambios se hacen mientras todavía son baratos, no cuando ya hay que rehacer.',
-                'Hay un solo responsable del resultado, y eso cambia por completo la conversación.',
-              ],
-            },
-          },
-        ],
       },
       {
-        h2: 'Qué resultó: un proyecto que se puede revisar de cerca',
+        h2: 'Una página por cada cosa que la gente busca',
         body: [
-          'Este es un caso donde el resultado se ve, así que lo dejo con enlace en lugar de describirlo. La documentación completa está publicada en Behance, con las piezas del proyecto: identidad aplicada, tienda y contenido. No hay cifras públicas de ventas para este caso y no voy a inventarlas.',
-          'Lo que reclamo como resultado es lo que dice el proyecto: un encargo integral, entregado de punta a punta, donde los cuatro frentes salieron alineados.',
+          'En Colombia, quien busca «Blu» puede estar buscando la emisora. Por eso los títulos y las descripciones de la página debían decir desde el principio que se trataba de celulares.',
+          'Después agrupé las búsquedas según lo que la persona quería hacer. Quien escribe «blu k50 precio» está comparando y necesita la página del modelo. Quien escribe «garantia blu colombia» necesita soporte.',
         ],
-        list: {
-          variant: 'ul',
-          title: 'Lo que se puede ver en el caso publicado',
-          items: [
-            'Sistema de identidad aplicado al entorno de venta, no solo en un manual.',
-            'Estructura de catálogo y fichas pensadas para comparación entre productos.',
-            'Piezas de contenido consistentes con el sistema de marca.',
-          ],
-        },
-      },
-      {
-        h2: 'Qué me llevé',
         list: {
           variant: 'check',
+          title: 'Las páginas que propuse',
           items: [
-            'En categorías de comparación, la ficha de producto vale más que la home. Ahí se decide.',
-            'Definir la medición antes de construir cuesta un día; hacerlo después cuesta rehacer la tienda.',
-            'Un proyecto end-to-end no es más barato: es más responsable. Nadie tiene a quién culpar.',
-            'La consistencia visual entre productos no es estética, es lo que hace comparable tu propio catálogo.',
+            'Una para cada modelo: K50, K20, G84 y G44.',
+            'Una para explicar dónde comprar, con el paso a Mercado Libre.',
+            'Una de soporte y garantía.',
+            'Ideas de blog para comparaciones y dudas antes de la compra.',
+          ],
+        },
+      },
+      {
+        h2: 'Contenido con gente que usa el celular',
+        body: [
+          'Para redes hicimos un reel con una artista y grabamos en Rock al Parque. La idea era ver el equipo en una situación real y no solo en las fotos del fabricante.',
+          'Para el lanzamiento en Mercado Libre preparé también una campaña en Meta Ads con una oferta fácil de entender: audífonos gratis por la compra de un equipo.',
+        ],
+      },
+      {
+        h2: 'Qué quedó funcionando',
+        body: [
+          'La marca quedó con página web, Instagram, WhatsApp con catálogo, Club VIP y tienda en Mercado Libre, todos conectados. Las piezas están publicadas en Behance.',
+          'No publico cifras de ventas de este proyecto.',
+        ],
+        list: {
+          variant: 'check',
+          title: 'Lo que me llevé',
+          items: [
+            'Con varios canales, lo primero es decidir en cuál se compra.',
+            'Si el nombre de la marca significa otra cosa en el país, el SEO empieza por aclararlo.',
+            'Una guía de marca global necesita piezas pensadas para el público local.',
           ],
         },
       },
@@ -760,43 +716,44 @@ export const trabajo = [
 
     faq: [
       {
-        q: '¿Qué significa exactamente un proyecto end-to-end?',
-        a: 'Que la misma persona o el mismo equipo se hace cargo desde la identidad hasta la medición, pasando por la tienda y el contenido. No es que se haga todo al tiempo: es que las decisiones se toman en un orden que tiene sentido, y no en el orden en que se firmaron proveedores distintos.',
+        q: '¿Conviene vender en Mercado Libre o en una tienda propia?',
+        a: 'Depende de qué tan conocida es la marca. Mercado Libre ayuda cuando la gente todavía no confía en ti, porque ya conoce el pago y el envío. Una tienda propia te deja más control y los datos de tus clientes. También puedes empezar con Mercado Libre y una página que construya la marca, como en este caso.',
       },
       {
-        q: '¿Esto aplica si vendo un producto distinto a electrónica?',
-        a: 'Aplica el método, cambia el peso de las piezas. En electrónica manda la comparación de especificaciones, así que la ficha de producto es la reina. En moda mandan la fotografía y la política de cambios; en alimentos, la confianza y la logística. Lo que no cambia es que hay que saber cuál es la página donde se decide la compra y trabajarla primero.',
+        q: '¿Para qué tener página web si la venta es en Mercado Libre?',
+        a: 'Para aparecer cuando buscan la marca, explicar cada producto, dar soporte y guardar el contacto de quien todavía no compra. Una publicación de Mercado Libre no cubre todo eso.',
       },
       {
-        q: '¿Puedo contratar solo una parte del proyecto?',
-        a: 'Sí, y pasa seguido. Lo importante en ese caso es ser explícito sobre qué queda por fuera y qué riesgo trae. Si solo hacemos la tienda pero la marca no tiene reglas, la tienda va a inventarlas; si solo hacemos contenido pero no hay medición, no vamos a poder decir si sirvió.',
+        q: '¿Tú diseñaste la identidad de BLU?',
+        a: 'No. BLU es una marca internacional y tiene su propia guía. Yo la apliqué en la página web, los banners y las piezas para redes de Colombia.',
       },
       {
-        q: '¿Qué necesitas de mi lado para arrancar algo así?',
-        a: 'El catálogo con la información real de producto, claridad sobre márgenes y garantías, y acceso a la plataforma de la tienda y a las cuentas de analítica. La información de producto es la que más suele demorar los proyectos: sin especificaciones consistentes no hay ficha que funcione.',
+        q: '¿Puedo contratar solo una parte, como la página o el SEO?',
+        a: 'Sí. Antes de empezar revisamos qué tienes y qué falta, para que esa parte quede conectada con lo demás.',
       },
       {
-        q: '¿Dónde puedo ver el caso completo?',
-        a: 'La documentación visual está publicada en Behance, en la galería del proyecto. Ahí se ven las piezas y la aplicación del sistema de marca en el entorno de venta.',
+        q: '¿Dónde puedo ver las piezas?',
+        a: 'En esta página están las principales y en Behance está la galería del proyecto.',
       },
     ],
 
     related: [
-      { path: '/servicios/ecommerce/', label: 'E-commerce', note: 'El servicio que ordena tienda, catálogo y flujo de compra.' },
-      { path: '/servicios/branding/', label: 'Branding y diseño', note: 'Cómo hago que un sistema de marca aguante el entorno digital.' },
-      { path: '/servicios/seo-sem/', label: 'SEO y SEM', note: 'Lo que sigue cuando la tienda ya convierte: traerle demanda.' },
-      { path: '/trabajo/bio-laboratorios/', label: 'Caso Bio Laboratorios', note: 'El mismo orden, con el resultado en ventas documentado.' },
+      { path: '/servicios/ecommerce/', label: 'E-commerce', note: 'Tienda, catálogo y proceso de compra.' },
+      { path: '/servicios/seo-sem/', label: 'SEO y SEM', note: 'Cómo hago que te encuentren cuando buscan lo que vendes.' },
+      { path: '/servicios/branding/', label: 'Branding y diseño', note: 'Marcas que funcionan en pantalla y en piezas reales.' },
+      { path: '/trabajo/bio-laboratorios/', label: 'Caso Bio Laboratorios', note: 'Marca, tienda y SEO/SEM, con el resultado en ventas.' },
     ],
 
     image: {
       src: '/og/blu-smartphones-ecommerce-branding.png',
-      alt: 'Piezas del proyecto integral de BLU Smartphones: identidad de marca y fichas de producto de la tienda online',
+      fixed: true,
+      alt: 'El BOLD K50 de BLU sobre un amplificador de guitarra, en un escenario con luz azul',
       width: 1200,
       height: 630,
     },
 
     schemaType: 'CreativeWork',
-    updated: '2026-08-24',
+    updated: '2026-12-07',
     priority: 0.75,
   },
 
@@ -1496,6 +1453,7 @@ export const trabajo = [
 
     image: {
       src: '/og/growthbro-incubadora-portal.png',
+      fixed: true,
       alt: 'El logo de Growth Bro Consulting encendido en el centro de un portal de dos bandas curvas moradas',
       width: 1200,
       height: 630,

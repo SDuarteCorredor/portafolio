@@ -110,7 +110,7 @@ export const core = [
           items: [
             'Bio Laboratorios — rediseño de marca, e-commerce y SEO/SEM, con +278% en ventas: /trabajo/bio-laboratorios/',
             'Nona Gastro Bar — identidad, apertura, +30 piezas y liderazgo de un equipo de 5, con +120% en ventas: /trabajo/nona-gastro-bar/',
-            'BLU Smartphones — proyecto integral de e-commerce, identidad, contenido y analítica: /trabajo/blu-smartphones/',
+            'BLU Smartphones — página web, SEO, contenido y venta por Mercado Libre para su llegada a Colombia: /trabajo/blu-smartphones/',
             'Lumi — app de bienestar emocional con IA, de la idea a la publicación: /trabajo/lumi/',
           ],
         },
@@ -588,9 +588,9 @@ export const core = [
             ],
             [
               'BLU Smartphones',
-              'E-commerce · Branding',
+              'Web · SEO · Contenido',
               '2025',
-              'Proyecto end-to-end',
+              'Presencia digital desde cero en Colombia',
               '/trabajo/blu-smartphones/',
             ],
             [
@@ -654,7 +654,7 @@ export const core = [
               items: [
                 'Nona Gastro Bar — identidad, más de 30 piezas y la apertura del restaurante liderando un equipo de 5, con +120% en ventas: /trabajo/nona-gastro-bar/',
                 'Limonada Pink — brand book completo y tienda online, con campañas en Meta y Google encima: /trabajo/limonada-pink/',
-                'BLU Smartphones — identidad y contenido dentro de un proyecto integral de marca y e-commerce: /trabajo/blu-smartphones/',
+                'BLU Smartphones — la marca global aplicada en web, banners y redes para Colombia: /trabajo/blu-smartphones/',
                 'OASIS — identidad de un colectivo: logotipo sobre retícula, isologo en espiral áurea, manual, animaciones y mockups 3D: /trabajo/oasis/',
               ],
             },
@@ -668,7 +668,7 @@ export const core = [
               variant: 'ul',
               items: [
                 'Bio Laboratorios — rediseño de marca, e-commerce y SEO/SEM, con un crecimiento de +278% en ventas: /trabajo/bio-laboratorios/',
-                'BLU Smartphones — e-commerce, identidad, contenido y analítica de punta a punta: /trabajo/blu-smartphones/',
+                'BLU Smartphones — página web, SEO, redes y WhatsApp conectados con Mercado Libre: /trabajo/blu-smartphones/',
                 'Asignar — estrategia de campañas y funnels de performance, optimizando lo interno mientras se renueva el diseño: /trabajo/asignar/',
               ],
             },
