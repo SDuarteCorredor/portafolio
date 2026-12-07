@@ -530,7 +530,7 @@ export const servicios = [
       { path: '/servicios/google-ads/', label: 'Google Ads', note: 'La pauta cubre la búsqueda mientras el orgánico madura, y te dice qué términos sí convierten.' },
       { path: '/servicios/ecommerce/', label: 'E-commerce', note: 'En tiendas online el SEO se juega en las fichas de producto y en las categorías, no en el blog.' },
       { path: '/trabajo/bio-laboratorios/', label: 'Caso Bio Laboratorios', note: 'Marca, tienda y SEO/SEM empujando en la misma dirección: +278% en ventas.' },
-      { path: '/trabajo/blu-smartphones/', label: 'Caso BLU Smartphones', note: 'Un proyecto donde contenido, e-commerce y analítica se armaron de punta a punta.' },
+      { path: '/trabajo/blu-smartphones/', label: 'Caso BLU Smartphones', note: 'Cómo el SEO separó a una marca de celulares de una emisora con el mismo nombre.' },
     ],
 
     image: {
