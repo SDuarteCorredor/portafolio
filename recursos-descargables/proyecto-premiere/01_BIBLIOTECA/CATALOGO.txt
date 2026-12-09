@@ -1,0 +1,27 @@
+CATÁLOGO DE RECURSOS REUTILIZABLES
+Una sola copia de cada recurso, aquí. En Premiere se importa desde esta carpeta.
+No mover ni renombrar lo que ya usa un proyecto.
+
+Formato de cada línea:
+- archivo | qué es | para qué material | fuente o enlace | licencia | usado en
+
+LUTS
+- oliva-calido-suave.cube | look cálido oliva, suave | video normal (Rec.709), no log | Iván Santiago Duarte | uso personal y comercial, sin redistribuir | usado en: -
+- oliva-calido.cube       | mismo look, más marcado  | video normal (Rec.709), no log | Iván Santiago Duarte | uso personal y comercial, sin redistribuir | usado en: -
+
+EFECTOS DE SONIDO
+(ej. Mixkit: gratis y de uso comercial, se descargan de mixkit.co; anota el número de cada efecto)
+
+MÚSICA LIBRE
+(anota origen y licencia de cada pista)
+
+TIPOGRAFÍAS
+(ej. Inter o Instrument Serif, de Google Fonts, licencia OFL)
+
+GRÁFICOS Y LOGOS
+
+PRESETS DE PREMIERE
+(estilos de texto, presets de Lumetri y de exportación)
+
+FOTOS DE APOYO
+(enlace, autor y licencia de cada foto; en Unsplash, solo licencia gratuita, nunca Unsplash+)

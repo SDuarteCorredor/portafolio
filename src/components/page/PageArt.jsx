@@ -2,7 +2,7 @@ import { work, services } from '../../data'
 import { CaseArt } from '../CaseArt'
 import { ServiceGlyph } from '../ServiceGlyph'
 import { ResourceCover } from '../ResourceCard'
-import { resources, resourcesByPath } from '../../content/recursos.js'
+import { resourcesByPath } from '../../content/recursos.js'
 
 // Portada de las páginas internas.
 //
@@ -602,12 +602,6 @@ const GENERIC_FACTS = {
   '/contacto/': ['Mismo día hábil', 'WhatsApp · Correo', 'Remote-ready'],
   '/trabajo/': ['8 casos', '+278% en ventas', '2019 — 2026'],
   '/servicios/': ['6 servicios', 'Estrategia a deploy', 'Medible'],
-  // Sale del catálogo sincronizado con GitHub: se actualiza con cada repo nuevo.
-  '/recursos/': [
-    `${resources.length} ${resources.length === 1 ? 'recurso' : 'recursos'}`,
-    'Código abierto',
-    'Se actualiza solo',
-  ],
 }
 
 /**
@@ -622,7 +616,7 @@ export function PageArt({ page }) {
 
   let art = null
   if (page.caseMeta) art = <CaseHeroArt page={page} />
-  else if (page.repoMeta) art = <RepoHeroArt page={page} />
+  else if (page.repoMeta || page.downloadMeta) art = <RepoHeroArt page={page} />
   else if (SERVICE_BY_PATH[page.path]) art = <ServiceHeroArt page={page} />
   else if (page.path === '/perfil/') art = <PortraitHeroArt facts={GENERIC_FACTS[page.path]} />
   else if (page.path === '/trabajo/') art = <WorkHubArt />
@@ -640,5 +634,5 @@ export function PageArt({ page }) {
  */
 export function hasPageArt(page) {
   if (!page) return false
-  return Boolean(page.caseMeta || page.repoMeta || SERVICE_BY_PATH[page.path] || GENERIC_FACTS[page.path])
+  return Boolean(page.caseMeta || page.repoMeta || page.downloadMeta || SERVICE_BY_PATH[page.path] || GENERIC_FACTS[page.path])
 }

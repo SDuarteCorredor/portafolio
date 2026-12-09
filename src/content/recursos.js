@@ -19,6 +19,7 @@
 
 import catalog from './repos.json'
 import { curated, hidden } from './recursos-curado.js'
+import { descargas } from './recursos-descargas.js'
 
 const HUB = '/recursos/'
 
@@ -123,15 +124,45 @@ function normalize(repo) {
     remoteCover: cur.cover ? null : repo.readme?.image || null,
     featured: Boolean(cur.featured),
     clone: `git clone ${repo.url}.git`,
+    type: 'repo',
+    group: 'codigo',
   }
 }
+
+/** Un descargable (skill, plantilla, guía, script) con la misma forma que un repo. */
+function normalizeDescarga(d) {
+  return {
+    ...d,
+    type: 'descarga',
+    name: d.slug,
+    language: d.language || null,
+    topics: [],
+    stars: 0,
+    cover: null,
+    coverAlt: null,
+    remoteCover: null,
+    featured: false,
+    updatedAt: d.updatedAt || DESCARGAS_FECHA,
+    createdAt: d.createdAt || DESCARGAS_FECHA,
+  }
+}
+
+const DESCARGAS_FECHA = '2026-12-09'
+
+/** Grupos del filtro del hub, en el orden en que se muestran. */
+export const GROUPS = [
+  { id: 'skills', label: 'Skills de Claude' },
+  { id: 'plantillas', label: 'Plantillas' },
+  { id: 'guias', label: 'Guías' },
+  { id: 'codigo', label: 'Código abierto' },
+]
 
 /**
  * Recursos visibles, en el orden en que se muestran: los destacados primero y
  * después del más nuevo al más viejo, para que lo último publicado quede arriba.
  */
 export const resources = (() => {
-  const list = (catalog.repos || [])
+  const repos = (catalog.repos || [])
     .filter((r) => !hiddenSet.has(r.name.toLowerCase()))
     .map(normalize)
     .sort((a, b) =>
@@ -139,6 +170,13 @@ export const resources = (() => {
       String(b.createdAt).localeCompare(String(a.createdAt)) ||
       a.name.localeCompare(b.name),
     )
+  // Los repos destacados abren la grilla; después los descargables, en el
+  // orden de recursos-descargas.js, y al final el resto de repos.
+  const list = [
+    ...repos.filter((r) => r.featured),
+    ...descargas.map(normalizeDescarga),
+    ...repos.filter((r) => !r.featured),
+  ]
 
   // Dos nombres pueden dar el mismo slug ("kit-2024" y "kit-2025" → "kit").
   const seen = new Set()
@@ -317,84 +355,150 @@ function pageFor(r, others) {
   }
 }
 
+// ── Página de cada descargable ──────────────────────────────────────────────
+
+function pageForDescarga(d, others) {
+  const contents = {
+    h2: 'Qué trae la descarga',
+    body: [`Un archivo .zip de ${d.size || 'pocos KB'} con ${d.files?.length || 1} ${d.files?.length === 1 ? 'archivo' : 'archivos'}. Licencia ${d.license}.`],
+    list: { variant: 'ul', title: 'Archivos incluidos', items: d.files?.length ? d.files : ['Ver dentro del .zip'] },
+  }
+
+  const sameGroup = others.filter((o) => o.group === d.group)
+  const related = [
+    { path: HUB, label: 'Todos los recursos', note: 'Skills, plantillas, guías y código abierto para hacer marketing con IA.' },
+    ...[...sameGroup, ...others.filter((o) => o.group !== d.group)].slice(0, 2).map((o) => ({ path: o.path, label: o.title, note: o.hook })),
+    { path: '/contacto/', label: 'Contacto', note: 'Si quieres adaptarlo a tu marca o a tu equipo, el camino corto está acá.' },
+  ]
+
+  return {
+    path: d.path,
+    cluster: 'recursos',
+    parent: HUB,
+    navLabel: d.title,
+
+    metaTitle: d.metaTitle,
+    metaDescription: d.metaDescription,
+    h1: d.h1,
+    keywords: d.keywords,
+    intent: { type: 'informacional', ...d.intent },
+    tldr: d.tldr,
+    lead: `${endWithPeriod(d.description)} Es gratis: dejas tu correo y la descarga empieza enseguida.`,
+    ctaInline: { label: 'Cuéntame cómo lo usarías', href: 'whatsapp' },
+
+    sections: [...(d.sections || []), contents],
+    faq: [
+      ...(d.faq || []),
+      {
+        q: '¿Por qué piden mi correo para descargarlo?',
+        a: 'Para avisarte cuando publique recursos nuevos o actualice este. Solo lo uso para eso, no lo vendo ni lo comparto, y puedes pedir que lo borre cuando quieras escribiéndome.',
+      },
+    ],
+    related,
+
+    // Lo consume ContentPage: la ficha con los datos del archivo y el botón
+    // que abre el formulario de descarga.
+    downloadMeta: {
+      slug: d.slug,
+      title: d.title,
+      kind: d.kind,
+      file: d.file,
+      size: d.size,
+      files: d.files || [],
+      license: d.license,
+      language: d.language,
+      updatedAt: d.updatedAt,
+      tags: d.tags,
+      accent: d.accent,
+    },
+
+    image: {
+      src: `/og/${d.slug}-recurso-gratis-ivan-santiago-duarte.png`,
+      alt: `Tarjeta de ${d.title}, recurso gratis de Iván Santiago Duarte para descargar`,
+      width: 1200,
+      height: 630,
+    },
+
+    schemaType: d.schemaType || 'CreativeWork',
+    updated: d.updatedAt,
+    priority: 0.6,
+  }
+}
+
 // ── Hub ─────────────────────────────────────────────────────────────────────
 
 function hubPage() {
   const n = resources.length
-  const newest = [...resources].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))[0]
+  const count = (g) => resources.filter((r) => r.group === g).length
   const lastUpdate = resources.map((r) => r.updatedAt).filter(Boolean).sort().pop() || '2026-09-23'
-  const plural = n === 1 ? 'recurso publicado' : 'recursos publicados'
 
   return {
     path: HUB,
     cluster: 'recursos',
     parent: '/',
     navLabel: 'Recursos',
+    subtitle: 'Skills de Claude, plantillas, guías y código que uso en mi trabajo con marcas. Gratis, para descargar y adaptar.',
 
-    metaTitle: 'Recursos gratis de marketing con IA y código abierto',
+    metaTitle: 'Recursos gratis de marketing con IA: skills y plantillas',
     metaDescription:
-      'Herramientas gratis y de código abierto para hacer contenido y marketing con IA, listas para clonar y adaptar. Se actualiza con cada repositorio nuevo.',
-    h1: 'Herramientas abiertas para hacer marketing con código e IA',
+      'Skills de Claude, plantillas de contenido, guías de prompts y código abierto para hacer marketing con IA. Gratis, listos para descargar y adaptar a tu marca.',
+    h1: 'Recursos gratis para hacer marketing y contenido con IA',
     keywords: [
       'recursos gratis marketing digital',
+      'skills de claude para marketing',
+      'plantillas de contenido gratis',
       'herramientas ia para contenido gratis',
-      'código abierto marketing',
-      'plantillas claude code marketing',
     ],
 
     intent: {
       type: 'informacional',
-      query: 'herramientas gratis de ia para marketing y contenido',
+      query: 'recursos gratis de ia para marketing y contenido',
       audience:
-        'Creadores, equipos de marketing y marcas pequeñas que prefieren una herramienta lista antes que empezar de cero.',
+        'Creadores, community managers, equipos de marketing y marcas pequeñas que prefieren partir de algo probado antes que empezar de cero.',
       problem:
-        'Las herramientas de IA para contenido suelen ser de pago, cerradas o demos que nunca llegan a producción.',
+        'Las plantillas y herramientas de IA para contenido suelen ser genéricas, de pago o demos que nunca se usaron con una marca real.',
       outcome:
-        'Un catálogo de recursos abiertos, con qué resuelve cada uno, qué necesita y cómo empezar a usarlo.',
+        'Un catálogo de skills, plantillas, guías y código, con qué resuelve cada uno y cómo empezar a usarlo.',
     },
 
     tldr: [
-      `${n} ${plural} hasta hoy, todos con el código abierto en GitHub.`,
-      newest ? `El más reciente es ${newest.title}: ${newest.hook.charAt(0).toLowerCase()}${newest.hook.slice(1)}` : null,
-      'La página se actualiza sola: cuando publico un repositorio nuevo en GitHub, aparece acá con su propia ficha.',
+      `${n} recursos hasta hoy: ${count('skills')} skills de Claude, ${count('plantillas')} plantillas, ${count('guias')} guía y ${count('codigo')} proyectos de código.`,
+      'Todos son gratis. Las skills, plantillas y guías se descargan dejando el correo; el código está abierto en GitHub.',
       'Salen de mi propio trabajo con marcas: primero los uso en producción, después los publico.',
-    ].filter(Boolean).map(endWithPeriod),
+      'Cada recurso tiene su ficha con qué hace, qué trae, la licencia y cómo empezar.',
+    ].map(endWithPeriod),
 
     lead:
-      'Acá publico lo que construyo para mi propio trabajo y le puede servir al de otros: herramientas de código abierto para producir contenido y hacer marketing con inteligencia artificial. Todo está en GitHub, se puede clonar y adaptar, y esta página se actualiza sola cada vez que publico un repositorio nuevo.',
-    ctaInline: { label: 'Ver todo en GitHub', href: 'github' },
+      'Acá publico lo que construyo para mi propio trabajo y le puede servir al de otros: skills para que Claude escriba, planee y analice como lo haría un equipo de marketing, plantillas para organizar el contenido, guías de prompts y herramientas de código abierto. Todo se puede descargar gratis y adaptar a tu marca.',
 
     sections: [
       {
         h2: 'El catálogo completo',
         body: [
-          'Cada recurso tiene su ficha con qué hace, qué necesita, la licencia y cómo empezar. La tabla es el índice: la última columna lleva a la ficha.',
+          'Cada recurso tiene su ficha con qué hace, qué trae, la licencia y cómo empezar. La tabla es el índice: la última columna lleva a la ficha.',
         ],
         table: {
-          caption: 'Recursos publicados, qué resuelve cada uno, su licencia y su ficha',
-          head: ['Recurso', 'Qué resuelve', 'Licencia', 'Ficha'],
-          rows: resources.map((r) => [r.title, r.hook, r.license || 'Sin declarar', r.path]),
+          caption: 'Recursos publicados, qué resuelve cada uno, su tipo y su ficha',
+          head: ['Recurso', 'Qué resuelve', 'Tipo', 'Ficha'],
+          rows: resources.map((r) => [r.title, r.hook, r.kind, r.path]),
         },
       },
       {
-        h2: 'Por qué publico esto en abierto',
+        h2: 'Por qué publico esto gratis',
         body: [
-          'Porque es la forma más honesta de mostrar cómo trabajo. Un caso de estudio cuenta lo que hice; un repositorio deja ver cómo lo hice, y cualquiera puede comprobarlo, usarlo o mejorarlo.',
+          'Porque es la forma más honesta de mostrar cómo trabajo. Un caso de estudio cuenta lo que hice; una skill o una plantilla deja ver cómo lo hice, y cualquiera puede comprobarlo, usarlo o mejorarlo.',
           'Casi todo nace igual: una tarea que repito con varias marcas y que termino convirtiendo en un flujo que se puede correr una y otra vez. Cuando ese flujo ya aguantó trabajo real, lo limpio, lo documento y lo publico.',
         ],
       },
       {
-        h2: 'Cómo se mantiene al día esta página',
-        body: [
-          'No la actualizo a mano. Un proceso automático revisa mi cuenta de GitHub varias veces al día y, si aparece un repositorio público nuevo o cambia uno existente, reconstruye el sitio con los datos frescos.',
-        ],
+        h2: 'Qué tipo de recursos hay',
         list: {
           variant: 'ul',
-          title: 'De dónde sale cada dato',
           items: [
-            'La descripción y los temas, del propio repositorio en GitHub.',
-            'El resumen y el índice de cada ficha, del README.',
-            'La licencia, las estrellas y la fecha de actualización, de cada sincronización.',
+            'Skills de Claude: carpetas de instrucciones que Claude lee para escribir copies, armar calendarios, revisar la voz de marca, analizar Meta Ads o editar en Premiere.',
+            'Plantillas: estructuras listas para llenar, como el plan de contenido, los carruseles o las carpetas de un proyecto de video.',
+            'Guías: el método que uso, escrito paso a paso, como la guía de prompts para Higgsfield.',
+            'Código abierto: proyectos en GitHub que se clonan y se adaptan. Esta parte se actualiza sola cada vez que publico un repositorio nuevo.',
           ],
         },
       },
@@ -403,15 +507,15 @@ function hubPage() {
     faq: [
       {
         q: '¿Los recursos son gratis?',
-        a: 'Sí, todos se pueden descargar y probar sin pagar. Lo que cambia entre uno y otro es la licencia: la ficha de cada recurso dice si puedes usarlo en proyectos comerciales y con qué condiciones.',
+        a: 'Sí. Las skills, plantillas y guías se descargan dejando tu correo, y el código está abierto en GitHub. La ficha de cada recurso dice su licencia: casi todos permiten uso comercial citando la autoría.',
       },
       {
         q: '¿Necesito saber programar para usarlos?',
-        a: 'Depende del recurso. Algunos están pensados para correr con un agente de IA como Claude Code, que se encarga de la terminal, y otros piden algo más de manejo técnico. Cada ficha dice qué requisitos tiene y cómo empezar.',
+        a: 'Para la mayoría, no. Las skills se instalan subiendo una carpeta a Claude y las plantillas se abren en Google Sheets o en cualquier editor. Los scripts y el código piden algo más de manejo técnico; cada ficha dice qué requisitos tiene.',
       },
       {
-        q: '¿Cada cuánto se suman recursos nuevos?',
-        a: 'Cuando un flujo de trabajo ya aguantó uso real con marcas. No hay un calendario fijo; lo que sí es fijo es que apenas lo publico en GitHub aparece en esta página, sin esperar a que yo la edite.',
+        q: '¿Para qué piden mi correo?',
+        a: 'Para avisarte cuando publique un recurso nuevo o actualice uno que descargaste, y enviarte contenido de marketing de vez en cuando. No lo vendo ni lo comparto, y puedes pedir que lo borre cuando quieras.',
       },
       {
         q: '¿Puedes construir una herramienta así para mi equipo?',
@@ -428,7 +532,7 @@ function hubPage() {
 
     image: {
       src: '/og/recursos-codigo-abierto-ivan-santiago-duarte.png',
-      alt: 'Tarjeta de los recursos de código abierto de Iván Santiago Duarte: herramientas gratis para contenido y marketing con IA',
+      alt: 'Tarjeta de los recursos gratis de Iván Santiago Duarte: skills de Claude, plantillas y código para marketing con IA',
       width: 1200,
       height: 630,
     },
@@ -441,5 +545,5 @@ function hubPage() {
 
 export const recursos = [
   hubPage(),
-  ...resources.map((r) => pageFor(r, resources.filter((o) => o !== r))),
+  ...resources.map((r) => (r.type === 'descarga' ? pageForDescarga : pageFor)(r, resources.filter((o) => o !== r))),
 ]

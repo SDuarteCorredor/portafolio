@@ -10,6 +10,8 @@ import { ShareButton } from '../ShareButton'
 import { PageArt, hasPageArt } from './PageArt'
 import { DeveloperShowcase } from './DeveloperShowcase'
 import { RepoMeta } from './RepoMeta'
+import { DownloadMeta, DownloadOutro } from './DownloadMeta'
+import { DownloadButton } from './DownloadGate'
 import { trackOutbound } from '../../seo/analytics'
 import { caseLinks } from '../case/LandingKit'
 
@@ -157,6 +159,17 @@ function CaseLink({ meta }) {
 
 /** Los botones de la portada: el CTA de la página y, al lado, el proyecto. */
 function HeroActions({ page }) {
+  const d = page.downloadMeta
+  if (d) {
+    return (
+      <div className="mt-7 flex flex-wrap items-center gap-3">
+        <DownloadButton meta={d} source="portada" />
+        <span className="w-full font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+          Gratis · ZIP · {d.size}
+        </span>
+      </div>
+    )
+  }
   return (
     <InlineCta cta={page.ctaInline} {...(page.ctaNote ? { note: page.ctaNote } : {})}>
       {caseLinks(page.caseMeta || page.repoMeta).map((l) => (
@@ -223,6 +236,9 @@ export function ContentPage({ page, children, afterHeader, projectsFirst = false
           </h1>
 
           {!projectsFirst && <ProseP>{intro}</ProseP>}
+          {projectsFirst && page.subtitle && (
+            <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-muted">{page.subtitle}</p>
+          )}
 
           {/* Punto 15: los botones van siempre en la portada, a la vista. */}
           <HeroActions page={page} />
@@ -243,6 +259,7 @@ export function ContentPage({ page, children, afterHeader, projectsFirst = false
         {!projectsFirst && !withLanding && restOfLead && <ProseP>{restOfLead}</ProseP>}
         <CaseMeta meta={page.caseMeta} />
         <RepoMeta meta={page.repoMeta} />
+        <DownloadMeta meta={page.downloadMeta} />
 
         {/* Punto 10 */}
         <SearchIntent intent={page.intent} />
@@ -262,6 +279,7 @@ export function ContentPage({ page, children, afterHeader, projectsFirst = false
 
       {/* Quien terminó de leer el caso es justo quien quiere ir a verlo. */}
       <CaseLink meta={page.caseMeta || page.repoMeta} />
+      <DownloadOutro meta={page.downloadMeta} />
 
       {/* Punto 19 */}
       <Reveal><Faq items={page.faq} path={page.path} /></Reveal>

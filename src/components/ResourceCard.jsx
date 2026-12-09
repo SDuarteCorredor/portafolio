@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Star } from 'lucide-react'
+import { Star, Download } from 'lucide-react'
 import { trackCta } from '../seo/analytics'
 import { accentVars, accentText } from './CaseCard'
 import { Tilt } from './motion/Tilt'
@@ -64,6 +64,8 @@ export function ResourceCover({ r, ratio = 'aspect-[16/10]', className = '' }) {
     )
   }
 
+  if (r.type === 'descarga') return <FilesCover r={r} base={base} />
+
   return (
     <div className={base} style={accentVars(r)} role="img" aria-label={alt}>
       <span
@@ -90,6 +92,50 @@ export function ResourceCover({ r, ratio = 'aspect-[16/10]', className = '' }) {
           <span style={{ color: 'var(--a)' }}>$</span> git clone {r.name}
         </p>
         <p className="mt-1.5 truncate font-mono text-[11px] text-white/50">→ {r.language || 'README.md'}</p>
+      </div>
+    </div>
+  )
+}
+
+/**
+ * Portada de un descargable: lo que trae el .zip, como se vería al abrirlo.
+ * Misma atmósfera que la terminal de los repos, para que la grilla se lea
+ * como una sola familia.
+ */
+function FilesCover({ r, base }) {
+  const files = r.files || []
+  const shown = files.slice(0, 4)
+  return (
+    <div className={base} style={accentVars(r)} role="img" aria-label={`Archivos que trae ${r.title}`}>
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{ background: 'radial-gradient(90% 80% at 80% 10%, var(--a-40), transparent 62%)' }}
+      />
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-0 text-white opacity-[0.07]"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)',
+          backgroundSize: '32px 32px',
+        }}
+      />
+      <div aria-hidden className="absolute inset-x-5 top-1/2 -translate-y-1/2 rounded-lg border border-white/10 bg-[#0B0D17]/85 p-4 backdrop-blur-md transition-transform duration-700 group-hover:-translate-y-[55%]">
+        <p className="flex items-center justify-between gap-3 font-mono text-[11px] text-white/85">
+          <span className="truncate">
+            <span style={{ color: 'var(--a)' }}>▾</span> {r.slug}.zip
+          </span>
+          <span className="shrink-0 text-white/40">{r.size}</span>
+        </p>
+        <ul className="mt-2.5 space-y-1.5 border-l border-white/10 pl-3">
+          {shown.map((f) => (
+            <li key={f} className="truncate font-mono text-[11px] text-white/55">{f.split('/').pop()}</li>
+          ))}
+          {files.length > shown.length && (
+            <li className="font-mono text-[11px] text-white/35">+ {files.length - shown.length} más</li>
+          )}
+        </ul>
       </div>
     </div>
   )
@@ -148,6 +194,12 @@ export function ResourceCard({ r, source = 'resource_card', wide = false }) {
           )}
 
           <div className="mt-5 flex items-center justify-between gap-4 border-t border-line pt-4">
+            {r.type === 'descarga' ? (
+              <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+                <Download aria-hidden className="h-3.5 w-3.5" strokeWidth={2} />
+                Gratis · {r.size}
+              </span>
+            ) : (
             <span className="inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
               <GithubMark className="h-3.5 w-3.5" />
               {r.license || 'Código abierto'}
@@ -158,6 +210,7 @@ export function ResourceCard({ r, source = 'resource_card', wide = false }) {
                 </span>
               )}
             </span>
+            )}
             <span
               className={`inline-flex items-center gap-1.5 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.15em] ${accentText}`}
             >
