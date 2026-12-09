@@ -1,0 +1,120 @@
+{
+  "skill-copy-redes-sociales": {
+    "file": "/descargas/skill-copy-redes-sociales.zip",
+    "bytes": 3717,
+    "size": "4 KB",
+    "files": [
+      "COMO-INSTALAR.md",
+      "copy-redes/SKILL.md",
+      "voz-de-marca.md"
+    ]
+  },
+  "skill-calendario-contenido": {
+    "file": "/descargas/skill-calendario-contenido.zip",
+    "bytes": 3458,
+    "size": "3 KB",
+    "files": [
+      "calendario-contenido/SKILL.md",
+      "COMO-INSTALAR.md",
+      "voz-de-marca.md"
+    ]
+  },
+  "skill-voz-marca": {
+    "file": "/descargas/skill-voz-marca.zip",
+    "bytes": 2916,
+    "size": "3 KB",
+    "files": [
+      "COMO-INSTALAR.md",
+      "voz-de-marca.md",
+      "voz-marca/SKILL.md"
+    ]
+  },
+  "skill-reporte-meta-ads": {
+    "file": "/descargas/skill-reporte-meta-ads.zip",
+    "bytes": 3466,
+    "size": "3 KB",
+    "files": [
+      "COMO-INSTALAR.md",
+      "reporte-meta-ads/SKILL.md",
+      "voz-de-marca.md"
+    ]
+  },
+  "skill-automatizaciones-redes": {
+    "file": "/descargas/skill-automatizaciones-redes.zip",
+    "bytes": 3513,
+    "size": "3 KB",
+    "files": [
+      "COMO-INSTALAR.md",
+      "flujos-n8n-redes/SKILL.md",
+      "voz-de-marca.md"
+    ]
+  },
+  "skill-edicion-premiere": {
+    "file": "/descargas/skill-edicion-premiere.zip",
+    "bytes": 32512,
+    "size": "32 KB",
+    "files": [
+      "COMO-INSTALAR.md",
+      "edicion-premiere/assets/Helvetica ancho.prtextstyle",
+      "edicion-premiere/references/color.md",
+      "edicion-premiere/references/guia-de-edicion.md",
+      "edicion-premiere/references/montaje.md",
+      "edicion-premiere/references/premiere.md",
+      "edicion-premiere/scripts/analizar.py",
+      "edicion-premiere/scripts/igualar_foto.py",
+      "edicion-premiere/scripts/medir_color.py",
+      "edicion-premiere/scripts/montar.py",
+      "edicion-premiere/scripts/ocr.swift",
+      "edicion-premiere/scripts/sfx_hornear.py",
+      "edicion-premiere/scripts/sfx_xml.py",
+      "edicion-premiere/scripts/transcribir.py",
+      "edicion-premiere/SKILL.md",
+      "voz-de-marca.md"
+    ]
+  },
+  "plantilla-proyecto-premiere": {
+    "file": "/descargas/plantilla-proyecto-premiere.zip",
+    "bytes": 774002,
+    "size": "756 KB",
+    "files": [
+      "01_BIBLIOTECA/CATALOGO.txt",
+      "01_BIBLIOTECA/LUTS/oliva-calido-suave.cube",
+      "01_BIBLIOTECA/LUTS/oliva-calido.cube",
+      "LEEME.txt"
+    ]
+  },
+  "guia-prompts-higgsfield": {
+    "file": "/descargas/guia-prompts-higgsfield.zip",
+    "bytes": 6334,
+    "size": "6 KB",
+    "files": [
+      "guia-prompts-higgsfield.md"
+    ]
+  },
+  "plantilla-plan-contenido": {
+    "file": "/descargas/plantilla-plan-contenido.zip",
+    "bytes": 2307,
+    "size": "2 KB",
+    "files": [
+      "COMO-USARLO.md",
+      "plan-de-contenido.csv"
+    ]
+  },
+  "plantilla-estructuras-carrusel": {
+    "file": "/descargas/plantilla-estructuras-carrusel.zip",
+    "bytes": 2083,
+    "size": "2 KB",
+    "files": [
+      "estructuras-carrusel.md"
+    ]
+  },
+  "script-investigacion-reels": {
+    "file": "/descargas/script-investigacion-reels.zip",
+    "bytes": 3635,
+    "size": "4 KB",
+    "files": [
+      "investigar_reels.py",
+      "LEEME.md"
+    ]
+  }
+}

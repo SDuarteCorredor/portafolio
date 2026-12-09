@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ContentPage } from '../components/page/ContentPage'
 import { childrenOf } from '../content/index.js'
@@ -7,7 +8,7 @@ import { work, featuredSlugs } from '../data'
 import { OtherProjects } from '../components/OtherProjects'
 import { CaseStack } from '../components/CaseStack'
 import { ResourceGrid } from '../components/ResourceCard'
-import { resources } from '../content/recursos.js'
+import { resources, GROUPS } from '../content/recursos.js'
 
 // Punto 17 — los hubs son la cabeza del cluster: enlazan a TODOS sus hijos con
 // un enlace descriptivo cada uno. Es lo que convierte un montón de páginas
@@ -80,21 +81,48 @@ function WorkStack({ items }) {
   )
 }
 
-/** Grilla de repos — el índice del cluster de recursos. */
+/**
+ * Índice del cluster de recursos: va primero, sin portada. Un filtro por tipo
+ * (skills, plantillas, guías, código) y la grilla. Todas las tarjetas están en
+ * el HTML prerenderizado; el filtro solo las oculta, así Google ve el catálogo
+ * completo.
+ */
 function ResourcesIndex({ items }) {
+  const [group, setGroup] = useState('todos')
+  const groups = GROUPS.map((g) => ({ ...g, n: items.filter((r) => r.group === g.id).length })).filter((g) => g.n > 0)
+  const shown = group === 'todos' ? items : items.filter((r) => r.group === group)
+
+  const tab = (active) =>
+    'rounded-full border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors ' +
+    (active ? 'border-santi bg-santi text-white' : 'border-line text-muted hover:border-santi/50 hover:text-fg')
+
   return (
-    <section aria-labelledby="cluster-title" className="mt-14">
-      <div className="mb-5 flex items-center gap-3">
-        <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-santi">Índice</span>
-        <span className="h-px w-10 bg-line" />
+    <section aria-labelledby="cluster-title" className="mt-10">
+      <h2 id="cluster-title" className="sr-only">Todos los recursos</h2>
+
+      <div role="tablist" aria-label="Filtrar recursos por tipo" className="flex flex-wrap gap-2">
+        <button type="button" role="tab" aria-selected={group === 'todos'} onClick={() => setGroup('todos')} className={tab(group === 'todos')}>
+          Todos <span className="opacity-60">{items.length}</span>
+        </button>
+        {groups.map((g) => (
+          <button
+            key={g.id}
+            type="button"
+            role="tab"
+            aria-selected={group === g.id}
+            onClick={() => {
+              setGroup(g.id)
+              trackCta(g.label, 'recursos_filtro')
+            }}
+            className={tab(group === g.id)}
+          >
+            {g.label} <span className="opacity-60">{g.n}</span>
+          </button>
+        ))}
       </div>
 
-      <h2 id="cluster-title" className="font-grotesk text-big font-bold leading-[1.06] tracking-[-0.02em]">
-        {items.length === 1 ? 'El primer recurso' : `Los ${items.length} recursos`}
-      </h2>
-
-      <div className="mt-9">
-        <ResourceGrid items={items} source="cluster_hub" />
+      <div className="mt-8">
+        <ResourceGrid items={shown} source="cluster_hub" />
       </div>
     </section>
   )
@@ -122,10 +150,10 @@ export default function ClusterHub({ page }) {
       <OtherProjects />
     </>
   )
-  if (isResources && resources.length > 0) afterHeader = <Reveal><ResourcesIndex items={resources} /></Reveal>
+  if (isResources && resources.length > 0) afterHeader = <ResourcesIndex items={resources} />
 
   return (
-    <ContentPage page={page} afterHeader={afterHeader} projectsFirst={isWork}>
+    <ContentPage page={page} afterHeader={afterHeader} projectsFirst={isWork || isResources}>
       {!isWork && !isResources && children.length > 0 && (
         <Reveal>
           <section aria-labelledby="cluster-title" className="mt-16 border-t border-line pt-12">

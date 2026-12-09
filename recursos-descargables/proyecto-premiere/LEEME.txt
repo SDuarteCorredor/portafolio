@@ -1,0 +1,48 @@
+PLANTILLA DE PROYECTO PARA PREMIERE PRO
+Iván Santiago Duarte · ivansantiagoduarte.com/recursos/
+
+QUÉ HAY AQUÍ
+AAAA-MM-DD_tema   la carpeta que se duplica para cada video
+01_BIBLIOTECA     los recursos que sirven para todos los videos (una sola copia)
+
+PROYECTO NUEVO
+1. Duplica la carpeta AAAA-MM-DD_tema.
+2. Renómbrala con la fecha y el tema: 2026-12-06_musica.
+3. Si trabajas desde Google Drive o OneDrive, marca la carpeta como
+   "disponible sin conexión": así Premiere lee los videos del disco y no de internet.
+
+DÓNDE VA CADA COSA
+01_PROYECTO            el archivo .prproj
+02_A-ROLL              tomas principales (CAM-A, y CAM-B si hubo segunda cámara)
+03_B-ROLL              manos, objetos, detalles, lugar
+04_AUDIO
+  01_PISTA-FINAL       la mezcla terminada de la canción
+  02_PISTAS-SEPARADAS  voz, guitarra, batería, etc. por separado
+  03_VOZ               voz hablada o narración
+  04_EFECTOS-DE-SONIDO
+05_FOTOS-Y-GRAFICOS
+06_LUTS                solo LUTs exclusivos de este video
+07_GUION-Y-REFERENCIAS
+08_EXPORTS             BORRADORES y FINALES
+09_PROXIES             copias livianas para editar; se pueden volver a crear
+
+EN PREMIERE
+1. Crea el proyecto y guárdalo en 01_PROYECTO.
+2. Arrastra 02, 03, 04 y 05 al panel Proyecto: cada carpeta entra como bin.
+3. No muevas ni renombres archivos después de importarlos: Premiere pierde el enlace.
+4. Si hay pista final: selecciona tomas + pista > clic derecho >
+   Crear secuencia de origen multicámara > sincronizar por audio.
+
+RECURSOS REUTILIZABLES
+LUTs, efectos, música libre, logos y presets viven una sola vez en 01_BIBLIOTECA.
+Impórtalos desde ahí y anota cada uno en CATALOGO.txt con su licencia.
+
+LOS DOS LUTS INCLUIDOS
+oliva-calido-suave.cube y oliva-calido.cube: look cálido oliva, hechos por mí.
+Son para video normal (Rec.709), no para log. Empieza al 30-50 % de intensidad
+sobre una imagen ya corregida. Puedes usarlos en proyectos personales y comerciales;
+lo que no puedes es revenderlos ni redistribuirlos como pack propio.
+
+COPIA DE SEGURIDAD
+Guarda los originales en otro lugar antes de borrarlos de la cámara o el teléfono.
+Licencia de la plantilla: CC BY 4.0.

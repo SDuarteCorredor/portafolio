@@ -187,12 +187,28 @@ function creativeWorkSchema(page) {
     about: m.scope?.map((s) => ({ '@type': 'Thing', name: s })),
     sameAs: m.externalUrl ? [m.externalUrl, m.behanceUrl].filter(Boolean) : undefined,
     image: page.image?.src ? absUrl(page.image.src).replace(/\/$/, '') : undefined,
+    ...downloadFields(page),
   })
+}
+
+const SPDX = { 'CC BY 4.0': 'CC-BY-4.0' }
+
+/** Campos comunes de un recurso descargable: gratis, con licencia y archivo. */
+function downloadFields(page) {
+  const d = page.downloadMeta
+  if (!d) return {}
+  return {
+    isAccessibleForFree: true,
+    inLanguage: 'es',
+    license: d.license ? `https://spdx.org/licenses/${SPDX[d.license] || d.license}.html` : undefined,
+    dateModified: d.updatedAt || undefined,
+    encodingFormat: 'application/zip',
+  }
 }
 
 /** Ficha de un recurso: el repo de GitHub como código fuente publicado. */
 function softwareSourceCodeSchema(page) {
-  const m = page.repoMeta || {}
+  const m = page.repoMeta || page.downloadMeta || {}
   return prune({
     '@type': 'SoftwareSourceCode',
     '@id': `${absUrl(page.path)}#code`,
@@ -201,7 +217,7 @@ function softwareSourceCodeSchema(page) {
     url: absUrl(page.path),
     codeRepository: m.url,
     programmingLanguage: m.language || undefined,
-    license: m.license ? `https://spdx.org/licenses/${m.license}.html` : undefined,
+    license: m.license ? `https://spdx.org/licenses/${SPDX[m.license] || m.license}.html` : undefined,
     dateModified: m.updatedAt || undefined,
     keywords: (m.tags || []).join(', ') || undefined,
     author: { '@id': ID.person },
