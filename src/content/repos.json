@@ -2,6 +2,30 @@
   "owner": "SDuarteCorredor",
   "repos": [
     {
+      "name": "guiones-virales",
+      "description": "Skill para escribir guiones de reels/TikTok/carruseles que no salen planos: formatos medidos en outliers, ganchos, retención, grabación y scripts de análisis",
+      "url": "https://github.com/SDuarteCorredor/guiones-virales",
+      "homepage": null,
+      "language": "Python",
+      "topics": [],
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-12-15",
+      "updatedAt": "2026-12-15",
+      "defaultBranch": "main",
+      "readme": {
+        "summary": "Skill para Claude Code (y cualquier agente que lea skills en Markdown) que escribe guiones de reels, TikToks, Shorts y carruseles que no salen planos.",
+        "headings": [
+          "Qué trae",
+          "Instalar",
+          "Scripts",
+          "Cuentas estudiadas (créditos)"
+        ],
+        "image": null
+      }
+    },
+    {
       "name": "generacion-carruseles",
       "description": "Carruseles de Instagram, Facebook y LinkedIn con Claude Code: de un referente a PNG listos para publicar, para varias marcas.",
       "url": "https://github.com/SDuarteCorredor/generacion-carruseles",
