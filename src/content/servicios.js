@@ -230,7 +230,7 @@ export const servicios = [
           {
             h3: 'Por qué el creativo pesa más que el público',
             body: [
-              'Desde que Meta empujó los públicos amplios, segmentar por intereses dejó de ser la palanca principal. El algoritmo encuentra al comprador si el anuncio le da señales claras de a quién le habla. Por eso produzco variantes: no una pieza bonita, sino cinco versiones que dicen cosas distintas, para descubrir cuál conecta con plata real.',
+              'Desde que Meta empujó los públicos amplios, segmentar por intereses dejó de ser la palanca principal. El algoritmo encuentra al comprador si el anuncio le da señales claras de a quién le habla. Por eso produzco variantes: no una pieza bonita, sino cinco versiones que dicen cosas distintas, para descubrir cuál conecta con plata real. Cuando hacen falta más versiones de las que se pueden fotografiar, las produzco con IA: /servicios/anuncios-ia/.',
             ],
             list: {
               variant: 'check',

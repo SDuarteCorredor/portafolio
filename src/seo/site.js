@@ -1,9 +1,13 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Configuración global de SEO. Única fuente de verdad para canonicals, sitemap,
 // robots, llms.txt y JSON-LD. Si cambia el dominio, se cambia SOLO aquí.
+//
+// Va con www porque es la dirección que responde: en Vercel, el dominio sin www
+// redirige (308) hacia esta. Un canonical que apunta a una redirección le da a
+// Google señales contradictorias.
 // ─────────────────────────────────────────────────────────────────────────────
 
-export const SITE_URL = 'https://ivansantiagoduarte.com'
+export const SITE_URL = 'https://www.ivansantiagoduarte.com'
 export const SITE_NAME = 'Iván Santiago Duarte'
 export const LOCALE = 'es_CO'
 export const LANG = 'es'
@@ -16,25 +20,23 @@ export const BUSINESS = {
   name: 'Iván Santiago Duarte — Marketing Digital',
   legalName: 'Iván Santiago Duarte',
   description:
-    'Especialista en marketing digital en Bogotá: Google Ads, Meta Ads, SEO/SEM, ' +
-    'e-commerce, branding y productos digitales con inteligencia artificial.',
+    'Especialista en marketing digital en Bogotá: anuncios con IA, Meta Ads, Google Ads, ' +
+    'landing pages y automatizaciones, SEO/SEM, e-commerce, branding y producto digital.',
   email: 'ivansantiagoduarte@outlook.com',
   telephone: '+573165371483',
   whatsapp: 'https://wa.me/573165371483',
   streetAddress: null, // trabajo remoto — sin dirección física pública
   addressLocality: 'Bogotá',
-  addressRegion: 'Cundinamarca',
-  postalCode: '110111',
+  addressRegion: 'Bogotá D.C.',
   addressCountry: 'CO',
-  latitude: 4.710989,
-  longitude: -74.072092,
   priceRange: '$$',
   foundingDate: '2016',
-  areaServed: ['Colombia', 'México', 'España', 'Estados Unidos', 'LATAM'],
+  areaServed: ['Bogotá', 'Colombia', 'México', 'España', 'Estados Unidos', 'LATAM'],
   openingHours: [{ days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '18:00' }],
   sameAs: [
     'https://www.linkedin.com/in/santiagoduartec',
     'https://www.behance.net/santiagoduartec',
+    'https://github.com/SDuarteCorredor',
   ],
 }
 
