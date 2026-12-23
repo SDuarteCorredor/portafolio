@@ -405,7 +405,7 @@ export const cursos = [
       {
         path: '/servicios/',
         label: 'Servicios',
-        note: 'Si prefieres que lo haga contigo en tu negocio en lugar de aprenderlo, estos son los seis frentes de trabajo.',
+        note: 'Si prefieres que lo haga contigo en tu negocio en lugar de aprenderlo, estos son los ocho frentes de trabajo.',
       },
       {
         path: '/recursos/',

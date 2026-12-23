@@ -162,12 +162,51 @@ function ProductoIa() {
   )
 }
 
+/** Anuncios con IA — la pieza vertical y la chispa. */
+function AnunciosIa() {
+  return (
+    <>
+      <rect x="10" y="9" width="20" height="31" rx="4" fill="none" stroke="currentColor" strokeWidth="2" />
+      <path d="M15 33h10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" opacity="0.55" />
+      <path d="M15 28l4-5 3 3 3-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.55" />
+      <path d="M37 9l1.8 5.2L44 16l-5.2 1.8L37 23l-1.8-5.2L30 16l5.2-1.8Z" fill="currentColor" />
+    </>
+  )
+}
+
+/** Landing — la página, su botón y el contacto que sale de ella. */
+function Landing() {
+  return (
+    <>
+      <rect x="7" y="9" width="26" height="30" rx="4" fill="none" stroke="currentColor" strokeWidth="2" />
+      <path d="M13 17h14M13 22h9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" opacity="0.55" />
+      <rect x="13" y="28" width="12" height="5" rx="2.5" fill="currentColor" />
+      <path d="M33 30.5h6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="41" cy="30.5" r="3" fill="none" stroke="currentColor" strokeWidth="2" />
+    </>
+  )
+}
+
+/** Zona — el punto en el mapa. */
+function Zona() {
+  return (
+    <>
+      <path d="M24 38s11-10.2 11-19a11 11 0 0 0-22 0c0 8.8 11 19 11 19Z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+      <circle cx="24" cy="19" r="4" fill="currentColor" />
+      <path d="M12 38c-3 .8-5 1.9-5 3M36 38c3 .8 5 1.9 5 3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" opacity="0.55" />
+    </>
+  )
+}
+
 // La clave es el `slug` del servicio en data.js; la estrategia general no tiene
 // página propia, así que va por su número.
 const GLYPHS = {
   '01': Estrategia,
   'google-ads': Pauta,
   'meta-ads': Meta,
+  'anuncios-ia': AnunciosIa,
+  'landing-pages': Landing,
+  zona: Zona,
   'seo-sem': Seo,
   ecommerce: Ecommerce,
   branding: Branding,

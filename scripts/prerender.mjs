@@ -34,9 +34,11 @@ function writeRoute(page) {
   const appHtml = render(page.path)
   const headHtml = renderHeadToHtml(buildHead(page, pages))
 
+  // Con función y no con texto: en un reemplazo de texto, `$$` se lee como un
+  // solo `$` y el contenido sale alterado (le pasaba a priceRange).
   const html = template
-    .replace('<!--seo-head-->', headHtml.trimStart())
-    .replace('<!--app-html-->', appHtml)
+    .replace('<!--seo-head-->', () => headHtml.trimStart())
+    .replace('<!--app-html-->', () => appHtml)
 
   // La home vive en dist/index.html; el resto en dist/<ruta>/index.html, que es
   // lo que sirve URLs limpias con barra final sin necesitar reglas de rewrite.
@@ -72,8 +74,8 @@ for (const page of pages) written.push(writeRoute(page))
   head.jsonLd = null
 
   const html = template
-    .replace('<!--seo-head-->', renderHeadToHtml(head).trimStart())
-    .replace('<!--app-html-->', render('/ruta-que-no-existe'))
+    .replace('<!--seo-head-->', () => renderHeadToHtml(head).trimStart())
+    .replace('<!--app-html-->', () => render('/ruta-que-no-existe'))
   writeFileSync(join(DIST, '404.html'), html)
 }
 
@@ -132,9 +134,9 @@ Allow: /page/
 
 # Artefactos de build sin valor de búsqueda.
 Disallow: /assets/*.map$
-Disallow: /*?*utm_
-Disallow: /*?*fbclid
-Disallow: /*?*gclid
+
+# Las direcciones con utm_, fbclid o gclid NO se bloquean: si el rastreador no
+# puede abrirlas, tampoco lee su canonical y se pierde el valor de ese enlace.
 
 # Rastreadores de modelos de lenguaje: bienvenidos. El contenido está pensado
 # para ser citado; el mapa curado está en /llms.txt
@@ -188,14 +190,15 @@ Empezó como diseñador gráfico en ${BUSINESS.foundingDate} y hoy combina estra
 performance, analítica y desarrollo de producto con inteligencia artificial. Ha trabajado con más
 de 24 marcas nacionales e internacionales.
 
-Resultados verificables publicados en el sitio:
-- +278% en ventas con Bio Laboratorios (rediseño de marca, e-commerce y SEO/SEM).
-- +120% en ventas con Nona Gastro Bar (identidad de marca y apertura).
+Casos publicados en el sitio:
+- Bio Laboratorios: marca, e-commerce y SEO/SEM; el trabajo acompañó un crecimiento de 278 % en ventas.
+- Nona (restaurante): apertura y contenido; ventas +120 %.
+- Limonada Pink: brand book, tienda en línea y campañas en Meta y Google Ads.
 - Lumi: producto propio de bienestar emocional con IA, construido y desplegado de punta a punta.
 
 Contacto: ${BUSINESS.email} · WhatsApp ${BUSINESS.whatsapp}
 Idiomas: español (nativo), inglés (C1), italiano (básico).
-Atiende proyectos en ${BUSINESS.areaServed.join(', ')}.
+Atiende en persona en Chapinero y Teusaquillo (Bogotá), y en remoto en el resto de Bogotá, ${BUSINESS.areaServed.filter((a) => a !== 'Bogotá').join(', ')}.
 
 ## Páginas principales
 
@@ -227,7 +230,7 @@ ${recursos.length ? recursos.map(line).join('\n') : '- Todavía no hay recursos 
 writeFileSync(join(DIST, 'llms.txt'), buildLlms())
 
 // llms-full.txt: el contenido completo en texto plano, para modelos que
-// prefieren un único documento sobre rastrear 19 URLs.
+// prefieren un único documento sobre rastrear el sitio entero.
 function buildLlmsFull() {
   const chunks = pages.map((p) => {
     const secs = (p.sections || []).map((s) => {
@@ -246,7 +249,7 @@ function buildLlmsFull() {
     return [
       `# ${p.h1}`,
       `URL: ${absUrl(p.path)}`,
-      p.intent ? `Intención de búsqueda (${p.intent.type}): «${p.intent.query}». ${p.intent.audience}` : '',
+      p.intent ? `Para quién es: ${p.intent.audience}` : '',
       p.tldr?.length ? `## En resumen\n\n${p.tldr.map((t) => `- ${t}`).join('\n')}` : '',
       p.lead,
       secs,

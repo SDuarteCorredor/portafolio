@@ -8,7 +8,7 @@ configurar a mano una sola vez, y cómo agregar contenido sin romper nada.
 ## 1. Arquitectura
 
 El sitio era una sola página con anclas (`#trabajo`, `#servicios`). Ahora son
-**19 URLs reales**, cada una con su propio título, descripción, H1 y datos
+**URLs reales**, cada una con su propio título, descripción, H1 y datos
 estructurados. El HTML se genera **en tiempo de build**, no en el navegador:
 
 ```
@@ -30,8 +30,8 @@ mantiene el `<head>` sincronizado sin recargar.
 
 | Cluster | URLs |
 |---|---|
-| Raíz | `/` |
-| Servicios | `/servicios/` + `google-ads`, `meta-ads`, `seo-sem`, `ecommerce`, `branding`, `producto-ia` |
+| Raíz | `/` (siempre con `www`: el dominio sin `www` redirige) |
+| Servicios | `/servicios/` + `google-ads`, `meta-ads`, `seo-sem`, `ecommerce`, `branding`, `producto-ia`, `anuncios-ia`, `landing-pages`, `chapinero-teusaquillo` |
 | Trabajo | `/trabajo/` + `lumi`, `bio-laboratorios`, `blu-smartphones`, `nona-gastro-bar`, `limonada-pink`, `aiiso-consulting`, `growthbro`, `asignar` |
 | Sueltas | `/perfil/`, `/contacto/` |
 
@@ -77,13 +77,13 @@ desde `src/seo/analytics.js`.
 ### Search Console
 
 1. Search Console → **Añadir propiedad → Prefijo de URL** →
-   `https://ivansantiagoduarte.com` → método **Etiqueta HTML**.
+   `https://www.ivansantiagoduarte.com` → método **Etiqueta HTML**.
 2. Copiar **solo el valor del atributo `content`**, no la etiqueta entera.
 3. Vercel → `VITE_GSC_VERIFICATION` = ese valor → redesplegar.
 4. Volver a Search Console y pulsar **Verificar**.
 5. **Sitemaps → Añadir sitemap** → escribir `sitemap.xml` → Enviar.
 
-El sitemap está en `https://ivansantiagoduarte.com/sitemap.xml` y también
+El sitemap está en `https://www.ivansantiagoduarte.com/sitemap.xml` y también
 declarado en `robots.txt`, que es como Google lo descubre sin que nadie lo envíe.
 
 > Alternativa más robusta: verificar por **dominio** (registro TXT en el DNS).

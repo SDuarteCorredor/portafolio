@@ -283,7 +283,7 @@ function CaseHeroArt({ page }) {
   )
 }
 
-// Las páginas de servicio del sitio no son exactamente los seis items de
+// Las páginas de servicio del sitio no son exactamente los items de
 // `services` en data.js: ahí Google y Meta van juntos en una fila, y acá cada
 // uno tiene su página.
 //
@@ -293,6 +293,9 @@ function CaseHeroArt({ page }) {
 const SERVICE_BY_PATH = {
   '/servicios/google-ads/': { slug: 'google-ads', tags: ['Search', 'Performance Max', 'Remarketing'] },
   '/servicios/meta-ads/': { slug: 'meta-ads', tags: ['Facebook', 'Instagram', 'Creativo'] },
+  '/servicios/anuncios-ia/': { slug: 'anuncios-ia', tags: ['Conceptos', 'Hooks', 'Copy'] },
+  '/servicios/landing-pages/': { slug: 'landing-pages', tags: ['WhatsApp', 'n8n', 'CRM'] },
+  '/servicios/chapinero-teusaquillo/': { slug: 'zona', tags: ['Chapinero', 'Teusaquillo', 'Google Maps'] },
   '/servicios/seo-sem/': { slug: 'seo-sem', tags: ['SEO técnico', 'Contenido', 'SEM'] },
   '/servicios/ecommerce/': { slug: 'ecommerce', tags: ['WooCommerce', 'Shopify', 'CRO'] },
   '/servicios/branding/': { slug: 'branding', tags: ['Identidad', 'Brand book', 'Piezas'] },
@@ -465,7 +468,7 @@ function WorkHubArt() {
 }
 
 /**
- * Hub de servicios — las seis marcas en cascada.
+ * Hub de servicios — las marcas en cascada.
  *
  * La primera versión era una grilla de 2 × 3 con una inclinación mínima. Sin
  * profundidad real se leía como seis botones planos, no como un sistema de
@@ -601,7 +604,7 @@ const GENERIC_FACTS = {
   '/perfil/': ['+6 años', '24+ marcas', 'Bogotá, CO'],
   '/contacto/': ['Mismo día hábil', 'WhatsApp · Correo', 'Remote-ready'],
   '/trabajo/': ['8 casos', '+278% en ventas', '2019 — 2026'],
-  '/servicios/': ['6 servicios', 'Estrategia a deploy', 'Medible'],
+  '/servicios/': ['8 servicios', 'Estrategia a deploy', 'Medible'],
 }
 
 /**

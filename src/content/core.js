@@ -40,7 +40,7 @@ export const core = [
     tldr: [
       'Más de 6 años en el oficio y 24+ marcas posicionadas, entre nacionales e internacionales.',
       'Con Bio Laboratorios el rediseño de marca, la tienda y el trabajo de SEO/SEM acompañaron un crecimiento de +278% en ventas; con Nona Gastro Bar, +120%.',
-      'Seis frentes de trabajo: Google Ads, Meta Ads, SEO y SEM, e-commerce, branding y producto con IA. Se contratan sueltos o combinados.',
+      'Ocho frentes de trabajo: anuncios con IA, Meta Ads, Google Ads, landing pages con automatización, SEO y SEM, e-commerce, branding y producto con IA. Se contratan sueltos o combinados.',
       'Vengo del diseño gráfico (2016), me formé en marketing y hoy construyo producto: Lumi está en línea, no en una presentación.',
       'Base en Bogotá, trabajo remoto con Colombia y el resto de LATAM. Español nativo, inglés C1.',
     ],
@@ -82,14 +82,16 @@ export const core = [
         ],
       },
       {
-        h2: 'Los seis frentes de trabajo',
+        h2: 'Los ocho frentes de trabajo',
         body: [
           'Cada servicio tiene su propia página con el método completo, lo que necesito de tu lado y cómo se reporta. El hub con la comparación completa está en /servicios/.',
         ],
         table: {
-          caption: 'Los seis servicios, qué resuelve cada uno y dónde leer el detalle',
+          caption: 'Los ocho servicios, qué resuelve cada uno y dónde leer el detalle',
           head: ['Servicio', 'Qué resuelve', 'Página'],
           rows: [
+            ['Anuncios con IA', 'Tener más ideas para probar sin una producción por cada una', '/servicios/anuncios-ia/'],
+            ['Landing pages y automatización', 'Que el clic termine en un contacto atendido', '/servicios/landing-pages/'],
             ['Google Ads', 'Capturar demanda que ya existe y medirla al CPA', '/servicios/google-ads/'],
             ['Meta Ads', 'Crear demanda donde todavía no la buscan', '/servicios/meta-ads/'],
             ['SEO y SEM', 'Dejar de depender del presupuesto diario para aparecer', '/servicios/seo-sem/'],
@@ -181,7 +183,7 @@ export const core = [
       {
         path: '/servicios/',
         label: 'Servicios',
-        note: 'Los seis frentes explicados, con la tabla de qué necesitas según el punto en el que está tu negocio.',
+        note: 'Los ocho frentes explicados, con la tabla de qué necesitas según el punto en el que está tu negocio.',
       },
       {
         path: '/trabajo/',
@@ -213,7 +215,7 @@ export const core = [
     },
 
     schemaType: 'ProfilePage',
-    updated: '2026-08-24',
+    updated: '2026-12-23',
     priority: 1.0,
   },
 
@@ -228,8 +230,8 @@ export const core = [
 
     metaTitle: 'Servicios de marketing digital | Iván Santiago Duarte',
     metaDescription:
-      'Google Ads, Meta Ads, SEO/SEM, e-commerce, branding y producto con IA. Mira qué servicio necesita tu negocio según el punto en el que está hoy.',
-    h1: 'Seis servicios que se contratan sueltos o se combinan según el problema',
+      'Anuncios con IA, Meta y Google Ads, landing pages, SEO, e-commerce, branding y producto con IA. Mira qué necesita tu negocio según el punto en el que está.',
+    h1: 'Ocho servicios que se contratan sueltos o se combinan según el problema',
     keywords: [
       'servicios de marketing digital bogotá',
       'agencia google ads y meta ads',
@@ -249,7 +251,7 @@ export const core = [
     },
 
     tldr: [
-      'Seis servicios: Google Ads, Meta Ads, SEO y SEM, e-commerce, branding y diseño, y producto digital con IA.',
+      'Ocho servicios: anuncios con IA, Meta Ads, Google Ads, landing pages y automatización, SEO y SEM, e-commerce, branding y diseño, y producto digital con IA.',
       'No todos sirven al mismo tiempo: la tabla de esta página cruza el momento del negocio con el servicio que corresponde.',
       'La regla que aplico: si la tienda no convierte, mejorar la campaña solo encarece la fuga.',
       'Cada servicio se puede contratar solo, pero el resultado grande casi siempre viene de combinar dos o tres.',
@@ -257,19 +259,29 @@ export const core = [
     ],
 
     lead:
-      'La pregunta que más me hacen no es cuánto cuesta, sino por dónde empezar. Y la respuesta honesta es que depende del punto en el que esté el negocio: no le sirve lo mismo a una marca que abre la semana entrante que a una tienda que ya factura y está estancada. Estos seis servicios son los frentes en los que trabajo, y esta página está armada para que elijas con criterio y no por lo que esté de moda. Si después de leerla sigues sin saber cuál es el tuyo, escríbeme y lo miramos juntos.',
+      'La pregunta que más me hacen no es cuánto cuesta, sino por dónde empezar. Y la respuesta honesta es que depende del punto en el que esté el negocio: no le sirve lo mismo a una marca que abre la semana entrante que a una tienda que ya factura y está estancada. Estos ocho servicios son los frentes en los que trabajo, y esta página está armada para que elijas con criterio y no por lo que esté de moda. Si después de leerla sigues sin saber cuál es el tuyo, escríbeme y lo miramos juntos.',
     ctaInline: { label: 'No sé cuál necesito, ayúdame a elegir', href: '/contacto/' },
 
     sections: [
       {
-        h2: 'Los seis servicios y qué resuelve cada uno',
+        h2: 'Los ocho servicios y qué resuelve cada uno',
         body: [
           'Cada uno tiene su propia página con el método completo, lo que necesito de tu lado, cómo reporto y las preguntas frecuentes de ese frente en particular. Esta tabla es el mapa; el detalle está un clic más adentro.',
         ],
         table: {
-          caption: 'Los seis servicios: qué problema resuelve cada uno y dónde leer el método completo',
+          caption: 'Los ocho servicios: qué problema resuelve cada uno y dónde leer el método completo',
           head: ['Servicio', 'El problema que resuelve', 'Página'],
           rows: [
+            [
+              'Anuncios con IA',
+              'Siempre pautas con las mismas dos piezas y ya se desgastaron',
+              '/servicios/anuncios-ia/',
+            ],
+            [
+              'Landing pages y automatización',
+              'Llegan clics y mensajes, pero los contactos se pierden',
+              '/servicios/landing-pages/',
+            ],
             [
               'Google Ads',
               'Hay gente buscando lo que vendes y le está apareciendo otro',
@@ -312,6 +324,12 @@ export const core = [
           caption: 'Momento del negocio, síntoma típico y por dónde conviene empezar',
           head: ['En qué punto estás', 'Síntoma típico', 'Por dónde empiezo', 'Servicio'],
           rows: [
+            [
+              'Tienes un local en Chapinero o Teusaquillo',
+              'El local funciona, pero cuesta que gente nueva lo encuentre',
+              'Visita, ficha de Google, Instagram y forma de reservar',
+              '/servicios/chapinero-teusaquillo/',
+            ],
             [
               'Vas a lanzar y no existes todavía',
               'No hay nombre, ni identidad, ni quién te busque',
@@ -509,13 +527,13 @@ export const core = [
 
     image: {
       src: '/og/servicios-marketing-digital-bogota.png',
-      alt: 'Mapa de los seis servicios de marketing digital que ofrece Iván Santiago Duarte, desde branding hasta producto con inteligencia artificial',
+      alt: 'Mapa de los ocho servicios de marketing digital que ofrece Iván Santiago Duarte, desde branding hasta producto con inteligencia artificial',
       width: 1200,
       height: 630,
     },
 
     schemaType: 'CollectionPage',
-    updated: '2026-08-24',
+    updated: '2026-12-23',
     priority: 0.9,
   },
 
@@ -773,7 +791,7 @@ export const core = [
       {
         path: '/servicios/',
         label: 'Servicios',
-        note: 'Los seis frentes que se combinaron en estos proyectos, explicados uno por uno.',
+        note: 'Los ocho frentes que se combinaron en estos proyectos, explicados uno por uno.',
       },
       {
         path: '/contacto/',

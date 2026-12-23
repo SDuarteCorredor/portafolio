@@ -3,12 +3,13 @@
 
 import { core } from './core.js'
 import { servicios } from './servicios.js'
+import { serviciosFreelance } from './servicios-freelance.js'
 import { trabajo } from './trabajo.js'
 import { recursos } from './recursos.js'
 import { cursos } from './aula.js'
 
 /** Todas las páginas del sitio, en orden de importancia. */
-export const pages = [...core, ...servicios, ...trabajo, ...cursos, ...recursos]
+export const pages = [...core, ...servicios, ...serviciosFreelance, ...trabajo, ...cursos, ...recursos]
 
 /** Índice por ruta, para lookup O(1). */
 export const pagesByPath = new Map(pages.map((p) => [p.path, p]))

@@ -56,13 +56,7 @@ export function localBusinessSchema() {
       streetAddress: BUSINESS.streetAddress,
       addressLocality: BUSINESS.addressLocality,
       addressRegion: BUSINESS.addressRegion,
-      postalCode: BUSINESS.postalCode,
       addressCountry: BUSINESS.addressCountry,
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: BUSINESS.latitude,
-      longitude: BUSINESS.longitude,
     },
     areaServed: BUSINESS.areaServed.map((a) => ({ '@type': 'AdministrativeArea', name: a })),
     openingHoursSpecification: BUSINESS.openingHours.map((h) => ({
@@ -102,7 +96,8 @@ export function personSchema(services = []) {
       { '@type': 'Language', name: 'Italiano', alternateName: 'it' },
     ],
     knowsAbout: [
-      'Marketing digital', 'Google Ads', 'Meta Ads', 'SEO', 'SEM',
+      'Marketing digital', 'Anuncios con inteligencia artificial', 'Landing pages',
+      'Automatización con n8n', 'Google Ads', 'Meta Ads', 'SEO', 'SEM',
       'E-commerce', 'Branding', 'Google Analytics 4', 'Looker Studio',
       'WooCommerce', 'Shopify', 'Producto digital con inteligencia artificial',
     ],
@@ -159,12 +154,13 @@ function serviceSchema(page) {
   return prune({
     '@type': 'Service',
     '@id': `${absUrl(page.path)}#service`,
-    name: page.navLabel,
-    serviceType: page.navLabel,
+    name: page.serviceType || page.navLabel,
+    serviceType: page.serviceType || page.navLabel,
     description: page.metaDescription,
     url: absUrl(page.path),
     provider: { '@id': ID.business },
-    areaServed: BUSINESS.areaServed.map((a) => ({ '@type': 'AdministrativeArea', name: a })),
+    // Una página de zona declara la suya; el resto hereda la general.
+    areaServed: (page.areaServed || BUSINESS.areaServed).map((a) => ({ '@type': 'AdministrativeArea', name: a })),
     audience: page.intent?.audience
       ? { '@type': 'Audience', audienceType: page.intent.audience }
       : undefined,
@@ -247,7 +243,6 @@ function webPageSchema(page) {
     inLanguage: 'es-CO',
     isPartOf: { '@id': ID.website },
     about: { '@id': ID.person },
-    datePublished: page.updated,
     dateModified: page.updated,
     primaryImageOfPage: page.image?.src
       ? { '@type': 'ImageObject', url: absUrl(page.image.src).replace(/\/$/, ''), caption: page.image.alt }

@@ -145,7 +145,10 @@ for (const { url, dom } of docs) {
   // Canonical, robots y Open Graph.
   const canonical = dom.querySelector('link[rel="canonical"]')?.getAttribute('href')
   if (!canonical) fail('canonical', `${url} no tiene canonical`)
-  else if (!canonical.startsWith('https://')) fail('canonical', `${url} canonical no absoluto: ${canonical}`)
+  else if (url !== '/404/' && canonical !== `https://www.ivansantiagoduarte.com${url}`) {
+    // El dominio sin www redirige: un canonical sin www apunta a una redirección.
+    fail('canonical', `${url} canonical distinto de la dirección real: ${canonical}`)
+  }
 
   const robots = dom.querySelector('meta[name="robots"]')?.getAttribute('content') || ''
   if (!robots) fail(25, `${url} no declara meta robots`)
@@ -186,7 +189,7 @@ for (const { url, dom } of docs) {
   // Punto 10 y puntos 12/14 — intención y TL;DR, en ese orden.
   const html = dom.toString()
   if (url !== '/404/') {
-    const intentAt = html.indexOf('Intención')
+    const intentAt = html.indexOf('data-search-intent')
     const tldrAt = html.indexOf('TL;DR')
     if (intentAt === -1) fail(10, `${url} no declara la intención de búsqueda`)
     if (tldrAt === -1) fail(12, `${url} no tiene bloque TL;DR`)
@@ -251,7 +254,7 @@ if (existsSync(join(DIST, 'sitemap.xml'))) {
   // Punto 11 — el sitemap cubre todas las páginas indexables.
   const indexable = docs.filter((d) => d.url !== '/404/')
   for (const d of indexable) {
-    const expected = `https://ivansantiagoduarte.com${d.url}`
+    const expected = `https://www.ivansantiagoduarte.com${d.url}`
     if (!locs.includes(expected)) fail(11, `El sitemap no incluye ${d.url}`)
   }
   // Punto 25 — y no cuela ninguna paginada.
@@ -263,7 +266,7 @@ if (existsSync(join(DIST, 'sitemap.xml'))) {
   // Punto 13 — el sitemap tiene que ser alcanzable desde robots.txt para poder
   // enviarlo a Search Console.
   const robotsTxt = readFileSync(join(DIST, 'robots.txt'), 'utf8')
-  if (!robotsTxt.includes('Sitemap: https://ivansantiagoduarte.com/sitemap.xml')) {
+  if (!robotsTxt.includes('Sitemap: https://www.ivansantiagoduarte.com/sitemap.xml')) {
     fail(13, 'robots.txt no declara la ruta del sitemap')
   } else ok(13, 'robots.txt declara el sitemap')
 
